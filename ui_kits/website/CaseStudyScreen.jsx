@@ -47,7 +47,7 @@ function CaseStudyScreen({ onNav, slug }) {
     );
     if (b.link) return (
       <p key={i} style={cs.p}>
-        <a href="#" onClick={(e)=>{e.preventDefault();onNav(b.link.id);}} style={cs.inlineLink}>
+        <a href={window.meshHref(b.link.id)} onClick={(e)=>{e.preventDefault();onNav(b.link.id);}} style={cs.inlineLink}>
           {b.link.label} <ArrowRight width={15} height={15}/>
         </a>
       </p>
@@ -60,8 +60,8 @@ function CaseStudyScreen({ onNav, slug }) {
       <section style={cs.head}>
         <div style={cs.headInner}>
           <Breadcrumb items={[
-            {label:"Home",href:"#",onClick:(e)=>{e.preventDefault();onNav("home");}},
-            {label:"Who We Help",href:"#",onClick:(e)=>{e.preventDefault();onNav("who-we-help");}},
+            {label:"Home", href:window.meshHref("home"), onClick:(e)=>{e.preventDefault();onNav("home");}},
+            {label:"Who We Help", href:window.meshHref("who-we-help"), onClick:(e)=>{e.preventDefault();onNav("who-we-help");}},
             {label:d.navLabel},
           ]}/>
           <Badge color="solid">{d.tag}</Badge>
@@ -121,7 +121,7 @@ function CaseStudyScreen({ onNav, slug }) {
                   { label: "Financial Toolkit", id: "financial-toolkit" },
                   { label: "Calculator Hub", id: "calculator-hub" },
                 ]).map((l, i) => (
-                  <a key={i} href="#" onClick={(e)=>{e.preventDefault();onNav(l.id);}} style={cs.sideLink}>
+                  <a key={i} href={window.meshHref(l.id)} onClick={(e)=>{e.preventDefault();onNav(l.id);}} style={cs.sideLink}>
                     {l.label} <ArrowRight width={15} height={15}/>
                   </a>
                 ))}

@@ -45,13 +45,6 @@ const AREAS = {
       { t: "We handle the rest", b: "Application, lender follow-up and settlement, with you kept in the loop the whole way." },
     ],
   },
-  faqs: [
-    { q: "Do I need to come into the office?", a: "No. Most of our clients never visit the office. Phone, email and video appointments cover everything, and documents are signed online. If you prefer to sit down together, book a time at our South Perth office." },
-    { q: "Are you a local mortgage broker for the Perth Hills?", a: "Yes. Chanel grew up in the Hills and still lives there, and a large share of our clients are in Kalamunda, Maida Vale, High Wycombe, Forrestfield and the surrounding suburbs." },
-    { q: "Do you work with clients outside Perth?", a: "Yes. We work with clients across regional WA online, exactly as we do with Perth clients. Lender valuations are arranged locally and settlement happens the same way." },
-    { q: "Which parts of Perth do you cover?", a: "All of it. Our office is in South Perth and our home base is the Perth Hills, but phone and video appointments mean we work with clients from Yanchep to Mandurah and everywhere in between." },
-    { q: "Which lenders do you compare?", a: "A panel of 40+ lenders, from the major banks to specialist and non-bank lenders. You can see the full list on our What We Finance pages." },
-  ],
   closing: "Wherever you are in Perth, the first conversation is free and there's no obligation. Tell us where you're at and we'll tell you what's possible.",
 };
 
@@ -139,7 +132,7 @@ function AreasScreen({ onNav }) {
           </div>
 
           <h2 style={{...arS.h2, marginTop:44}}>Frequently asked questions</h2>
-          <Accordion defaultOpen={[0]} items={d.faqs.map(f=>({question:f.q, answer:f.a}))}/>
+          <Accordion defaultOpen={[0]} items={(window.MeshContent.pageFaqs["areas-we-serve"] || []).map(f=>({question:f.q, answer:f.a}))}/>
 
           <Card elevation="shadow" style={arS.closingCard}>
             <div>

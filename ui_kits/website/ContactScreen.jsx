@@ -76,8 +76,8 @@ function ContactScreen({ onNav }) {
       <div style={{...ct.inner, ...(isMobile ? ct.innerMobile : {})}}>
         <div style={ct.left}>
           <ul style={ct.details}>
-            <li style={ct.row}><span style={ct.ic}><Phone width={18} height={18}/></span><div><div style={ct.rowL}>Phone</div><div style={ct.rowV}>0416 291 241</div></div></li>
-            <li style={ct.row}><span style={ct.ic}><Mail width={18} height={18}/></span><div><div style={ct.rowL}>Email</div><div style={ct.rowV}>hello@meshfinance.com.au</div></div></li>
+            <li style={ct.row}><span style={ct.ic}><Phone width={18} height={18}/></span><div><div style={ct.rowL}>Phone</div><div style={ct.rowV}><a href="tel:+61416291241" style={{color:"inherit", textDecoration:"none"}}>0416 291 241</a></div></div></li>
+            <li style={ct.row}><span style={ct.ic}><Mail width={18} height={18}/></span><div><div style={ct.rowL}>Email</div><div style={ct.rowV}><a href="mailto:hello@meshfinance.com.au" style={{color:"inherit", textDecoration:"none"}}>hello@meshfinance.com.au</a></div></div></li>
             <li style={ct.row}><span style={ct.ic}><MapPin width={18} height={18}/></span><div><div style={ct.rowL}>Office</div><div style={ct.rowV}>Suite 206, Level 2, 96 Mill Point Road, South Perth</div></div></li>
             <li style={ct.row}><span style={ct.ic}><Clock width={18} height={18}/></span><div><div style={ct.rowL}>Hours</div><div style={ct.rowV}>9am – 5pm, Mon–Fri (and after hours when you need us)</div></div></li>
           </ul>

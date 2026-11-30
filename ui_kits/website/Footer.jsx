@@ -50,8 +50,8 @@ function Footer({ onNav }) {
         <div>
           <h5 style={ft.h}>Get in touch</h5>
           <ul style={ft.ul}>
-            <li style={ft.contact}><Mail width={16} height={16} style={{color:"var(--blue-400)"}}/> hello@meshfinance.com.au</li>
-            <li style={ft.contact}><Phone width={16} height={16} style={{color:"var(--blue-400)"}}/> 0416 291 241</li>
+            <li style={ft.contact}><Mail width={16} height={16} style={{color:"var(--blue-400)"}}/> <a href="mailto:hello@meshfinance.com.au" style={ft.contactLink}>hello@meshfinance.com.au</a></li>
+            <li style={ft.contact}><Phone width={16} height={16} style={{color:"var(--blue-400)"}}/> <a href="tel:+61416291241" style={ft.contactLink}>0416 291 241</a></li>
             <li style={ft.contact}><MapPin width={16} height={16} style={{color:"var(--blue-400)"}}/> Suite 206, Level 2, 96 Mill Point Rd, South Perth</li>
             <li><a href="/about-us" onClick={(e)=>{e.preventDefault();onNav&&onNav("about-us");}} style={ft.a}>About us →</a></li>
             <li><a href="/referral-hub" onClick={(e)=>{e.preventDefault();onNav&&onNav("referral-hub");}} style={ft.a}>Refer a friend →</a></li>
@@ -90,6 +90,7 @@ const ft = {
     color:"#fff", margin:"0 0 16px", fontWeight:700 },
   ul: { listStyle:"none", margin:0, padding:0, display:"grid", gap:11 },
   a: { color:"rgba(255,255,255,.7)", textDecoration:"none", fontSize:14 },
+  contactLink: { color:"inherit", textDecoration:"none" },
   contact: { display:"flex", gap:9, alignItems:"flex-start", color:"rgba(255,255,255,.7)", fontSize:13.5, lineHeight:1.45 },
   bottom: { borderTop:"1px solid rgba(255,255,255,.12)", padding:"20px 28px",
     maxWidth:"var(--container-max)", margin:"0 auto", display:"flex", justifyContent:"space-between",

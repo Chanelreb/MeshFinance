@@ -27,7 +27,7 @@ function FinancialToolkitScreen({ onNav }) {
         <div style={toolkitS.bodyInner}>
           <div style={{...toolkitS.grid, ...(isMobile ? toolkitS.gridMobile : {})}}>
             {d.items.map((it,i)=>(
-              <ServiceCard key={i} icon={iconFor[it.id]} title={it.title} description={it.body} href="#"
+              <ServiceCard key={i} icon={iconFor[it.id]} title={it.title} description={it.body} href={window.meshHref(it.id)}
                 onClick={(e)=>{e.preventDefault();onNav(it.id);}}/>
             ))}
           </div>

@@ -11,7 +11,7 @@ function FamilyGuaranteeScreen({ onNav }) {
       <section style={fgS.head}>
         <div style={{...fgS.headInner, ...(isMobile ? fgS.headInnerMobile : {})}}>
           <div style={fgS.headCopy}>
-            <Breadcrumb items={[{label:"Home",href:"#"},{label:"Guides & Tools",href:"#"},{label:"Family Guarantee Home Loans"}]}/>
+            <Breadcrumb items={[{label:"Home", href:window.meshHref("home"), onClick:(e)=>{e.preventDefault();onNav("home");}}, {label:"Guides & Tools", href:window.meshHref("knowledge-centre"), onClick:(e)=>{e.preventDefault();onNav("knowledge-centre");}}, {label:"Family Guarantee Home Loans"}]}/>
             <Badge color="solid">Family Guarantee</Badge>
             <h1 style={fgS.h1}>{d.title}</h1>
             <p style={fgS.subtitle}>{d.subtitle}</p>

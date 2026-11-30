@@ -62,8 +62,8 @@ function LoanScreen({ onNav, slug }) {
         <div style={{...loanS.headInner, ...(isMobile ? loanS.headInnerMobile : {}), ...(d.hero && !isMobile ? loanS.headInnerImg : {})}}>
           <div style={{...loanS.headCopy, ...(d.hero ? loanS.headCopyImg : {})}}>
             <Breadcrumb items={[
-              {label:"Home",href:"#",onClick:(e)=>{e.preventDefault();onNav("home");}},
-              {label:d.eyebrow,href:"#",onClick:(e)=>{e.preventDefault();onNav("financial-toolkit");}},
+              {label:"Home", href:window.meshHref("home"), onClick:(e)=>{e.preventDefault();onNav("home");}},
+              {label:d.eyebrow, href:window.meshHref("financial-toolkit"), onClick:(e)=>{e.preventDefault();onNav("financial-toolkit");}},
               {label:window.MeshContent.nav[0]?.children?.find?.((n)=>n.id===slug)?.label || d.title},
             ]}/>
             <Badge color="solid">{d.eyebrow}</Badge>
@@ -129,7 +129,7 @@ function LoanScreen({ onNav, slug }) {
               <div style={loanS.linkRow}>
                 <span style={loanS.linkRowLabel}>Related:</span>
                 {d.links.map((l,i)=>(
-                  <a key={i} href="#" onClick={(e)=>{e.preventDefault();onNav(l.id);}} style={loanS.linkBtn}>{l.label} →</a>
+                  <a key={i} href={window.meshHref(l.id)} onClick={(e)=>{e.preventDefault();onNav(l.id);}} style={loanS.linkBtn}>{l.label} →</a>
                 ))}
               </div>
             )}

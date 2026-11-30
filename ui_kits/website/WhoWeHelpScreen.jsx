@@ -32,7 +32,7 @@ function WhoWeHelpScreen({ onNav }) {
                   <h3 style={wwh.cardTitle}>{s.cardTitle}</h3>
                   <p style={wwh.teaser}>{s.teaser}</p>
                   <div style={wwh.cardFoot}>
-                    <a href="#" onClick={(e)=>{e.preventDefault();onNav(id);}} style={wwh.readLink}>
+                    <a href={window.meshHref(id)} onClick={(e)=>{e.preventDefault();onNav(id);}} style={wwh.readLink}>
                       Read the story <ArrowRight width={16} height={16}/>
                     </a>
                   </div>

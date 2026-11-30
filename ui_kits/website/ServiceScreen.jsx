@@ -1,17 +1,22 @@
-/* Service page, First Home Buyers. Breadcrumb, hero, content, FAQ, side CTA. */
+/* Service page, First Home Buyers. Breadcrumb, hero, schemes in depth, FAQ, side CTA.
+   The FAQ list lives in content-data.js (pageFaqs) so the build can emit FAQ schema. */
 function ServiceScreen({ onNav }) {
   const DS = window.MeshFinanceDesignSystem_5c98d0;
   const { Breadcrumb, Badge, Button, Card, Accordion, Alert, Tabs } = DS;
   const { Check, Key, Phone } = window.MeshIcons;
   const isMobile = window.useIsMobile();
+  const faqs = (window.MeshContent.pageFaqs && window.MeshContent.pageFaqs["first-home-buyers"]) || [];
+  const go = (id) => (e) => { e.preventDefault(); onNav(id); };
+  const L = ({ to, children }) => <a href={window.meshHref(to)} onClick={go(to)} style={svcS.link}>{children}</a>;
 
   const benefits = [
-    "WA First Home Buyer Grant, a one-time grant for eligible first-time buyers, giving you a financial boost.",
-    "WA FHB Stamp Duty Rebate, reduces or eliminates stamp duty fees, cutting upfront costs.",
-    "Home Guarantee Scheme, buy with a smaller deposit as the government covers part of the lender's risk.",
-    "Home Buyers Assistance & Lender Offers, extra perks and financial support from lenders.",
-    "LMI waivers for many industry professionals, doctors, nurses, accountants, engineers, pilots, lawyers, essential workers and more.",
-    "Guarantor Loans, a family member's property as security, so you don't need a large deposit.",
+    "First Home Owner Grant (FHOG): $10,000 towards a brand-new home, with a property cap of $800,000 in Perth and the south of WA.",
+    "WA stamp duty concession: no transfer duty on a first home up to $600,000 and a reduced rate up to $800,000, for contracts from 7 May 2026.",
+    "5% Deposit Scheme (Home Guarantee Scheme): buy with a 5% deposit and no Lenders Mortgage Insurance, price cap $850,000 in Perth.",
+    "Help to Buy: a shared-equity scheme where the government contributes part of the price, so a smaller deposit and loan can get you in.",
+    "Keystart: WA's own low-deposit lender, a stepping stone for buyers who do not fit the banks yet.",
+    "LMI waivers for many professions: doctors, nurses, accountants, engineers, pilots, lawyers, essential workers and more.",
+    "Family guarantee: a parent's property as extra security, so you can buy sooner with a smaller deposit.",
   ];
 
   return (
@@ -20,7 +25,7 @@ function ServiceScreen({ onNav }) {
         role="img" aria-label="A young couple relaxing on the sofa playing video games in their home">
         <div style={{...svcS.headOverlay, ...(isMobile ? svcS.headOverlayMobile : {})}}/>
         <div style={{...svcS.headInner, ...(isMobile ? svcS.headInnerMobile : {})}}>
-          <Breadcrumb items={[{label:"Home",href:"#"},{label:"How We Help",href:"#"},{label:"First Home Buyers"}]}/>
+          <Breadcrumb items={[{label:"Home", href:window.meshHref("home"), onClick:go("home")}, {label:"What We Finance", href:window.meshHref("financial-toolkit"), onClick:go("financial-toolkit")}, {label:"First Home Buyers"}]}/>
           <div style={svcS.headCopy}>
             <Badge color="solid">First Home Buyers</Badge>
             <h1 style={svcS.h1}>First Home Buyers in WA</h1>
@@ -37,7 +42,7 @@ function ServiceScreen({ onNav }) {
         <div style={{...svcS.bodyInner, ...(isMobile ? svcS.bodyInnerMobile : {})}}>
           <div style={svcS.main}>
             <h2 style={svcS.h2}>What you could be entitled to</h2>
-            <p style={svcS.p}>There are a range of First Home Buyer benefits available in WA to help you get into your first home, the rules change and overlap, so here's what we'll check for you:</p>
+            <p style={svcS.p}>WA first home buyers have more help available than almost anywhere else in Australia, but the schemes have different price caps and rules that overlap and change. Here is what we check for you:</p>
             <ul style={svcS.checks}>
               {benefits.map((b,i)=>(
                 <li key={i} style={svcS.checkItem}>
@@ -47,7 +52,7 @@ function ServiceScreen({ onNav }) {
             </ul>
 
             <Alert variant="info" title="Schemes change, we keep up so you don't have to">
-              Grant amounts, price caps and stamp-duty thresholds are reviewed regularly. We'll confirm what currently applies to your situation before you commit.
+              Grant amounts, price caps and stamp duty thresholds are reviewed regularly. The figures on this page are current as at late 2026. We confirm what applies to your situation before you commit.
             </Alert>
 
             <Card elevation="shadow" onClick={()=>onNav("wa-first-home-buyer-changes-2026")} style={svcS.updateCard}>
@@ -57,19 +62,32 @@ function ServiceScreen({ onNav }) {
               <span style={svcS.updateLink}>Read the update »</span>
             </Card>
 
+            <h2 style={{...svcS.h2, marginTop:40}}>The First Home Owner Grant (FHOG) in WA</h2>
+            <p style={svcS.p}>The FHOG is a one-off payment of $10,000 from the WA Government for eligible first home buyers who build or buy a brand-new home. It does not apply to established homes. The property cap is $800,000 in Perth and the south of the state, and $1,000,000 north of the 26th parallel. It is paid at settlement or at the first construction progress payment, so it usually helps with costs rather than forming part of your deposit.</p>
+            <p style={svcS.p}>We lodge the FHOG application with your loan, so there is no separate form to chase. For the full eligibility rules, read our <L to="first-home-owner-grant-wa-2026">First Home Owner Grant WA 2026 guide</L>.</p>
+
+            <h2 style={{...svcS.h2, marginTop:40}}>Stamp duty for WA first home buyers</h2>
+            <p style={svcS.p}>Transfer duty (stamp duty) is usually the largest upfront cost after the deposit. For contracts signed from 7 May 2026, eligible first home buyers pay no duty on a home valued up to $600,000, and a concessional rate between $600,000 and $800,000. Above $800,000 the general rate applies. The concession applies to established homes as well as new ones, which is why many first home buyers in Perth look at established properties even though the FHOG only covers new builds.</p>
+            <p style={svcS.p}>Our <L to="stamp-duty-calculator">WA stamp duty calculator</L> shows the duty at any price with the first home concession applied, and the <L to="calc-funding-position">funding position calculator</L> adds it to your deposit and other costs so you can see the cash you need to complete.</p>
+
+            <h2 style={{...svcS.h2, marginTop:40}}>Low-deposit pathways: the 5% Deposit Scheme and Help to Buy</h2>
+            <p style={svcS.p}>The Australian Government's 5% Deposit Scheme, part of the Home Guarantee Scheme, lets eligible first home buyers purchase with a 5% deposit while the government guarantees the rest of the usual 20%, so there is no Lenders Mortgage Insurance to pay. The price cap is $850,000 in Perth and designated regional centres, and $600,000 in the rest of WA. There is currently no income cap. A 2% deposit version exists for eligible single parents and guardians. Read more in our <L to="buy-first-home-perth-5-percent-deposit">5% deposit guide for Perth</L>.</p>
+            <p style={svcS.p}>Help to Buy is different: a shared-equity scheme where the Commonwealth contributes up to 30% of the price of an established home or 40% of a new home in exchange for a share of the property. You can start with a deposit as small as 2%, your loan is smaller, and you buy back the government's share over time. Income limits and price caps apply. Our <L to="help-to-buy-wa">Help to Buy WA guide</L> explains how it works and who it suits.</p>
+            <p style={svcS.p}>The three thresholds are easy to mix up: the 5% scheme price cap is $850,000 in Perth, the FHOG cap is $800,000, and the stamp duty exemption is $600,000 with a concession to $800,000. A $650,000 established home in Perth, for example, can qualify for the 5% scheme and a stamp duty concession but not the FHOG.</p>
+
+            <h2 style={{...svcS.h2, marginTop:40}}>Keystart: WA's stepping-stone home loan</h2>
+            <p style={svcS.p}>Keystart is a WA Government-backed lender set up to help people who do not yet fit the major banks' requirements. Its home loans need a much smaller deposit than a standard loan, typically from 2% in the Perth metropolitan area, and there is no Lenders Mortgage Insurance. Income and property price limits apply, and Keystart loans are available through brokers like Mesh.</p>
+            <p style={svcS.p}>The trade-off is the interest rate, which is generally higher than a mainstream lender's and moves with the market. Keystart lifted its variable rate again in November 2026. Keystart is designed as a bridge rather than a destination: once you have built some equity, often after two to five years of repayments and some price growth, the aim is to refinance to a mainstream lender at a sharper rate. Keystart encourages this and does not charge exit fees for leaving.</p>
+            <p style={svcS.p}>Where Keystart earns its place is when your deposit is below 5%, your income sits just outside the banks' comfort zone, or you want to stop renting now rather than in three years. We compare it side by side with the 5% Deposit Scheme, Help to Buy and a family guarantee, so you can see which route costs less over the first five years, not just the first month. If you already have a Keystart loan, our <L to="home-loan-review">free home loan review</L> checks whether you are ready to refinance out.</p>
+
             <h2 style={{...svcS.h2, marginTop:40}}>Home loan or family guarantee?</h2>
             <Tabs tabs={[
-              {label:"Standard low-deposit", content:<p style={svcS.p}>With the Home Guarantee Scheme you may be able to buy with as little as a 5% deposit and avoid Lenders Mortgage Insurance, subject to eligibility and place availability.</p>},
-              {label:"Family guarantee", content:<p style={svcS.p}>A parent uses equity in their own property as additional security. It can let you buy sooner, borrow more and skip LMI, without them handing over cash.</p>},
+              {label:"Standard low-deposit", content:<p style={svcS.p}>With the Home Guarantee Scheme you may be able to buy with as little as a 5% deposit and avoid Lenders Mortgage Insurance, subject to eligibility and place availability. Our <L to="calc-borrowing-power">borrowing power calculator</L> gives you a starting point for how much you could borrow.</p>},
+              {label:"Family guarantee", content:<p style={svcS.p}>A parent uses equity in their own property as additional security. It can let you buy sooner, borrow more and skip LMI, without them handing over cash. See how it works on our <L to="family-guarantee">family guarantee page</L>.</p>},
             ]}/>
 
             <h2 style={{...svcS.h2, marginTop:40}}>First home buyer FAQs</h2>
-            <Accordion defaultOpen={[0]} items={[
-              {question:"Do I need to have my deposit before talking to a broker?", answer:"No. We actually prefer it when clients chat with us early in their home buying journey. It lets us help you build a plan that fits your situation, and often clients have come across information that isn't quite right, so getting the facts early saves time and stress later."},
-              {question:"How much deposit do I really need?", answer:"It depends on the lender and scheme. With the Home Guarantee Scheme it can be as low as 5%. We'll map your options against your savings and income."},
-              {question:"Does using a broker cost me anything?", answer:"No, our service is free to you. Lenders pay us a commission once your loan settles, and we disclose it upfront."},
-              {question:"Can I use a grant and a family guarantee together?", answer:"Often, yes. We'll structure them so they work together rather than against each other."},
-            ]}/>
+            <Accordion defaultOpen={[0]} items={faqs.map(f=>({question:f.q, answer:f.a}))}/>
           </div>
 
           <aside style={svcS.aside}>
@@ -119,6 +137,7 @@ const svcS = {
   main: {},
   h2: { fontSize:28, margin:"0 0 12px", color:"var(--navy-700)" },
   p: { fontSize:16, lineHeight:1.65, color:"var(--text-body)", margin:"0 0 20px" },
+  link: { color:"var(--color-primary)", fontWeight:600, textDecoration:"underline", textUnderlineOffset:3 },
   checks: { listStyle:"none", margin:"0 0 28px", padding:0, display:"grid", gap:12 },
   checkItem: { display:"flex", gap:12, alignItems:"flex-start", fontSize:16, color:"var(--text-body)" },
   checkIcon: { flex:"none", width:24, height:24, borderRadius:"50%", background:"var(--color-success)",

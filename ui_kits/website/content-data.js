@@ -1120,6 +1120,27 @@ window.MeshContent = {
     { title: "FAQ's", body: "Quick, plain-English answers to the questions we hear most.", id: "faqs", icon: "Quote", cta: "Browse FAQs" },
   ],
 
+  /* FAQs for pages whose content lives in their own screen file (First Home
+     Buyers, Areas We Serve). Kept here so the build can emit FAQPage schema. */
+  pageFaqs: {
+    "first-home-buyers": [
+      { q: "Do I need to have my deposit before talking to a broker?", a: "No. We actually prefer it when clients chat with us early in their home buying journey. It lets us help you build a plan that fits your situation, and often clients have come across information that isn't quite right, so getting the facts early saves time and stress later." },
+      { q: "How much deposit do I really need?", a: "It depends on the lender and scheme. With the 5% Deposit Scheme it can be as low as 5%, Help to Buy and Keystart can start from 2%, and a family guarantee can mean no cash deposit at all. We map your options against your savings and income." },
+      { q: "What is the First Home Owner Grant in WA and how much is it?", a: "The FHOG is a $10,000 payment from the WA Government for eligible first home buyers who build or buy a brand-new home. It does not apply to established homes. The property cap is $800,000 in Perth and the south of WA, and $1,000,000 north of the 26th parallel." },
+      { q: "Do WA first home buyers pay stamp duty?", a: "For contracts from 7 May 2026, eligible first home buyers pay no transfer duty on a home valued up to $600,000 and a reduced rate up to $800,000. Above that the normal rate applies. Our stamp duty calculator shows the figure for any price." },
+      { q: "What is Keystart and is it a good option?", a: "Keystart is WA's government-backed lender for buyers who do not yet meet the banks' requirements. Deposits can start from 2% and there is no Lenders Mortgage Insurance, but the interest rate is usually higher than a mainstream lender's. It suits some buyers as a stepping stone, with a plan to refinance out once they have equity. We compare it against the 5% scheme and a family guarantee so you can see the real cost difference." },
+      { q: "Does using a broker cost me anything?", a: "No, our service is free to you. Lenders pay us a commission once your loan settles, and we disclose it upfront." },
+      { q: "Can I use a grant and a family guarantee together?", a: "Often, yes. We structure them so they work together rather than against each other, and we check that the property fits inside each scheme's price cap." },
+    ],
+    "areas-we-serve": [
+      { q: "Do I need to come into the office?", a: "No. Most of our clients never visit the office. Phone, email and video appointments cover everything, and documents are signed online. If you prefer to sit down together, book a time at our South Perth office." },
+      { q: "Are you a local mortgage broker for the Perth Hills?", a: "Yes. Chanel grew up in the Hills and still lives there, and a large share of our clients are in Kalamunda, Maida Vale, High Wycombe, Forrestfield and the surrounding suburbs." },
+      { q: "Do you work with clients outside Perth?", a: "Yes. We work with clients across regional WA online, exactly as we do with Perth clients. Lender valuations are arranged locally and settlement happens the same way." },
+      { q: "Which parts of Perth do you cover?", a: "All of it. Our office is in South Perth and our home base is the Perth Hills, but phone and video appointments mean we work with clients from Yanchep to Mandurah and everywhere in between." },
+      { q: "Which lenders do you compare?", a: "A panel of 40+ lenders, from the major banks to specialist and non-bank lenders. You can see the full list on our What We Finance pages." },
+    ],
+  },
+
   helpfulArticles: [
     { slug:"wa-first-home-buyer-changes-2026", featured:true, group:"First home buyer guides", title: "WA First Home Buyer Changes 2026: New Stamp Duty & FHOG Thresholds", date: "8 May 2026", body: "From 7 May 2026, eligible WA first home buyers can pay no stamp duty on homes up to $600,000, with concessions to $800,000, plus a higher First Home Owner Grant cap. See what the changes mean for Perth buyers." },
     { slug:"first-home-owner-grant-wa-2026", group:"First home buyer guides", title: "First Home Owner Grant WA 2026: The Complete Guide for First Home Buyers", date: "13 August 2026", body: "How the WA First Home Owner Grant works in 2026: the $10,000 grant, the new $800,000 Perth property cap, who qualifies, and how it fits with stamp duty and the 5% Deposit Scheme." },

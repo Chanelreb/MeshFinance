@@ -43,7 +43,7 @@ function HomeScreen({ onNav }) {
         <div style={{...h.heroInner, ...(isMobile ? h.heroInnerMobile : {})}}>
           <div style={h.heroCopy}>
             <Badge color="blue" dot>Perth, Western Australia</Badge>
-            <h1 style={{...h.h1, ...(isMobile ? h.h1Mobile : {})}}>Your finance partner through every stage of life.</h1>
+            <h1 style={{...h.h1, ...(isMobile ? h.h1Mobile : {})}}>Your Perth mortgage broker through every stage of life.</h1>
             <p style={h.lead}>From buying your first home to refinancing, investing or simply getting a better deal, our Perth mortgage brokers help you make confident decisions with clear advice and genuine support.</p>
             <div style={{...h.heroBtns, ...(isMobile ? h.heroBtnsMobile : {})}}>
               <Button size="lg" onClick={()=>onNav("financial-toolkit")} iconRight={<ArrowRight width={18} height={18}/>}>Explore the toolkit</Button>
@@ -138,7 +138,7 @@ function HomeScreen({ onNav }) {
           <p style={h.sectionLead}>We compare a wide panel of lenders on your behalf, not a single bank, to find competitive, tailored options that fit your life.</p>
           <div style={{...h.grid, ...(isMobile ? h.gridMobile : {})}}>
             {services.map((s,i)=>(
-              <ServiceCard key={i} icon={s.icon} title={s.title} description={s.desc} href="#"
+              <ServiceCard key={i} icon={s.icon} title={s.title} description={s.desc} href={window.meshHref(s.id)}
                 onClick={(e)=>{e.preventDefault();onNav(s.id);}} />
             ))}
           </div>

@@ -318,7 +318,93 @@ function metaFor(route) {
   return { title: title, desc: desc, article: arts[route] };
 }
 
+/* Mesh Finance as a local business. Emitted on the pages a searcher lands on
+   when looking for the business itself. */
+function businessLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": ["FinancialService", "LocalBusiness"],
+    "@id": seo.site + "/#business",
+    name: "Mesh Finance",
+    description: "Perth mortgage broker for home loans, refinancing, first home buyers, investment property, debt consolidation and asset finance. Free, no-obligation chat.",
+    url: seo.site + "/",
+    logo: seo.site + "/assets/mesh-logo-v2.png",
+    image: seo.defaultOgImage,
+    telephone: "+61416291241",
+    email: "hello@meshfinance.com.au",
+    address: { "@type": "PostalAddress", streetAddress: "Suite 206, Level 2, 96 Mill Point Road",
+      addressLocality: "South Perth", addressRegion: "WA", postalCode: "6151", addressCountry: "AU" },
+    areaServed: ["Perth", "Perth Hills", "South Perth", "Western Australia"].map(function (n) { return { "@type": "Place", name: n }; }),
+    openingHoursSpecification: [{ "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00" }],
+    founder: { "@type": "Person", name: "Chanel Rebello", jobTitle: "Mortgage Broker",
+      sameAs: ["https://www.linkedin.com/in/chanel-rebello-financebroker/"] },
+    knowsAbout: ["Home loans", "Refinancing", "First home buyer grants and schemes in WA", "Investment property loans", "Debt consolidation", "Car and asset finance"],
+    priceRange: "Free to the client",
+  };
+}
+
+/* FAQ markup from whichever source the page draws its FAQs from. */
+function faqLd(route) {
+  var list = null;
+  if (route === "faqs") list = MeshContent.faqs;
+  else if (MeshContent.pageFaqs && MeshContent.pageFaqs[route]) list = MeshContent.pageFaqs[route];
+  else if (MeshContent.loans && MeshContent.loans[route]) list = MeshContent.loans[route].faqs;
+  else if (MeshContent.caseStudies && MeshContent.caseStudies[route]) list = MeshContent.caseStudies[route].faqs;
+  if (!Array.isArray(list) || !list.length) return null;
+  return {
+    "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: list.map(function (it) {
+      var q = it.question || it.q, a = it.answer || it.a;
+      return { "@type": "Question", name: q,
+        acceptedAnswer: { "@type": "Answer", text: Array.isArray(a) ? a.join(" ") : (a || "") } };
+    }),
+  };
+}
+
+/* Breadcrumbs: Home, then the hub the page sits under (from the nav), then
+   the page. Mirrors the breadcrumb rendered on each page. */
+function breadcrumbLd(route, m) {
+  if (route === "home") return null;
+  var nav = MeshContent.nav || [];
+  var hubs = { "helpful-articles": "Helpful Articles", "calculator-hub": "Calculator Hub", "who-we-help": "Who We Help" };
+  var crumbs = [{ name: "Home", item: seo.site + "/" }];
+  var parent = null;
+  nav.forEach(function (sec) {
+    if (sec.id === route) return;
+    (sec.children || []).forEach(function (c) { if (c.id === route) parent = { name: sec.label, item: seo.site + "/" + sec.id }; });
+  });
+  if (!parent) {
+    if (m.article) parent = { name: hubs["helpful-articles"], item: seo.site + "/helpful-articles" };
+    else if (/^calc-/.test(route) || route === "stamp-duty-calculator" || route === "equity-calculator") parent = { name: hubs["calculator-hub"], item: seo.site + "/calculator-hub" };
+    else if (/^cs-/.test(route)) parent = { name: hubs["who-we-help"], item: seo.site + "/who-we-help" };
+  }
+  if (parent && parent.item !== seo.site + "/" + route) crumbs.push(parent);
+  var name = (m.article && m.article.title) || String(m.title || route).replace(/\s*\|\s*Mesh Finance\s*$/i, "").split(" | ")[0];
+  crumbs.push({ name: name });
+  return {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: crumbs.map(function (c, i) {
+      var el = { "@type": "ListItem", position: i + 1, name: c.name };
+      if (c.item) el.item = c.item;
+      return el;
+    }),
+  };
+}
+
 function jsonLdFor(route, url, m) {
+  var out = [];
+  if (["home", "areas-we-serve", "contact", "about-us"].indexOf(route) >= 0) out.push(businessLd());
+  var faq = faqLd(route);
+  if (faq) out.push(faq);
+  var bc = breadcrumbLd(route, m);
+  if (bc) out.push(bc);
+  var art = articleLd(route, url, m);
+  if (art) out.unshift(art);
+  return out;
+}
+
+function articleLd(route, url, m) {
   if (m.article) {
     const a = m.article;
     const data = {
@@ -332,15 +418,6 @@ function jsonLdFor(route, url, m) {
     const iso = isoDate(a.date);
     if (iso) { data.datePublished = iso; data.dateModified = iso; }
     return data;
-  }
-  if (route === "faqs" && Array.isArray(MeshContent.faqs)) {
-    return {
-      "@context": "https://schema.org", "@type": "FAQPage",
-      mainEntity: MeshContent.faqs.map(function (it) {
-        return { "@type": "Question", name: it.question,
-          acceptedAnswer: { "@type": "Answer", text: Array.isArray(it.answer) ? it.answer.join(" ") : (it.answer || "") } };
-      }),
-    };
   }
   return null;
 }
@@ -361,13 +438,13 @@ function applyMeta(html, route) {
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/, (_, a, b) => a + title + b)
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, (_, a, b) => a + desc + b);
   out = injectSsr(out, route);
-  const ld = jsonLdFor(route, url, m);
-  if (ld) {
-    /* Match the id the runtime uses so the app replaces (not duplicates) it. */
-    const id = ld["@type"] === "Article" ? "mesh-article-schema"
-      : ld["@type"] === "FAQPage" ? "mesh-faq-schema" : "";
-    const idAttr = id ? ' id="' + id + '"' : "";
-    out = out.replace("</head>", '<script type="application/ld+json"' + idAttr + ">" + JSON.stringify(ld) + "</script>\n</head>");
+  const lds = jsonLdFor(route, url, m);
+  if (lds.length) {
+    const tags = lds.map(function (ld) {
+      const t = Array.isArray(ld["@type"]) ? "business" : String(ld["@type"]).toLowerCase();
+      return '<script type="application/ld+json" id="mesh-' + t + '-schema">' + JSON.stringify(ld).replace(/<\//g, "<\\/") + "</script>";
+    });
+    out = out.replace("</head>", tags.join("\n") + "\n</head>");
   }
   return out;
 }
@@ -403,7 +480,11 @@ fs.writeFileSync(path.join(ROUTES_DIR, "404.html"), notFound);
 /* Home page, with its content rendered in: the production index.html (or
  * index.prod.html locally) plus routes/home.html so server.js can serve the
  * same file in local dev. */
-const homeHtml = injectSsr(outHtml, "home");
+let homeHtml = injectSsr(outHtml, "home");
+/* The business record goes on the home page too (its other meta is authored
+   in index.html, so it does not pass through applyMeta). */
+homeHtml = homeHtml.replace("</head>", '<script type="application/ld+json" id="mesh-business-schema">'
+  + JSON.stringify(businessLd()).replace(/<\//g, "<\\/") + "</script>\n</head>");
 fs.writeFileSync(htmlTarget, homeHtml);
 fs.writeFileSync(path.join(ROUTES_DIR, "home.html"), homeHtml);
 prerendered++;
