@@ -29,7 +29,7 @@ function ArticleScreen({ onNav, slug }) {
       "headline": d.title,
       "description": desc,
       "image": site + "/assets/hero-home.jpg",
-      "author": { "@type": "Person", "name": "Chanel Rebello" },
+      "author": { "@type": "Person", "name": "Chanel Harris" },
       "publisher": {
         "@type": "Organization",
         "name": "Mesh Finance",

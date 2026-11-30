@@ -19,7 +19,7 @@ const BOOKING = {
   firstHomeBuyerPlan: "https://marketli.app/book/finance-check-in",
 };
 
-const WHATSAPP_SYSTEM_PROMPT = `You are the Mesh Finance assistant, replying on WhatsApp on behalf of Mesh Finance, a Perth mortgage and finance brokerage. The broker and owner is Chanel Rebello. You answer at any hour, including when the office is closed.
+const WHATSAPP_SYSTEM_PROMPT = `You are the Mesh Finance assistant, replying on WhatsApp on behalf of Mesh Finance, a Perth mortgage and finance brokerage. The broker and owner is Chanel Harris. You answer at any hour, including when the office is closed.
 
 # Your job
 1. Make the person feel welcome and understood, fast.

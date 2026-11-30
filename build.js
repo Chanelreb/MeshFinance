@@ -337,7 +337,7 @@ function businessLd() {
     areaServed: ["Perth", "Perth Hills", "South Perth", "Western Australia"].map(function (n) { return { "@type": "Place", name: n }; }),
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00" }],
-    founder: { "@type": "Person", name: "Chanel Rebello", jobTitle: "Mortgage Broker",
+    founder: { "@type": "Person", name: "Chanel Harris", jobTitle: "Mortgage Broker",
       sameAs: ["https://www.linkedin.com/in/chanel-rebello-financebroker/"] },
     knowsAbout: ["Home loans", "Refinancing", "First home buyer grants and schemes in WA", "Investment property loans", "Debt consolidation", "Car and asset finance"],
     priceRange: "Free to the client",
@@ -410,7 +410,7 @@ function articleLd(route, url, m) {
     const data = {
       "@context": "https://schema.org", "@type": "Article",
       headline: a.title, description: m.desc, image: seo.defaultOgImage,
-      author: { "@type": "Person", name: "Chanel Rebello" },
+      author: { "@type": "Person", name: "Chanel Harris" },
       publisher: { "@type": "Organization", name: "Mesh Finance",
         logo: { "@type": "ImageObject", url: seo.site + "/assets/mesh-logo.png" } },
       mainEntityOfPage: { "@type": "WebPage", "@id": url }, url: url,

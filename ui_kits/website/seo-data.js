@@ -99,7 +99,7 @@
       "home": "Mesh Finance is a Perth mortgage broker helping with home loans, refinancing, first home buyers, investment property, debt consolidation and asset finance. Free, no-obligation chat.",
       "financial-toolkit": "Explore the finance we arrange at Mesh Finance — home, investment, first home buyer, bad credit, car, personal and debt consolidation loans across Perth.",
       "who-we-help": "See how Mesh Finance helps Perth clients — first home buyers, refinancers, investors, families consolidating debt and borrowers after a bank says no.",
-      "about-us": "Meet the Mesh Finance team — founder and finance broker Chanel Rebello, mortgage analyst Jason Varischetti and mortgage broker assistant Kerwin Tansio.",
+      "about-us": "Meet the Mesh Finance team — founder and finance broker Chanel Harris, mortgage analyst Jason Varischetti and mortgage broker assistant Kerwin Tansio.",
       "areas-we-serve": "Mesh Finance is a Perth mortgage broker serving the whole of Perth: the Perth Hills, South Perth and every suburb in between, in person at our South Perth office or online across WA.",
       "contact": "Book a free, no-obligation chat with Mesh Finance, your Perth mortgage and finance broker. Call, email or schedule a time that suits you.",
       "faqs": "Answers to common questions about home loans, refinancing, deposits, pre-approval and working with a mortgage broker in Perth, from Mesh Finance.",

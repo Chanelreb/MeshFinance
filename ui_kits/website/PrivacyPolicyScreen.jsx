@@ -159,7 +159,7 @@ function PrivacyPolicyScreen({ onNav }) {
 
   const ContactCard = () => (
     <Card elevation="shadow" style={pp.contactCard}>
-      <div style={pp.contactName}>Privacy Officer &mdash; Chanel Rebello</div>
+      <div style={pp.contactName}>Privacy Officer &mdash; Chanel Harris</div>
       <div style={pp.contactOrg}>Mesh Finance</div>
       <div style={pp.contactOrg}>Rebello Enterprises Pty Ltd trading as Mesh Finance</div>
       <div style={pp.contactRows}>

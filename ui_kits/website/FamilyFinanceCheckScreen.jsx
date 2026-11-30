@@ -51,7 +51,7 @@ const FFC = {
       "Born and raised in the Perth Hills, I still live locally with my own young family, so I really do understand the juggle of running a busy household. That's exactly why I created the Family Finance Check: to look at your full picture with you, without judgement, and help you find a calmer, more manageable way forward.",
       "Whether we meet online or in person, you'll get clear, honest advice from someone who genuinely gets it.",
     ],
-    name: "Chanel Rebello, BSc (Mathematical Sciences and Finance)",
+    name: "Chanel Harris, BSc (Mathematical Sciences and Finance)",
     title: "Founder and Finance Broker at Mesh Finance",
     licence: "Credit Representative Number 506123 is authorised under Australian Credit Licence Number 384704.",
   },
@@ -265,7 +265,7 @@ function FamilyFinanceCheckScreen({ onNav }) {
       <section style={s.bodyTint}>
         <div style={{...s.aboutGrid, ...(isMobile ? s.aboutGridMobile : {})}}>
           <div style={s.aboutInner}>
-            <div style={s.aboutPhoto} role="img" aria-label="Chanel Rebello"/>
+            <div style={s.aboutPhoto} role="img" aria-label="Chanel Harris"/>
             <h2 style={s.h2}>{FFC.about.h}</h2>
             {FFC.about.paras.map((p,i)=><p key={i} style={s.p}>{p}</p>)}
             <p style={s.aboutName}>{FFC.about.name}</p>
@@ -673,7 +673,7 @@ function FFCThankYouScreen({ onNav }) {
       <section style={fs.bodyWhite}>
         <div style={{...fs.narrow, textAlign:"center"}}>
           <p style={{...fs.p, fontWeight:600, color:"var(--navy-700)"}}>Looking forward to helping you find a calmer, more manageable way forward.</p>
-          <p style={ty.sign}>Chanel Rebello, Mesh Finance</p>
+          <p style={ty.sign}>Chanel Harris, Mesh Finance</p>
           <Button size="lg" onClick={()=>onNav("home")} iconRight={<ArrowRight width={18} height={18}/>}>Explore Mesh Finance</Button>
           <p style={{...fs.compliance, marginTop:36}}>{FFC.compliance}</p>
         </div>

@@ -43,7 +43,7 @@ window.MeshContent = {
     team: [
       {
         id: "chanel",
-        name: "Chanel Rebello",
+        name: "Chanel Harris",
         role: "Founder & Finance Broker",
         initials: "CR",
         photo: "../../assets/1.png",

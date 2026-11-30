@@ -18,7 +18,7 @@ function ThankYouScreen({ onNav }) {
           details, plus a reminder before we catch up.
         </p>
         <p style={tyx.sub}>Looking forward to helping you make a confident decision.</p>
-        <div style={tyx.sign}>Chanel Rebello, Mesh Finance</div>
+        <div style={tyx.sign}>Chanel Harris, Mesh Finance</div>
         <div style={tyx.btns}>
           <Button size="lg" onClick={() => onNav("home")} iconRight={<ArrowRight width={18} height={18}/>}>Back to home</Button>
           <button type="button" onClick={() => onNav("calculator-hub")} style={tyx.linkBtn}>Browse the calculators</button>

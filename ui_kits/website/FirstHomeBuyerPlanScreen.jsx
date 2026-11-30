@@ -51,7 +51,7 @@ const FHBP = {
       "Born and raised in the Perth Hills, I still live locally with my own young family, and I remember how overwhelming buying a first home felt. That's exactly why I created the First Home Buyer Plan: to map out your deposit, your borrowing power and the government help you can use, without judgement, so you know exactly where you stand and what to do next.",
       "Whether we meet online or in person, you'll get clear, honest advice from someone who genuinely gets it.",
     ],
-    name: "Chanel Rebello, BSc (Mathematical Sciences and Finance)",
+    name: "Chanel Harris, BSc (Mathematical Sciences and Finance)",
     title: "Founder and Finance Broker at Mesh Finance",
     licence: "Credit Representative Number 506123 is authorised under Australian Credit Licence Number 384704.",
   },
@@ -277,7 +277,7 @@ function FirstHomeBuyerPlanScreen({ onNav }) {
       <section style={fs.bodyTint}>
         <div style={{...fs.aboutGrid, ...(isMobile ? fs.aboutGridMobile : {})}}>
           <div style={fs.aboutInner}>
-            <div style={fs.aboutPhoto} role="img" aria-label="Chanel Rebello"/>
+            <div style={fs.aboutPhoto} role="img" aria-label="Chanel Harris"/>
             <h2 style={fs.h2}>{FHBP.about.h}</h2>
             {FHBP.about.paras.map((p,i)=><p key={i} style={fs.p}>{p}</p>)}
             <p style={fs.aboutName}>{FHBP.about.name}</p>
@@ -541,7 +541,7 @@ function FHBPThankYouScreen({ onNav }) {
         <h1 style={fhbTy.h1}>You're booked in. Thank you!</h1>
         <p style={fhbTy.lead}>Your First Home Buyer Plan is confirmed. Keep an eye on your inbox for a calendar invite with all the details, plus a reminder before we chat.</p>
         <p style={fhbTy.sub}>Looking forward to helping you get the keys to your first home.</p>
-        <div style={fhbTy.sign}>Chanel Rebello, Mesh Finance</div>
+        <div style={fhbTy.sign}>Chanel Harris, Mesh Finance</div>
         <Button size="lg" onClick={()=>onNav("home")} iconRight={<ArrowRight width={18} height={18}/>}>Explore Mesh Finance</Button>
       </div>
     </div>
