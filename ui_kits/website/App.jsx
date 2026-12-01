@@ -128,6 +128,7 @@ function App() {
     "contact": window.MeshContactScreen,
     "about-us": window.MeshAboutScreen,
     "areas-we-serve": window.MeshAreasScreen,
+    "rba-cash-rate": window.MeshRbaCashRateScreen,
     "privacy-policy": window.MeshPrivacyPolicyScreen,
     "terms-conditions": window.MeshTermsConditionsScreen,
     "disclaimer": window.MeshDisclaimerScreen,

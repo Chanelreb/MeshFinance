@@ -27,6 +27,7 @@ window.MeshContent = {
       { id: "faqs", label: "FAQ's" },
       { id: "knowledge-centre", label: "Knowledge Centre" },
       { id: "property-profile-report", label: "Property Profile Report" },
+      { id: "rba-cash-rate", label: "RBA Cash Rate" },
     ]},
     { id: "contact", label: "Connect With Us", children: [
       { id: "about-us", label: "About Us" },
@@ -1122,6 +1123,64 @@ window.MeshContent = {
 
   /* FAQs for pages whose content lives in their own screen file (First Home
      Buyers, Areas We Serve). Kept here so the build can emit FAQPage schema. */
+  /* The RBA cash rate page (/rba-cash-rate). Update after each decision:
+     rate, move, decisionDate, nextMeeting, nextShort, updated, the first two
+     sections, and add a row to history. The repayment table is computed from
+     table.rate (an illustrative variable rate) in RbaCashRateScreen.jsx. */
+  rba: {
+    title: "RBA Cash Rate: 4.85%. What the Latest Decision Means for Perth Home Loans",
+    lead: "One page we update after every Reserve Bank decision: what was decided, what lenders did with it, what it does to a typical Perth repayment, and what is worth doing about it.",
+    rate: "4.85", move: "+0.25%", decisionDate: "3 November 2026",
+    nextMeeting: "Tuesday 8 December 2026", nextShort: "8 Dec", updated: "2 December 2026",
+    sections: [
+      { h: "What the Reserve Bank decided",
+        body: [
+          "On 3 November 2026 the Reserve Bank's Monetary Policy Board raised the cash rate target by 25 basis points to 4.85%, the highest level since 2008. The vote was six to three, with three members preferring to hold at 4.60%. The Board said the data had confirmed that underlying inflation remained broadly based and that a further tightening in financial conditions was warranted to return inflation to target.",
+          "The next decision is due on Tuesday 8 December 2026. At the time of writing, most major bank economists expect the Board to hold at 4.85%, and several have called this the peak. We will update this page on the afternoon of the decision.",
+        ],
+      },
+      { h: "What lenders did with it",
+        body: ["Variable-rate borrowers felt the full rise within a fortnight:"],
+        list: [
+          "CBA, Westpac, NAB, ANZ and ING lifted variable home loan rates by 0.25 percentage points from 13 November 2026.",
+          "Teachers Mutual Bank moved from 12 November, Bank of Sydney from 17 November, and Macquarie from 19 November.",
+          "Keystart, WA's government-backed lender, lifted its standard variable rate by 0.25% from 19 November 2026.",
+          "Fixed rates went the other way at some lenders in late November, with NAB cutting two- and three-year fixed rates while most others raised theirs. Fixed pricing says more about where banks think rates are heading than variable pricing does.",
+        ],
+      },
+      { h: "What it does to a Perth repayment",
+        body: [
+          "The table shows principal-and-interest repayments over 30 years at an illustrative variable rate, before and after a 0.25 percentage point rise, and what a further 1.00 percentage point of rises would do. Your own figures depend on your rate, balance and remaining term.",
+        ],
+        table: true,
+      },
+      { h: "What is worth doing now",
+        body: ["Four things, in order of effort:"],
+        steps: [
+          { t: "Find out your actual rate", b: "Not the one on your original paperwork. Your lender's app or a recent statement shows it. Then compare it with the rate the same lender advertises to new customers for the same loan type. The gap is often 0.3 to 0.8 percentage points." },
+          { t: "Ask your lender for a review", b: "A short call works: \"I have been a customer for X years, my rate is Y, you are offering new customers Z. What can you do?\" Most lenders have retention teams for exactly this and the call costs nothing." },
+          { t: "Check your buffer and your structure", b: ["If you have an offset account, make sure your savings sit in it. If you have a redraw you never use, or a package fee for features you do not need, a simpler loan may cost less. Our ", { t: "offset vs redraw calculator", to: "calc-offset-vs-redraw" }, " shows the difference."] },
+          { t: "Get it reviewed properly if the gap is big", b: ["If your lender will not move and your rate is well above market, we compare your loan against 40+ lenders and tell you honestly whether switching is worth the cost. That is our ", { t: "free home loan review", to: "home-loan-review" }, "."] },
+        ],
+      },
+    ],
+    table: { rate: 6.50, step: 0.25, yearRise: 1.00, loans: [500000, 600000, 750000],
+      note: "Illustrative only. Assumes a new 30-year principal-and-interest loan at the rate shown; an existing loan with fewer years remaining will show a smaller dollar change. Actual lender rates vary." },
+    history: [
+      { date: "3 November 2026", move: "+0.25%", rate: "4.85%" },
+      { date: "Before 3 November 2026", move: "", rate: "4.60%" },
+    ],
+    related: [
+      { t: "Perth home values fell 7.2% this quarter: what it means for you", to: "perth-home-values-fall-2026" },
+      { t: "Negative equity: what it is, what it is not, when it matters", to: "negative-equity-first-home-buyer-perth" },
+      { t: "Free home loan review", to: "home-loan-review" },
+      { t: "Refinancing in Perth", to: "refinance-home-loans" },
+      { t: "Loan repayment calculator", to: "calc-loan-repayment" },
+    ],
+    closing: "Not sure whether your rate is still competitive after the November rise? A free review takes a short conversation, and we will tell you plainly if you are already on a good deal.",
+    disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Cash rate figures are from the Reserve Bank of Australia; lender rate changes are from lender announcements reported on 4 to 9 November 2026. Repayment figures are illustrative calculations, not quotes. Consider whether the information is right for you and seek advice before acting.",
+  },
+
   pageFaqs: {
     "first-home-buyers": [
       { q: "Do I need to have my deposit before talking to a broker?", a: "No. We actually prefer it when clients chat with us early in their home buying journey. It lets us help you build a plan that fits your situation, and often clients have come across information that isn't quite right, so getting the facts early saves time and stress later." },
@@ -1131,6 +1190,13 @@ window.MeshContent = {
       { q: "What is Keystart and is it a good option?", a: "Keystart is WA's government-backed lender for buyers who do not yet meet the banks' requirements. Deposits can start from 2% and there is no Lenders Mortgage Insurance, but the interest rate is usually higher than a mainstream lender's. It suits some buyers as a stepping stone, with a plan to refinance out once they have equity. We compare it against the 5% scheme and a family guarantee so you can see the real cost difference." },
       { q: "Does using a broker cost me anything?", a: "No, our service is free to you. Lenders pay us a commission once your loan settles, and we disclose it upfront." },
       { q: "Can I use a grant and a family guarantee together?", a: "Often, yes. We structure them so they work together rather than against each other, and we check that the property fits inside each scheme's price cap." },
+    ],
+    "rba-cash-rate": [
+      { q: "What is the RBA cash rate right now?", a: "The cash rate target is 4.85%, set by the Reserve Bank's Monetary Policy Board on 3 November 2026. It was a rise of 0.25 percentage points from 4.60%. The next decision is due on 8 December 2026 and this page is updated on the day." },
+      { q: "Does my home loan rate move by the same amount as the cash rate?", a: "Usually, for variable loans at the major banks, within one to three weeks of the decision. Lenders are not required to match it, and some pass on more or less, or move at different times. Fixed-rate loans do not change until the fixed period ends." },
+      { q: "How much does a 0.25% rise add to repayments?", a: "On a new 30-year loan at around 6.5%, a 0.25 percentage point rise adds roughly $80 a month per $500,000 borrowed. A loan with fewer years remaining sees a smaller dollar change. The table on this page shows worked examples." },
+      { q: "Should I fix my rate now?", a: "There is no single answer and it is not something we can decide for you without understanding your situation. Fixing buys certainty and gives up flexibility; it is right for some households and wrong for others. A split loan, part fixed and part variable, is a common middle path. We are happy to talk it through in a free review." },
+      { q: "Will rates come down in 2027?", a: "Nobody knows, including the Reserve Bank, which decides meeting by meeting based on the data. As at early December 2026, financial markets and the major banks were not pricing a cut before the second half of 2027. Plan on today's rate, with a buffer, rather than on a forecast." },
     ],
     "areas-we-serve": [
       { q: "Do I need to come into the office?", a: "No. Most of our clients never visit the office. Phone, email and video appointments cover everything, and documents are signed online. If you prefer to sit down together, book a time at our South Perth office." },
@@ -1146,6 +1212,8 @@ window.MeshContent = {
     { slug:"first-home-owner-grant-wa-2026", group:"First home buyer guides", title: "First Home Owner Grant WA 2026: The Complete Guide for First Home Buyers", date: "13 August 2026", body: "How the WA First Home Owner Grant works in 2026: the $10,000 grant, the new $800,000 Perth property cap, who qualifies, and how it fits with stamp duty and the 5% Deposit Scheme." },
     { slug:"buy-first-home-perth-5-percent-deposit", group:"First home buyer guides", title: "Buying Your First Home in Perth With a 5% Deposit: How It Works in 2026", date: "13 August 2026", body: "Can you buy a first home in Perth with a 5% deposit? Learn how the Australian Government 5% Deposit Scheme works, who may qualify and how much you need." },
     { slug:"600000-first-home-deposit-perth", group:"First home buyer guides", title: "Buying a $600,000 First Home in Perth: How Much Deposit Do You Need?", date: "12 August 2026", body: "Buying a $600,000 first home in Perth? See how much deposit you may need, the 2026 WA stamp duty savings, 5% deposit options and First Home Owner Grant rules." },
+    { slug:"perth-home-values-fall-2026", title: "Perth Home Values Fell 7.2% This Quarter. What It Means If You Bought Recently, or Are About To", date: "2 December 2026", body: "Cotality's December figures show the biggest national fall in at least 40 years, with Perth down 2.5% in November. A calm guide for recent buyers, first home buyers and anyone wondering whether to wait." },
+    { slug:"negative-equity-first-home-buyer-perth", title: "Negative Equity in Perth: What It Is, What It Is Not, and When It Actually Matters", date: "2 December 2026", body: "Around one in five WA buyers who used the 5% Deposit Scheme are now estimated to owe more than their home is worth. What that does and does not change, and what to do if it is you." },
     { slug:"cost-of-living-perth-save-money", title: "Fuel Over $2 a Litre? How Perth Families Can Find More Room in the Budget", date: "29 October 2026", body: "Petrol is over $2.30 a litre and household costs keep climbing. Practical places for Perth families to look first: fuel, the big bills, expensive debts, the offset account and the home loan." },
     { slug:"upgrade-home-perth", title: "Is Now a Good Time to Upgrade Your Home in Perth?", date: "19 October 2026", body: "More listings and longer selling times are giving Perth upgraders breathing room. What the shift means for selling, buying, finance and whether to sell first or buy first." },
     { slug:"ai-home-loan-advice-australia", title: "Can AI Help With Your Home Loan? What It Can and Can't Tell You", date: "13 October 2026", body: "AI is a great way to research home loans, but it cannot always see lender policy or how it applies to you. Why getting your research checked by a broker still matters." },
@@ -1404,6 +1472,150 @@ window.MeshContent = {
 
   // Full article bodies, block-structured like the loan pages (h/body/list/table).
   articles: {
+    "perth-home-values-fall-2026": {
+      title: "Perth Home Values Fell 7.2% This Quarter. What It Means If You Bought Recently, or Are About To",
+      date: "2 December 2026",
+      updated: "2 December 2026",
+      intro: "On 1 December 2026, Cotality reported that Australian home values fell 1.7% in November, the largest monthly decline in at least 40 years. Perth was among the hardest hit, down 2.5% for the month and 7.2% over the quarter. Here is what the numbers do and do not mean for Perth households.",
+      blocks: [
+        { h: "The numbers, and where they come from",
+          body: [
+            "Cotality (formerly CoreLogic) publishes the Home Value Index on the first day of each month. The December release, covering November, reported:",
+          ],
+          list: [
+            "National home values down 1.7% in November, and 8.5% below their peak.",
+            "Perth values down 2.5% over the month and 7.2% over the quarter.",
+            "Perth sales 30% lower than a year ago, and advertised stock across Brisbane, Perth and Adelaide more than 50% higher than a year ago.",
+            "Around 113,600 homes sold nationally in the three months to November, 28% fewer than a year earlier.",
+          ],
+        },
+        { body: [
+          ["Behind it sits the Reserve Bank's 3 November decision to lift the cash rate by 0.25 percentage points to 4.85%, and the major banks passing the full rise on to variable borrowers from 13 November. Our ", { t: "RBA cash rate page", to: "rba-cash-rate" }, " tracks each decision and what it does to repayments."],
+          "A 7.2% quarterly fall sounds dramatic, and for a city that rose as fast as Perth did between 2020 and early 2026, it is a real change. But what it means for you depends almost entirely on one question: are you planning to sell in the next year or two?",
+        ]},
+        { h: "If you bought in 2024 or 2025",
+          body: [
+            "You may have seen your home's estimated value fall below what you paid. That feels awful and it is worth saying plainly: a paper loss is not a realised loss. Your repayments do not change because your valuation did. Your lender does not call the loan in. Nothing happens unless you sell, refinance, or try to borrow more against the property.",
+            "What a lower valuation does affect is your equity, which is the gap between what the home is worth and what you owe. If you bought with a small deposit, that gap may now be small or negative.",
+          ],
+        },
+        { body: [
+          ["We have written a separate, careful explainer on ", { t: "negative equity: what it is, what it is not, and when it matters", to: "negative-equity-first-home-buyer-perth" }, ". The short version is that it restricts your options to refinance and to sell, and it changes nothing else."],
+          "Three things are worth doing now:",
+        ],
+          list: [
+            "Keep paying on time. Your repayment history is the single most valuable thing you own when values are falling, because it is what lets you refinance later when equity returns.",
+            ["Check your rate rather than your valuation. After the November rise, many existing borrowers are paying noticeably more than the rate their own lender offers new customers. That is fixable without refinancing. Our ", { t: "free home loan review", to: "home-loan-review" }, " starts there."],
+            ["If repayments are getting hard, talk to someone early. Your lender's hardship team can offer real options, and our ", { t: "financial hardship support page", to: "financial-hardship-support" }, " explains how that works. There is no judgement in asking."],
+          ],
+        },
+        { h: "If you have owned for five years or more",
+          body: [
+            ["Perth's median house value rose by well over half between 2020 and early 2026. A 7% pull-back takes the edge off that growth; it does not erase it. Most long-term owners still hold far more equity than they did a few years ago. Our ", { t: "equity calculator", to: "equity-calculator" }, " gives a rough figure in under a minute."],
+            "The practical point is that falling values narrow the window for anything that relies on equity, such as consolidating debts into the mortgage or releasing funds for a renovation or an investment deposit. If one of those is on your list for 2027, it is worth getting the numbers done now while the valuation still supports it, rather than assuming it will.",
+          ],
+        },
+        { h: "If you are about to buy",
+          body: [
+            "This is the first time since 2020 that Perth buyers have had real choice and real negotiating room. Listings are up sharply, sales are down, and homes take longer to sell. That favours a buyer who is prepared.",
+            "It also brings a trap. Lenders now assess new borrowers at their actual rate plus a 3% buffer, so a pre-approval from earlier this year may no longer hold. Get it rechecked before you make an offer, not after.",
+            "A few things to keep in mind:",
+          ],
+          list: [
+            ["Buy for at least five to seven years. Short holds are where falling markets hurt. A home you will live in for a long time rides out a dip. Our ", { t: "funding position calculator", to: "calc-funding-position" }, " shows the full cash you need to complete, including WA stamp duty."],
+            ["If you are a first home buyer, the schemes still apply and the price caps have not moved: the 5% Deposit Scheme at $850,000 in Perth, the stamp duty exemption to $600,000 with a concession to $800,000, and the First Home Owner Grant at $800,000. Falling prices bring more homes under those caps, not fewer. Our ", { t: "First Home Buyers page", to: "first-home-buyers" }, " walks through each one."],
+            "A smaller deposit means a thinner equity cushion in a falling market. That is not a reason not to buy; it is a reason to keep a cash buffer after settlement and to avoid stretching to the maximum a lender will approve.",
+          ],
+        },
+        { h: "Should you wait for prices to fall further?",
+          body: [
+            "Nobody can tell you where Perth values will be in six months, and anyone who claims to is guessing. What we can say is that trying to time the bottom usually costs more than it saves: rents in Perth are now the highest in the country, and every month of waiting is a month of rent, not equity.",
+            "The better question is whether the home, the repayment and the buffer all work for your family on today's numbers, with room to spare if rates stay where they are for a while. If they do, a softer market is a good time to buy well. If they do not, waiting is the right call regardless of what prices do.",
+          ],
+        },
+        { h: "What happens next",
+          body: [
+            ["The Reserve Bank meets again on Tuesday 8 December. We will update our ", { t: "cash rate page", to: "rba-cash-rate" }, " on the afternoon of the decision with what it means for Perth repayments, and the next Cotality figures arrive on 1 January."],
+            "Whatever they say, the things within your control are the same: your rate, your repayment history, your buffer and your plan. We are happy to go through all four with you.",
+          ],
+        },
+      ],
+      closing: "If you bought recently and would like to know where you stand, or you are about to buy and want the numbers checked properly, book a free chat. No pressure, no judgement, just a clear picture.",
+      ctaCalc: { route: "equity-calculator", label: "Check your equity" },
+      disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Figures are from Cotality's Home Value Index released 1 December 2026, the Reserve Bank of Australia's 3 November 2026 decision, and lender announcements, and were correct at the time of writing. Property values can fall as well as rise. Consider whether the information is right for you and seek advice before acting.",
+    },
+    "negative-equity-first-home-buyer-perth": {
+      title: "Negative Equity in Perth: What It Is, What It Is Not, and When It Actually Matters",
+      date: "2 December 2026",
+      updated: "2 December 2026",
+      intro: "REA Group estimates that around 22% of WA first home buyers who bought through the government's 5% Deposit Scheme in the past year now owe more than their home is worth. If that might be you, here is a plain explanation with no alarm attached.",
+      blocks: [
+        { h: "What negative equity means",
+          body: [
+            "Equity is the difference between what your home is worth and what you owe on it. If you bought a $600,000 home with a 5% deposit, you borrowed about $570,000 and started with roughly $30,000 of equity. If the home's value then falls 7% to about $558,000, you owe more than it is worth. That is negative equity.",
+            "It is a function of two things only: a small deposit and a price fall soon after buying. It says nothing about whether you made a bad decision, and it is not a sign that your lender thinks less of your loan.",
+          ],
+        },
+        { h: "How common it is right now",
+          body: [
+            "Real Estate Business reported on 26 November 2026 that REA Group estimates 4,808 first home buyers nationally who bought under the guarantee schemes in the past 12 months are in negative equity, about 7.9% of them, up from 1,143 in September and 87 in July. In Western Australia the estimate is around 22%, the highest of any state, because Perth rose fastest and has since fallen fastest.",
+            ["Cotality's 1 December figures put Perth down 2.5% in November and 7.2% over the quarter. We have covered what those numbers mean more broadly in ", { t: "our guide to the Perth value falls", to: "perth-home-values-fall-2026" }, "."],
+            "So if you bought in Perth in the last year or two with a small deposit, you are far from alone, and the people who designed the 5% scheme expected this to happen in some markets some of the time.",
+          ],
+        },
+        { h: "What it does not change",
+          body: ["This is the part most articles skip, so we will be specific."],
+          list: [
+            "Your repayments. They are set by your loan balance and your rate, not by your valuation.",
+            "Your loan. Australian owner-occupier home loans are not called in because the security value fell. As long as you pay on time, nothing happens.",
+            "Your government guarantee. The 5% Deposit Scheme guarantee stays in place for the life of the loan. You do not suddenly owe Lenders Mortgage Insurance.",
+            "Your ownership. The home is yours in exactly the same way it was the day you settled.",
+          ],
+        },
+        { h: "What it does change",
+          body: ["Negative equity closes two doors, temporarily."],
+          list: [
+            "Refinancing. A new lender values the property fresh and will usually lend only up to 80% of that value without LMI, or 95% with it. If you owe more than the home is worth, no lender can take the loan on. You stay with your current lender until equity returns.",
+            "Selling. If you sold today, the sale price would not clear the loan and you would need to pay the shortfall from savings. For most people that simply means not selling for a while, which is what they were planning anyway.",
+          ],
+        },
+        { body: [
+          "It also pauses anything that relies on equity, such as topping up the loan for a renovation or consolidating other debts into the mortgage. Those options come back as the balance falls and values recover.",
+        ]},
+        { h: "Why it is usually temporary",
+          body: [
+            "Two things work in your favour every month. First, every repayment reduces the loan balance. On a $570,000 loan in its early years, that is several hundred dollars a month of principal, which adds up to many thousands over two or three years. Second, markets move in cycles. Perth values fell for the best part of a decade after 2014 and then rose sharply from 2020. Nobody can time the next turn, but a five-to-seven-year hold has historically been long enough to ride out a dip.",
+            "The exposure that matters is being forced to sell in the window where the value is below the loan. For most owner-occupiers that window is a few years, and the cure is time and on-time repayments.",
+          ],
+        },
+        { h: "If you are in negative equity: what to actually do",
+          body: ["None of this requires drastic action. In rough order:"],
+          numbered: [
+            { t: "Protect your repayment history", b: "It is the asset that lets you refinance the moment equity returns. If a payment is going to be a struggle, talk to your lender before it is missed, not after." },
+            { t: "Fix the rate problem, not the valuation problem", b: "You cannot move lenders yet, but you can ask your current lender for a better rate. Existing-customer rates are often well above what the same bank offers new borrowers, and a phone call with the right figures in hand frequently closes some of that gap. We are happy to tell you what to ask for." },
+            { t: "Build a buffer where you can", b: "Extra repayments or money in an offset account shorten the time until you are back in positive territory and give you breathing room if rates rise again." },
+            { t: "Ask for help early if money is tight", b: "Lender hardship teams can pause or reduce repayments for a period and it does not have to affect your credit file if arranged properly. There is no shame in using it; that is what it is for." },
+          ],
+        },
+        { body: [
+          ["Our ", { t: "financial hardship support page", to: "financial-hardship-support" }, " explains the hardship process in plain language, and our ", { t: "Money by Design budget planner", to: "money-by-design" }, " helps you find the room in the month."],
+        ]},
+        { h: "If you are about to buy with a small deposit",
+          body: [
+            "Negative equity is not a reason to avoid the 5% Deposit Scheme, Help to Buy or Keystart. It is a reason to buy with your eyes open:",
+          ],
+          list: [
+            "Plan to stay at least five to seven years.",
+            "Keep a cash buffer after settlement rather than putting every dollar into the deposit.",
+            "Borrow what is comfortable, not the maximum a lender will approve.",
+            ["Use the market. Perth listings are up more than 50% on a year ago and sales are down 30%, which means time to compare and room to negotiate. Our ", { t: "First Home Buyers page", to: "first-home-buyers" }, " covers every scheme and cap that applies."],
+          ],
+        },
+      ],
+      closing: "If you think you might be in negative equity and would like someone to look at your rate, your options and your plan without any judgement, book a free chat. It is a conversation, not a sales call.",
+      ctaCalc: { route: "equity-calculator", label: "Check your equity" },
+      disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Estimates are from REA Group as reported by Real Estate Business on 26 November 2026 and from Cotality's Home Value Index released 1 December 2026, and were correct at the time of writing. Lender policies on hardship, refinancing and loan-to-value limits vary. Consider whether the information is right for you and seek advice before acting.",
+    },
     "cost-of-living-perth-save-money": {
       title: "Fuel Over $2 a Litre? How Perth Families Can Find More Room in the Budget",
       date: "29 October 2026",

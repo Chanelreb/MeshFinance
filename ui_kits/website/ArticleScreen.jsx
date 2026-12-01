@@ -39,6 +39,7 @@ function ArticleScreen({ onNav, slug }) {
       "url": url,
     };
     if (iso) { data.datePublished = iso; data.dateModified = iso; }
+    if (d.updated) { try { const u = new Date(d.updated); if (!isNaN(u.getTime())) { const p = (n) => String(n).padStart(2, "0"); data.dateModified = u.getFullYear() + "-" + p(u.getMonth() + 1) + "-" + p(u.getDate()); } } catch {} }
     const prev = document.getElementById("mesh-article-schema");
     if (prev) prev.remove();
     const el = document.createElement("script");
@@ -79,6 +80,7 @@ function ArticleScreen({ onNav, slug }) {
           <Badge color="blue" dot>{d.date}</Badge>
           <h1 style={artS.h1}>{d.title}</h1>
           {d.subtitle && <p style={artS.subtitle}>{d.subtitle}</p>}
+          <p style={artS.byline}>Written by <strong>Chanel Harris</strong>, Finance Broker, Mesh Finance. Published {d.date}{d.updated && d.updated !== d.date ? ", updated " + d.updated : ""}.</p>
           <p style={artS.lead}>{d.intro}</p>
         </div>
       </section>
@@ -178,6 +180,7 @@ const artS = {
   main: { maxWidth:720 },
   h1: { fontSize:34, margin:"14px 0 8px", color:"var(--navy-700)", letterSpacing:"-.02em", lineHeight:1.15, maxWidth:820 },
   subtitle: { fontSize:17, color:"var(--color-primary)", fontWeight:600, margin:"0 0 12px" },
+  byline: { fontSize:13.5, color:"var(--text-subtle)", margin:"0 0 14px" },
   lead: { fontSize:16.5, lineHeight:1.65, color:"var(--text-body)", margin:0, maxWidth:820 },
   block: { marginTop:28 },
   h2: { fontSize:21, margin:"0 0 10px", color:"var(--navy-700)" },

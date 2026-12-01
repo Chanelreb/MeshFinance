@@ -416,7 +416,7 @@ function articleLd(route, url, m) {
       mainEntityOfPage: { "@type": "WebPage", "@id": url }, url: url,
     };
     const iso = isoDate(a.date);
-    if (iso) { data.datePublished = iso; data.dateModified = iso; }
+    if (iso) { data.datePublished = iso; data.dateModified = isoDate(a.updated) || iso; }
     return data;
   }
   return null;
@@ -437,6 +437,19 @@ function applyMeta(html, route) {
     .replace(/(<meta property="og:description" content=")[^"]*(")/, (_, a, b) => a + desc + b)
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/, (_, a, b) => a + title + b)
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, (_, a, b) => a + desc + b);
+  if (m.article) {
+    /* Open Graph article dates, so crawlers and link previews can tell how
+       current the piece is. */
+    const pub = isoDate(m.article.date), mod = isoDate(m.article.updated) || pub;
+    if (pub) {
+      out = /<meta property="og:type"/.test(out)
+        ? out.replace(/(<meta property="og:type" content=")[^"]*(")/, (_, a, b) => a + "article" + b)
+        : out.replace("</head>", '<meta property="og:type" content="article" />\n</head>');
+      out = out.replace("</head>", '<meta property="article:published_time" content="' + pub + '" />\n'
+        + '<meta property="article:modified_time" content="' + mod + '" />\n'
+        + '<meta property="article:author" content="Chanel Harris" />\n</head>');
+    }
+  }
   out = injectSsr(out, route);
   const lds = jsonLdFor(route, url, m);
   if (lds.length) {
