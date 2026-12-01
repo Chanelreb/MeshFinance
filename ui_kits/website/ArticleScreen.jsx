@@ -138,13 +138,10 @@ function ArticleScreen({ onNav, slug }) {
             </div>
           ))}
 
-          <Card elevation="shadow" style={artS.closingCard}>
-            <p style={artS.closingP}>{rt(d.closing)}</p>
-            <div style={artS.closingBtns}>
+          <window.MeshClosingCta style={{marginTop:32}} actions={<React.Fragment>
               <Button size="lg" onClick={()=>onNav("contact")}>Reach out now for a chat!</Button>
               {d.ctaCalc && <Button variant="secondary" size="lg" onClick={()=>onNav(d.ctaCalc.route)}>{d.ctaCalc.label}</Button>}
-            </div>
-          </Card>
+            </React.Fragment>}>{rt(d.closing)}</window.MeshClosingCta>
 
           {d.disclaimer && <p style={artS.disclaimer}>{d.disclaimer}</p>}
         </div>

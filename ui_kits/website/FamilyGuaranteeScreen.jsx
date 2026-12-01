@@ -36,10 +36,7 @@ function FamilyGuaranteeScreen({ onNav }) {
             </div>
           ))}
 
-          <Card elevation="shadow" style={fgS.closingCard}>
-            <p style={fgS.closingP}>{d.closing}</p>
-            <Button size="lg" onClick={()=>onNav("contact")}>Book a chat</Button>
-          </Card>
+          <window.MeshClosingCta actions={<Button size="lg" onClick={()=>onNav("contact")}>Book a chat</Button>}>{d.closing}</window.MeshClosingCta>
         </div>
       </section>
     </div>

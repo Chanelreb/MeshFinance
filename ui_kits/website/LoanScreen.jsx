@@ -119,10 +119,7 @@ function LoanScreen({ onNav, slug }) {
             )}
 
             {d.closing && (
-              <Card elevation="shadow" style={loanS.closingCard}>
-                <p style={loanS.closingP}>{d.closing}</p>
-                <Button size="lg" onClick={()=>onNav("contact")}>Book a chat</Button>
-              </Card>
+              <window.MeshClosingCta actions={<Button size="lg" onClick={()=>onNav("contact")}>Book a chat</Button>}>{d.closing}</window.MeshClosingCta>
             )}
 
             {d.links && (

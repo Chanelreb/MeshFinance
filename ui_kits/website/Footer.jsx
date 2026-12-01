@@ -42,7 +42,7 @@ function Footer({ onNav }) {
           {label:"How Long to Repay",id:"calc-how-long"},{label:"Offset vs Redraw",id:"calc-offset-vs-redraw"}]}/>
         <Col title="Guides & Tools" items={[
           {label:"FAQ's",id:"faqs"},{label:"Knowledge Centre",id:"knowledge-centre"},
-          {label:"Helpful Articles",id:"helpful-articles"},{label:"My Credit File",id:"my-credit-file"},
+          {label:"Helpful Articles",id:"helpful-articles"},{label:"RBA Cash Rate",id:"rba-cash-rate"},{label:"My Credit File",id:"my-credit-file"},
           {label:"Property Profile Report",id:"property-profile-report"},
           {label:"Family Guarantee Home Loans",id:"family-guarantee"},
           {label:"Financial Hardship Support",id:"financial-hardship-support"},

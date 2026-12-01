@@ -134,13 +134,8 @@ function AreasScreen({ onNav }) {
           <h2 style={{...arS.h2, marginTop:44}}>Frequently asked questions</h2>
           <Accordion defaultOpen={[0]} items={(window.MeshContent.pageFaqs["areas-we-serve"] || []).map(f=>({question:f.q, answer:f.a}))}/>
 
-          <Card elevation="shadow" style={arS.closingCard}>
-            <div>
-              <h3 style={arS.closingH}>Wherever you are in Perth, let's talk</h3>
-              <p style={arS.closingP}>{d.closing}</p>
-            </div>
-            <Button size="lg" onClick={()=>onNav("contact")}>Book a chat</Button>
-          </Card>
+          <window.MeshClosingCta style={{marginTop:44}} title="Wherever you are in Perth, let's talk"
+            actions={<Button size="lg" onClick={()=>onNav("contact")}>Book a chat</Button>}>{d.closing}</window.MeshClosingCta>
         </div>
       </section>
     </div>

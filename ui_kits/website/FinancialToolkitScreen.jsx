@@ -32,10 +32,7 @@ function FinancialToolkitScreen({ onNav }) {
             ))}
           </div>
 
-          <Card elevation="shadow" style={toolkitS.closingCard}>
-            <p style={toolkitS.closingP}>{d.closing}</p>
-            <Button size="lg" onClick={()=>onNav("contact")} iconRight={<ArrowRight width={18} height={18}/>}>Reach out 👋</Button>
-          </Card>
+          <window.MeshClosingCta actions={<Button size="lg" onClick={()=>onNav("contact")} iconRight={<ArrowRight width={18} height={18}/>}>Reach out 👋</Button>}>{d.closing}</window.MeshClosingCta>
         </div>
       </section>
     </div>

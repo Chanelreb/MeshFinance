@@ -66,13 +66,8 @@ function AtoDebtScreen({ onNav }) {
           <h2 style={{...aS.h2, marginTop:44}}>ATO debt loan FAQs</h2>
           <Accordion defaultOpen={[0]} items={d.faqs.map(f=>({question:f.q, answer:f.a}))}/>
 
-          <Card elevation="shadow" style={aS.closingCard}>
-            <div>
-              <h3 style={aS.closingH}>Ready to take the next step?</h3>
-              <p style={aS.closingP}>{d.closing}</p>
-            </div>
-            <Button size="lg" onClick={()=>onNav("contact")}>Apply now</Button>
-          </Card>
+          <window.MeshClosingCta style={{marginTop:44}} title="Ready to take the next step?"
+            actions={<Button size="lg" onClick={()=>onNav("contact")}>Apply now</Button>}>{d.closing}</window.MeshClosingCta>
         </div>
       </section>
     </div>

@@ -38,10 +38,7 @@ function PropertyProfileReportScreen({ onNav }) {
             ))}
           </ul>
 
-          <Card elevation="shadow" style={pprS.closingCard}>
-            <p style={pprS.closingP}>{d.closing}</p>
-            <Button size="lg" onClick={()=>onNav("request-report")}>Request a report</Button>
-          </Card>
+          <window.MeshClosingCta actions={<Button size="lg" onClick={()=>onNav("request-report")}>Request a report</Button>}>{d.closing}</window.MeshClosingCta>
         </div>
       </section>
     </div>

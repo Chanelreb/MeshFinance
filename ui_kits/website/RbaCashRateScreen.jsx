@@ -109,13 +109,10 @@ function RbaCashRateScreen({ onNav }) {
               </div>
             )}
 
-            <Card elevation="shadow" style={rbaS.closingCard}>
-              <p style={rbaS.closingP}>{d.closing}</p>
-              <div style={rbaS.closingBtns}>
+            <window.MeshClosingCta style={{marginTop:32}} actions={<React.Fragment>
                 <Button size="lg" onClick={()=>onNav("home-loan-review")}>Book a free home loan review</Button>
                 <Button variant="secondary" size="lg" onClick={()=>onNav("calc-loan-repayment")}>Repayment calculator</Button>
-              </div>
-            </Card>
+              </React.Fragment>}>{d.closing}</window.MeshClosingCta>
             <p style={rbaS.disclaimer}>{d.disclaimer}</p>
           </div>
 
