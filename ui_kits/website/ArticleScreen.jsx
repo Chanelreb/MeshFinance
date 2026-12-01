@@ -5,7 +5,7 @@ function ArticleScreen({ onNav, slug }) {
   const DS = window.MeshFinanceDesignSystem_5c98d0;
   const { Breadcrumb, Badge, Button, Card } = DS;
   const d = window.MeshContent.articles[slug];
-  const all = window.MeshContent.helpfulArticles;
+  const all = window.meshArticlesByDate();
   const isMobile = window.useIsMobile();
 
   /* Article structured data (JSON-LD) for rich results. Injected per article
