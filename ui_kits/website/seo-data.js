@@ -12,6 +12,9 @@
     aliases: {
       /* Legacy WordPress URLs still showing in Search Console (server.js 301s them). */
       "services": "financial-toolkit",
+      /* Retired 2 Dec 2026: the October rate-rise article now lives on as the
+         evergreen cash rate page. */
+      "refinance-home-loan-perth-rate-rise-2026": "rba-cash-rate",
       "family-guarantee-home-loans": "family-guarantee",
       "extra-repayment-calculator": "calc-extra-repayment",
       "home-loan-offset-calculator": "calc-offset-vs-redraw",
@@ -86,7 +89,6 @@
       "upgrade-home-perth": "Buying and Selling a House in Perth: Is Now the Time to Upgrade? | Mesh Finance",
       "ai-home-loan-advice-australia": "Can AI Help With Your Home Loan? What It Can and Can't Tell You",
       "christmas-budget-tips-perth": "Christmas Budget Tips for Perth Families | Get Ready Early",
-      "refinance-home-loan-perth-rate-rise-2026": "Refinance Home Loan Perth: What the Latest Rate Rise Means",
       "how-to-use-home-equity": "How to Use Your Home Equity in Perth | Mesh Finance",
       "forrestfield-property-market-2026": "Forrestfield Property Market 2026: Values, Growth & Home Equity",
       "perth-home-loan-equity-review": "Perth Property Values Are Strong: Is It Time to Review Your Home Loan?",
@@ -163,7 +165,6 @@
       "upgrade-home-perth": "Buying and selling a house in Perth to upgrade? See what changing market conditions mean for your sale, your next purchase, your finance, and whether to sell first or buy first.",
       "ai-home-loan-advice-australia": "AI can help you research home loans, but it cannot always see lender policy or how it applies to you. Here's why a mortgage broker still matters.",
       "christmas-budget-tips-perth": "Only 10 weekends until Christmas. Simple budgeting tips for Perth families, including checking your home loan, insurance and everyday spending before December.",
-      "refinance-home-loan-perth-rate-rise-2026": "Home loan rates are rising again. See what the latest RBA rate increase means for Perth homeowners and whether it is time to refinance or review your mortgage.",
       "how-to-use-home-equity": "Learn how to use your home equity: what usable equity is, how to work out yours, and how it can fund renovations, an investment property, your next home or debt consolidation.",
       "forrestfield-property-market-2026": "Forrestfield house values have risen 11.7% over the past 12 months. See the latest Cotality data and what it could mean for homeowners, buyers and investors.",
       "perth-home-loan-equity-review": "Perth property values remain strong, but the market is changing. See why now could be a good time to refinance, consolidate debt or access equity.",
