@@ -44,9 +44,9 @@ window.MeshContent = {
     team: [
       {
         id: "chanel",
-        name: "Chanel Harris",
+        name: "Chanel Harris (née Rebello)",
         role: "Founder & Finance Broker",
-        initials: "CR",
+        initials: "CH",
         photo: "../../assets/1.png",
         photoPos: "center 18%",
         photoZoom: "150%",
