@@ -128,8 +128,8 @@ function ArticleScreen({ onNav, slug }) {
                     <div key={j} style={artS.numCard}>
                       <span style={artS.numBadge}>{j+1}</span>
                       <div>
-                        <div style={artS.numT}>{n.t}</div>
-                        <div style={artS.numB}>{n.b}</div>
+                        <div style={artS.numT}>{rt(n.t)}</div>
+                        <div style={artS.numB}>{rt(n.b)}</div>
                       </div>
                     </div>
                   ))}

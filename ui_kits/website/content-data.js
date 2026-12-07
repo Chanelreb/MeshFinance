@@ -751,6 +751,7 @@ window.MeshContent = {
         { q: "What interest rate will I pay with bad credit?", a: "Specialist lenders usually charge a premium, but many clients refinance to a mainstream rate after 12 to 24 months of clean repayments. We plan that exit path with you from day one." },
       ],
       links: [
+        { label: "Bad Credit Home Loans Guide 2026", id: "bad-credit-home-loans-perth-guide-2026" },
         { label: "Debt Consolidation Loans", id: "debt-consolidation-loans" },
         { label: "ATO Tax Debt Loans", id: "ato-debt" },
         { label: "Check My Credit Score", id: "my-credit-file" },
@@ -1209,29 +1210,31 @@ window.MeshContent = {
 
   /* Topic filters on the Helpful Articles page, in display order. Each listing
      entry below carries one of these in its topic field. */
-  articleTopics: ["First home buyers","Rates and the market","Home owners and refinancing","Budget and family money","Business and tax debt","Brokers, credit and protection"],
+  articleTopics: ["First home buyers","Rates and the market","Home owners and refinancing","Budget and family money","Credit and specialist lending","Business and tax debt","Choosing a broker"],
 
   helpfulArticles: [
     { slug:"wa-first-home-buyer-changes-2026", featured:true, topic:"First home buyers", title: "WA First Home Buyer Changes 2026: New Stamp Duty & FHOG Thresholds", date: "8 May 2026", body: "From 7 May 2026, eligible WA first home buyers can pay no stamp duty on homes up to $600,000, with concessions to $800,000, plus a higher First Home Owner Grant cap. See what the changes mean for Perth buyers." },
     { slug:"first-home-owner-grant-wa-2026", topic:"First home buyers", title: "First Home Owner Grant WA 2026: The Complete Guide for First Home Buyers", date: "13 August 2026", body: "How the WA First Home Owner Grant works in 2026: the $10,000 grant, the new $800,000 Perth property cap, who qualifies, and how it fits with stamp duty and the 5% Deposit Scheme." },
     { slug:"buy-first-home-perth-5-percent-deposit", topic:"First home buyers", title: "Buying Your First Home in Perth With a 5% Deposit: How It Works in 2026", date: "13 August 2026", body: "Can you buy a first home in Perth with a 5% deposit? Learn how the Australian Government 5% Deposit Scheme works, who may qualify and how much you need." },
     { slug:"600000-first-home-deposit-perth", topic:"First home buyers", title: "Buying a $600,000 First Home in Perth: How Much Deposit Do You Need?", date: "12 August 2026", body: "Buying a $600,000 first home in Perth? See how much deposit you may need, the 2026 WA stamp duty savings, 5% deposit options and First Home Owner Grant rules." },
+    { slug:"bad-credit-home-loans-perth-guide-2026", topic:"Credit and specialist lending", title: "Bad Credit Home Loans in Perth: The 2026 Guide to Defaults, Debt Agreements and Getting Back In", date: "7 December 2026", body: "A default, a debt agreement or a past bankruptcy does not end your home loan story. How long marks stay on your file, which lenders look past them, what it costs, and how to get back to a mainstream rate." },
+    { slug:"fifo-home-loans-perth", topic:"Credit and specialist lending", title: "FIFO Home Loans in Perth: How Lenders Assess Roster, Allowance and Mining Income", date: "7 December 2026", body: "FIFO pay is often strong but uneven, and lenders treat allowances, overtime and bonuses differently. What counts, what gets shaded, and how to present a roster income so it is assessed fairly." },
     { slug:"perth-home-values-fall-2026", topic:"Rates and the market", title: "Perth Home Values Fell 7.2% This Quarter. What It Means If You Bought Recently, or Are About To", date: "2 December 2026", body: "Cotality's December figures show the biggest national fall in at least 40 years, with Perth down 2.5% in November. A calm guide for recent buyers, first home buyers and anyone wondering whether to wait." },
     { slug:"negative-equity-first-home-buyer-perth", topic:"Rates and the market", title: "Negative Equity in Perth: What It Is, What It Is Not, and When It Actually Matters", date: "2 December 2026", body: "Around one in five WA buyers who used the 5% Deposit Scheme are now estimated to owe more than their home is worth. What that does and does not change, and what to do if it is you." },
     { slug:"cost-of-living-perth-save-money", topic:"Budget and family money", title: "Fuel Over $2 a Litre? How Perth Families Can Find More Room in the Budget", date: "29 October 2026", body: "Petrol is over $2.30 a litre and household costs keep climbing. Practical places for Perth families to look first: fuel, the big bills, expensive debts, the offset account and the home loan." },
     { slug:"upgrade-home-perth", topic:"Home owners and refinancing", title: "Is Now a Good Time to Upgrade Your Home in Perth?", date: "19 October 2026", body: "More listings and longer selling times are giving Perth upgraders breathing room. What the shift means for selling, buying, finance and whether to sell first or buy first." },
-    { slug:"ai-home-loan-advice-australia", topic:"Brokers, credit and protection", title: "Can AI Help With Your Home Loan? What It Can and Can't Tell You", date: "13 October 2026", body: "AI is a great way to research home loans, but it cannot always see lender policy or how it applies to you. Why getting your research checked by a broker still matters." },
+    { slug:"ai-home-loan-advice-australia", topic:"Choosing a broker", title: "Can AI Help With Your Home Loan? What It Can and Can't Tell You", date: "13 October 2026", body: "AI is a great way to research home loans, but it cannot always see lender policy or how it applies to you. Why getting your research checked by a broker still matters." },
     { slug:"christmas-budget-tips-perth", topic:"Budget and family money", title: "Only 10 Weekends Until Christmas. Is Your Budget Ready?", date: "12 October 2026", body: "Simple Christmas budgeting tips for Perth families: set a budget, save each payday, trim subscriptions, review insurance and bills, and check your home loan before December." },
     { slug:"how-to-use-home-equity", topic:"Home owners and refinancing", title: "How to Use Your Home Equity: A Guide for Perth Homeowners", date: "20 September 2026", body: "What home equity is, how much of it you can actually use, and the main ways to put it to work, renovations, investment, your next home or debt consolidation. Includes how to work out yours." },
     { slug:"forrestfield-property-market-2026", topic:"Rates and the market", title: "Forrestfield Property Market 2026: What the Latest Cotality Data Shows", date: "18 September 2026", body: "Forrestfield house values are up 11.7% over the past 12 months. See the latest Cotality data and what it could mean for homeowners, buyers and investors." },
     { slug:"perth-home-loan-equity-review", topic:"Home owners and refinancing", title: "Perth Property Values Are Strong: Is It Time to Review Your Home Loan?", date: "14 September 2026", body: "Perth property values remain strong, but the market is changing. See why now could be a good time to refinance, consolidate debt or access equity." },
-    { slug:"mortgage-broker-market-share-australia-2026", topic:"Brokers, credit and protection", title: "Mortgage Brokers Now Arrange 81.6% of Australian Home Loans", date: "7 September 2026", body: "Mortgage brokers now facilitate a record 81.6% of new Australian home loans. Why more borrowers are choosing a broker over a bank, and what to look for when comparing home loans." },
+    { slug:"mortgage-broker-market-share-australia-2026", topic:"Choosing a broker", title: "Mortgage Brokers Now Arrange 81.6% of Australian Home Loans", date: "7 September 2026", body: "Mortgage brokers now facilitate a record 81.6% of new Australian home loans. Why more borrowers are choosing a broker over a bank, and what to look for when comparing home loans." },
     { slug:"small-business-cash-flow-finance-ato-tax-debt", topic:"Business and tax debt", title: "Small Business Cash Flow Finance: ATO Tax Debt & Payday Super", date: "13 August 2026", body: "Cash flow feeling tight? Learn about small business cash flow finance, ATO tax debt options, working capital and managing the impact of Payday Super." },
     { slug:"help-to-buy-wa", topic:"First home buyers", title: "Help to Buy WA | Buy a Home with a 2% Deposit", date: "14 June 2026", body: "Learn how the Australian Government's Help to Buy Scheme can help eligible WA buyers purchase a home with as little as a 2% deposit. Check eligibility, income limits, property caps and more." },
     { slug:"ato-debt-lending-solutions-business-owners", topic:"Business and tax debt", title: "ATO Debt Lending Solutions for Australian Business Owners", date: "1 June 2026", body: "ATO debt is becoming more expensive for business owners. Learn how lending solutions may help pay out, consolidate or manage ATO debt more effectively than a payment arrangement." },
     { slug:"using-parents-property-as-security-first-home-buyer", topic:"First home buyers", title: "Using a Parent's Property as Security to Buy Your First Home", date: "1 May 2026", body: "Saving a deposit can be one of the biggest hurdles for first home buyers. A family security guarantee may allow parents to use equity in their property to help their child buy sooner, without gifting cash directly." },
     { slug:"wa-new-home-guarantee-scheme", topic:"First home buyers", title: "WA New Home Guarantee Scheme Oct 2025", date: "12 October 2025", body: "WA First Home Guarantee Scheme changes coming October 1st, 2025." },
-    { slug:"protect-your-credit-file", topic:"Brokers, credit and protection", title: "How to Protect your Credit File", date: "12 September 2025", body: "How to protect your credit file by placing and removing a credit ban (credit freeze)." },
+    { slug:"protect-your-credit-file", topic:"Credit and specialist lending", title: "How to Protect your Credit File", date: "12 September 2025", body: "How to protect your credit file by placing and removing a credit ban (credit freeze)." },
   ],
 
   myCreditFile: {
@@ -1475,6 +1478,164 @@ window.MeshContent = {
 
   // Full article bodies, block-structured like the loan pages (h/body/list/table).
   articles: {
+    "bad-credit-home-loans-perth-guide-2026": {
+      title: "Bad Credit Home Loans in Perth: The 2026 Guide to Defaults, Debt Agreements and Getting Back In",
+      date: "7 December 2026",
+      updated: "7 December 2026",
+      intro: "If a bank has said no because of your credit history, you are not out of options. You are in the wrong room. This guide explains how credit marks actually work, which lenders will look past them and on what terms, what it costs, and how most people get back to a mainstream rate within a couple of years.",
+      blocks: [
+        { h: "First, what \"bad credit\" actually means",
+          body: [
+            "Lenders do not see a label that says bad credit. They see a credit report with specific entries on it, each with a date and an amount, and they apply their own policy to each one. The same report can be a decline at one lender and an approval at another.",
+            "The entries that matter most, and how long they stay on an Australian credit report:",
+          ],
+          list: [
+            "Repayment history on existing loans and cards: the last 24 months of on-time, late or missed payments.",
+            "Defaults (an overdue amount of $150 or more, at least 60 days late, that the lender has listed): five years from the listing date, whether or not you have since paid it. A paid default shows as paid, which helps, but it does not disappear.",
+            "Court judgments: five years.",
+            "Serious credit infringements (where a lender believes you have left without intent to pay): seven years.",
+            "Part IX debt agreements and Part X personal insolvency agreements: five years from the start date, or two years after completion, whichever is later.",
+            "Bankruptcy: two years from the date of discharge, or five years from the date you entered it, whichever is later. It stays on the National Personal Insolvency Index permanently, which some lenders check.",
+            "Credit enquiries: five years. A run of enquiries in a short period can count against you even with no defaults.",
+          ],
+        },
+        { body: [
+          ["Before anything else, get your actual report. It is free from each of the three bureaus and our ", { t: "My Credit File guide", to: "my-credit-file" }, " walks you through it. Around one in five reports we see has something on it the client did not know about, or an entry that is wrong and can be removed."],
+        ]},
+        { h: "The three tiers of lenders, and where you fit",
+          body: ["It helps to think of Australian home loan lenders in three broad groups."],
+          numbered: [
+            { t: "Mainstream banks", b: "The major banks and most second-tier banks. They want a clean file: no unpaid defaults, no insolvency, and a tidy repayment history. Some will accept a small paid default that is more than a year or two old, particularly a telco or utility default, but policy is tight and often applied by an automated score." },
+            { t: "Near-prime lenders", b: "Banks and non-banks with a bit more room. They will often accept paid defaults, a short run of late payments with an explanation, or a discharged bankruptcy after a waiting period. Rates sit a little above the mainstream, and a larger deposit helps." },
+            { t: "Specialist lenders", b: "Non-bank lenders whose whole business is lending to people the banks decline: unpaid defaults, multiple defaults, a current or recent debt agreement, bankruptcy discharged yesterday, self-employed without full financials, or ATO debt. They assess the story behind the file, not just the score. Rates are higher and there are fees, which we cover below." },
+          ],
+        },
+        { body: [
+          ["The job of a broker in this space is matching your file to the right tier the first time. Every declined application adds an enquiry to your report and makes the next one harder, so the order you apply in matters more than almost anything else. We work with 40+ lenders across all three tiers; see our ", { t: "bad credit home loans page", to: "bad-credit-home-loans" }, " for how we approach it."],
+        ]},
+        { h: "What a specialist loan really costs",
+          body: [
+            "Honesty matters here, because the specialist tier is where people get hurt by surprises. In general terms, and it varies with the lender and the size of the credit issue:",
+          ],
+          list: [
+            "Interest rate: typically one to three percentage points above a mainstream variable rate. The more recent and more serious the credit event, the higher the rate.",
+            "Risk fee: in place of Lenders Mortgage Insurance, most specialist lenders charge a one-off risk fee, often between 1% and 2% of the loan, which can usually be added to the loan.",
+            "Deposit: expect to need 10% to 20%. A 5% deposit is possible only with relatively minor, paid credit issues at a near-prime lender.",
+            "Application and ongoing fees: generally higher than the mainstream. We put every fee in writing before you apply.",
+          ],
+        },
+        { body: [
+          "On a $500,000 loan, a rate two percentage points higher costs roughly $650 a month more than the mainstream rate. That is real money, which is why a specialist loan should be a bridge, not a destination.",
+        ]},
+        { h: "The bridge, not the destination: getting back to a mainstream rate",
+          body: [
+            "Most clients who start with a specialist lender refinance to a mainstream or near-prime lender within one to three years. Three things make that possible:",
+          ],
+          list: [
+            "Time. Defaults age, and most mainstream lenders care far more about a default from four years ago than one from last year. Bankruptcy and debt agreements become acceptable to more lenders once they have been off the file for a while.",
+            "A clean repayment history on the new loan. Twelve to twenty-four months of on-time home loan repayments is the single strongest signal you can give the next lender.",
+            "Equity. Repayments plus any growth in value lower your loan-to-value ratio, which opens up lenders that would not touch a 90% loan with a credit mark on the file.",
+          ],
+        },
+        { body: [
+          ["We diarise a review for every specialist loan we arrange, usually at the twelve-month mark, and run the numbers on refinancing out. That review is free and it is the same ", { t: "home loan review", to: "home-loan-review" }, " we offer every client."],
+        ]},
+        { h: "Specific situations",
+          body: ["A few of the situations we see most often in Perth, and what generally applies. None of this is a promise; it is where the conversation usually starts."],
+          numbered: [
+            { t: "A paid default under $1,000", b: "Often a phone or power bill from a house move. Many near-prime lenders and some mainstream lenders will accept it, especially if it is more than twelve months old and you can explain it in a sentence. This is the most fixable credit issue there is." },
+            { t: "Several defaults, some unpaid", b: "Specialist territory for now. Paying the defaults does not remove them, but lenders view paid defaults more kindly, and it is usually worth clearing small ones before applying." },
+            { t: "A Part IX debt agreement", b: "Some specialist lenders will consider you while the agreement is still running, with a larger deposit. More options open once it is completed, and the mainstream generally waits until it has left the file." },
+            { t: "Discharged bankruptcy", b: "A small number of specialist lenders will lend from the day of discharge with a 20% to 30% deposit. Options widen at one year, and again at two years when the listing comes off the file." },
+            { t: "Self-employed with ATO debt", b: ["Common in Perth's trades and mining services. Specialist lenders can often refinance the tax debt into the home loan or lend alongside a payment plan. Our ", { t: "ATO debt page", to: "ato-debt" }, " covers it."] },
+            { t: "Missed home loan repayments in the last year", b: "The hardest one, because a current lender's arrears are visible to everyone. Talk to your lender's hardship team first, get the account current if you can, and then we look at options. There is no judgement in this; it is the most common call we get after a rate rise." },
+          ],
+        },
+        { h: "What to do before you apply",
+          body: ["In this order:"],
+          list: [
+            ["Get all three credit reports and check them for errors. Our ", { t: "credit file guide", to: "my-credit-file" }, " shows how, and we help dispute anything that should not be there."],
+            "Pay out any small unpaid defaults and keep the receipts.",
+            "Stop applying for anything, including buy-now-pay-later and store cards, for at least three months. Each application is an enquiry.",
+            ["Get every existing repayment on time for as long as possible before the application. Our ", { t: "Money by Design budget planner", to: "money-by-design" }, " helps if cash flow is the problem."],
+            "Talk to a broker before you talk to a lender. One conversation with us costs nothing and avoids the declined applications that make everything harder.",
+          ],
+        },
+        { h: "A note on what we will and will not say",
+          body: [
+            "We will tell you plainly if now is not the right time to apply and what would need to change. We will not put you into a specialist loan if a six-month wait would get you a mainstream one. And we will never say you are approved before a lender has.",
+            "If a bank has said no, that is one lender's policy on one day. It is not a verdict on you.",
+          ],
+        },
+      ],
+      closing: "If your credit history is the thing standing between you and a home loan, book a free, no-judgement chat. We will read your file with you, tell you honestly where you stand, and map the quickest route back to a mainstream rate.",
+      ctaCalc: { route: "bad-credit-home-loans", label: "Bad credit home loans" },
+      disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Credit reporting timeframes are from the Privacy Act and the Office of the Australian Information Commissioner. Lender policies, rates and fees vary and change without notice; the ranges quoted are indicative only. Nothing here is a promise of approval. Consider whether the information is right for you and seek advice before acting.",
+    },
+    "fifo-home-loans-perth": {
+      title: "FIFO Home Loans in Perth: How Lenders Assess Roster, Allowance and Mining Income",
+      date: "7 December 2026",
+      updated: "7 December 2026",
+      intro: "Fly-in fly-out income is often strong, but it does not look like a nine-to-five payslip, and lenders are not all equal at reading it. Here is what counts, what gets discounted, and how to present a roster income so you are assessed on what you actually earn.",
+      blocks: [
+        { h: "Why FIFO income is assessed differently",
+          body: [
+            "A lender's job is to work out what you will reliably earn over the life of the loan, not what you earned last fortnight. FIFO pay is built from several parts with different levels of certainty: a base salary, site or roster allowances, overtime, bonuses, and sometimes a living-away-from-home allowance. Each part is treated differently, and the treatment varies more between lenders than almost any other income type we deal with.",
+            "That is why two FIFO workers on the same pay can be told very different borrowing figures by two banks. Neither bank is wrong; they have different policies. The skill is knowing which policy fits your payslip.",
+          ],
+        },
+        { h: "What generally counts, and at how much",
+          body: ["In broad terms, across the lenders we use:"],
+          list: [
+            "Base salary: counted at 100%. Permanent full-time employment past probation is the easiest case.",
+            "Site, roster and shift allowances: many lenders count these at 100% if they are a fixed part of your employment contract or have been paid consistently for 12 months or more. Others shade them to 80%. A few ignore them unless they appear on a letter from your employer.",
+            "Overtime: usually counted at 80%, sometimes 100% where it is an industry norm (mining, resources, emergency services) and shown as regular over 12 months. Irregular overtime may be excluded.",
+            "Bonuses and incentive payments: typically need a two-year history and are shaded to 80% or averaged across two years. A single-year bonus is often left out.",
+            "Living-away-from-home allowance and meal allowances: frequently excluded, because they reimburse costs rather than add to income. Some lenders include them if they are taxable and consistent.",
+            "Casual and labour-hire FIFO: usually needs six to twelve months in the role, and some lenders cap casual income or require a longer history.",
+          ],
+        },
+        { body: [
+          "The practical result is that the gap between the most generous and the least generous lender can be 20% or more of your assessable income, which on a mining salary is a six-figure difference in borrowing capacity.",
+        ]},
+        { h: "The documents that make the difference",
+          body: ["FIFO applications live or die on paperwork. The pack that gets the best assessment usually has:"],
+          list: [
+            "Your two most recent payslips showing year-to-date figures, with allowances and overtime itemised rather than rolled into one line.",
+            "Last year's PAYG payment summary or income statement from the ATO, so the lender can see the full-year total.",
+            "Your employment contract or a letter from HR confirming your roster, your allowances and that your role is permanent.",
+            "Three months of bank statements showing the pay landing. Lenders look for consistency between payslips and deposits.",
+            "If you have changed employers recently, a letter confirming the new role and that probation has passed, plus the previous employer's payment summary to show continuity in the industry.",
+          ],
+        },
+        { h: "Roster, contracts and probation",
+          body: [
+            "A permanent role on a stable swing (two and one, eight and six, and so on) is treated like any other permanent job. Where things get harder is a fixed-term contract, a role still in probation, or a recent switch from one site to another. Most lenders want either twelve months in the current role or two years in the same industry; contract workers may need a longer history or a contract renewal in hand.",
+            "Changing jobs during an application is the most common way a FIFO loan falls over. If a move is coming, tell us first and we will time the application around it.",
+          ],
+        },
+        { h: "Buying where you work, or where your family lives",
+          body: [
+            ["Most of our FIFO clients live in Perth, the Hills or the south-west and fly to site, so the property is a normal metropolitan or regional purchase. The ", { t: "5% Deposit Scheme", to: "buy-first-home-perth-5-percent-deposit" }, ", Keystart and a family guarantee all work for FIFO income, and the ", { t: "First Home Buyers page", to: "first-home-buyers" }, " covers each one."],
+            "Buying in a mining town itself is a different conversation. Lenders apply postcode restrictions and lower maximum loan-to-value ratios in places like Karratha, Port Hedland and Newman, because values there move with the commodity cycle. It is still possible, but the deposit required and the lender choice both narrow.",
+          ],
+        },
+        { h: "The buffer question",
+          body: [
+            "Lenders assess every applicant at their actual rate plus a 3% serviceability buffer, and they also look at how much of your income is variable. The more of your pay that comes from overtime and allowances, the more a conservative lender will want to see a cushion.",
+            ["Our advice is the same one we give every mining household: borrow what still works if the overtime dries up or the roster changes, not the maximum a lender will approve. Our ", { t: "borrowing power calculator", to: "calc-borrowing-power" }, " gives a starting figure, and we run the real numbers against the lenders that treat FIFO income well."],
+          ],
+        },
+        { h: "How we handle FIFO appointments",
+          body: [
+            "Most FIFO clients cannot do a weekday office appointment, so almost everything is done by phone and video on your days off, with documents signed online. If you are on site when a lender needs something, we handle it with your partner or wait for your swing. It is how we have worked with mining families from the Hills for years.",
+          ],
+        },
+      ],
+      closing: "If you are on a FIFO roster and want your income assessed properly, book a free chat on your next days off. We will tell you which lenders count your allowances, what you could realistically borrow, and what a comfortable repayment looks like if the roster changes.",
+      ctaCalc: { route: "calc-borrowing-power", label: "Borrowing power calculator" },
+      disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Income assessment policies vary between lenders and change without notice; the percentages quoted are indicative of common practice, not any lender's published policy. Consider whether the information is right for you and seek advice before acting.",
+    },
     "perth-home-values-fall-2026": {
       title: "Perth Home Values Fell 7.2% This Quarter. What It Means If You Bought Recently, or Are About To",
       date: "2 December 2026",
