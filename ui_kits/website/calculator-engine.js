@@ -592,8 +592,17 @@
     var homeBalance = Math.max(0, +home.balance || 0);
     var homeRate = +home.rate || 0;
 
-    var homePay = levelRepayment(homeBalance, homeRate, remMonths);
-    var homeInterest = homePay * remMonths - homeBalance;
+    var scheduled = levelRepayment(homeBalance, homeRate, remMonths);
+    /* If the household pays more than the scheduled repayment, the before
+       path uses what they actually pay (clears sooner, less interest). A
+       figure below the scheduled amount falls back to the schedule. */
+    var actual = +home.repayment || 0;
+    var homeMonths = remMonths, homePay = scheduled, usedActual = false;
+    if (actual > scheduled + 0.005) {
+      var am = monthsToClear(homeBalance, homeRate, actual);
+      if (isFinite(am) && am <= remMonths) { homeMonths = am; homePay = actual; usedActual = true; }
+    }
+    var homeInterest = homePay * homeMonths - homeBalance;
 
     var debtRows = debts.map(function (d) {
       var n = monthsToClear(+d.balance, +d.rate, +d.repayment);
@@ -608,7 +617,7 @@
     });
 
     var before = { monthly: homePay + debtPay, interest: homeInterest + debtInterest,
-      months: Math.max(remMonths, longest), anyNeverClears: anyNeverClears };
+      months: Math.max(homeMonths, longest), anyNeverClears: anyNeverClears };
 
     var newBalance = homeBalance + debtTotal + costs;
 
@@ -624,11 +633,13 @@
     var splitMonths = Math.round(splitYears * 12);
     var splitPay = levelRepayment(debtTotal + costs, homeRate, splitMonths);
     var split = { monthly: homePay + splitPay, interest: homeInterest + (splitPay * splitMonths - (debtTotal + costs)),
-      months: remMonths, years: splitYears };
+      months: Math.max(homeMonths, splitMonths), years: splitYears };
 
     return { ok: debtRows.length > 0 && homeBalance > 0, before: before, minimum: minimum, same: same, split: split,
-      debts: debtRows, home: { balance: homeBalance, rate: homeRate, months: remMonths, monthly: homePay, interest: homeInterest },
-      debtTotal: debtTotal, costs: costs, newBalance: newBalance };
+      debts: debtRows, home: { balance: homeBalance, rate: homeRate, months: homeMonths, monthly: homePay, scheduled: scheduled,
+        usedActual: usedActual, interest: homeInterest },
+      debtTotal: debtTotal, debtRepayments: debtPay, costs: costs, newBalance: newBalance,
+      freed: (homePay + debtPay) - minPay };
   }
 
   /* ==========================================================================

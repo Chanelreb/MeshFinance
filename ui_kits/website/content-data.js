@@ -1022,6 +1022,16 @@ window.MeshContent = {
         { when: "In a year's time", t: "Sit down again and plan to clear it", b: "With cash flow steady, we work out how to attack the consolidated debt: extra repayments, a short split, or a restructure. The aim is gone in years, not decades." },
       ],
     },
+    freedCash: {
+      title: "What we do with the freed-up cash",
+      intro: "The monthly saving is the whole point, and it's also the biggest risk. If it just disappears into the week, you've stretched your debt over decades for nothing. So before anything settles, we agree on where every dollar of it goes.",
+      steps: [
+        { t: "We go through your budget together", b: ["First job is a proper look at what's actually coming in and going out, not what you think is. Our ", { t: "Money by Design", to: "money-by-design" }, " session finds the leaks and sets a realistic weekly number to live on."] },
+        { t: "Buffer first", b: "A slice of the saving goes into an offset or savings account until you've got a few weeks of expenses behind you. That's what stops the next car repair going straight back on a card." },
+        { t: "Then back into the loan", b: "Once the buffer's there, the rest goes to extra repayments or into the short split. The calculator above shows what that does: same money out the door as today, years off the loan and tens of thousands less interest." },
+        { t: "Close the gaps", b: "We cut the card limits or close them, and cancel the buy-now-pay-later accounts, so the freed-up cash can't quietly get absorbed by new debt." },
+      ],
+    },
     helps: { title: "When consolidating tends to help", list: [
       "You've got several debts at rates well above your home loan rate. Credit cards and personal loans are the usual suspects.",
       "You'll put most of the freed-up money back into the loan, or use a short split.",

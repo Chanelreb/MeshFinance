@@ -302,6 +302,24 @@ test("consolidation: a debt whose repayment never covers interest is flagged", (
   const x = consolidateDebts({ home: { balance: 500000, rate: 6, years: 20 }, debts: [{ balance: 10000, rate: 22, repayment: 150 }] });
   assert.ok(x.debts[0].neverClears && x.before.anyNeverClears);
 });
+test("consolidation: actual home repayment above schedule shortens the before path", () => {
+  const base = { home: { balance: 500000, rate: 6, years: 20 }, debts: [{ balance: 10000, rate: 22, repayment: 300 }] };
+  const sched = consolidateDebts(base);
+  const paid = consolidateDebts({ ...base, home: { ...base.home, repayment: 4500 } });
+  assert.ok(paid.home.usedActual);
+  assert.ok(paid.home.months < sched.home.months);
+  assert.ok(paid.before.interest < sched.before.interest);
+  assert.ok(Math.abs(paid.before.monthly - (4500 + 300)) < 1e-6);
+  assert.ok(Math.abs(paid.freed - (4800 - paid.minimum.monthly)) < 1e-6);
+});
+test("consolidation: actual home repayment below schedule falls back to the schedule", () => {
+  const base = { home: { balance: 500000, rate: 6, years: 20 }, debts: [{ balance: 10000, rate: 22, repayment: 300 }] };
+  const sched = consolidateDebts(base);
+  const low = consolidateDebts({ ...base, home: { ...base.home, repayment: 1000 } });
+  assert.strictEqual(low.home.usedActual, false);
+  assert.ok(Math.abs(low.home.monthly - sched.home.monthly) < 1e-9);
+  assert.ok(Math.abs(low.debtRepayments - 300) < 1e-9);
+});
 test("consolidation: no debts means not ok", () => assert.strictEqual(consolidateDebts({ home: { balance: 500000, rate: 6, years: 20 }, debts: [] }).ok, false));
 test("consolidation: zero-rate debt is handled", () => {
   const x = consolidateDebts({ home: { balance: 500000, rate: 6, years: 20 }, debts: [{ balance: 6000, rate: 0, repayment: 250 }] });

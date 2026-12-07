@@ -500,6 +500,7 @@ function CalculatorScreen({ onNav, kind = "loan-repayment" }) {
     const [homeRate, setHomeRate] = useState(6.25);
     const [homeYears, setHomeYears] = useState(25);
     const [costs, setCosts] = useState(800);
+    const [homeRepay, setHomeRepay] = useState(null);
     const [debts, setDebts] = useState([
       { label: "Credit card", balance: 15000, rate: 20.5, repayment: 450 },
       { label: "Personal loan", balance: 20000, rate: 12.5, repayment: 475 },
@@ -511,15 +512,20 @@ function CalculatorScreen({ onNav, kind = "loan-repayment" }) {
     const removeDebt = (i) => setDebts((ds) => ds.filter((_, k) => k !== i));
     const { Coins, Home: HomeIcon, Refi, Clock } = window.MeshIcons;
 
-    const r = window.MeshCalc.consolidateDebts({ home: { balance: homeBalance, rate: homeRate, years: homeYears }, costs, debts, splitYears: 5 });
+    const scheduledHome = window.MeshCalc.levelRepayment(homeBalance, homeRate, Math.max(1, Math.round(homeYears * 12)));
+    const homeRepayUsed = homeRepay == null ? Math.round(scheduledHome) : homeRepay;
+    const r = window.MeshCalc.consolidateDebts({ home: { balance: homeBalance, rate: homeRate, years: homeYears, repayment: homeRepayUsed }, costs, debts, splitYears: 5 });
     const yrs = (m) => { if (!isFinite(m)) return "never"; const y = Math.floor(m / 12), mo = Math.round(m % 12); return (y ? y + (y === 1 ? " year" : " years") : "") + (y && mo ? " " : "") + (mo ? mo + (mo === 1 ? " month" : " months") : "") || "now"; };
     const monthlySaving = r.before.monthly - r.minimum.monthly;
     const extraInterest = r.minimum.interest - r.before.interest;
     const sameSaving = r.before.interest - r.same.interest;
     const sooner = r.home.months - r.same.months;
     const debtRepay = debts.reduce((s, d) => s + (+d.repayment || 0), 0);
-    const sub = r.ok && sameSaving > 0 && sooner > 0
-      ? `Keep paying what you pay today after consolidating and you'd be debt-free about ${yrs(sooner)} sooner, with about ${fmt(sameSaving)} less interest than now.`
+    const todayTotal = r.home.monthly + debtRepay;
+    const freed = todayTotal - r.minimum.monthly;
+    const sub = r.ok && freed > 0
+      ? `On minimum repayments that freedom costs about ${fmt(Math.abs(extraInterest))} ${extraInterest >= 0 ? "more" : "less"} interest over the loan.` +
+        (sameSaving > 0 && sooner > 0 ? ` Put the ${fmt(freed)} back into the loan instead and you'd be debt-free about ${yrs(sooner)} sooner, with about ${fmt(sameSaving)} less interest than now.` : "")
       : (r.before.anyNeverClears ? "One of your debts never clears at its current repayment, so its interest is open-ended and left out of the before figure." : "");
 
     const least = r.ok ? Math.min(r.before.interest, r.minimum.interest, r.same.interest, r.split.interest) : 0;
@@ -558,6 +564,8 @@ function CalculatorScreen({ onNav, kind = "loan-repayment" }) {
               <AmountField label="Home loan balance" value={homeBalance} set={setHomeBalance} prefix="$" step={1000} hint="Roughly what you still owe."/>
               <AmountField label="Home loan interest rate" value={homeRate} set={setHomeRate} prefix="%" step={0.01} hint="Your current variable rate (p.a.)."/>
               <AmountField label="Years remaining" value={homeYears} set={setHomeYears} step={1} hint="Years left on the loan term."/>
+              <AmountField label="Current home loan repayment" value={homeRepayUsed} set={setHomeRepay} prefix="$" step={10}
+                hint={homeRepay == null ? "We've prefilled the minimum for these figures. Change it to what you actually pay each month." : (r.home.usedActual ? "Paying above the minimum. We've used your figure." : "Below the minimum for these figures, so we've used the minimum.")}/>
               <AmountField label="Consolidation costs" value={costs} set={setCosts} prefix="$" step={50} hint="Discharge, application and government fees, added to the loan."/>
             </div>
             <div style={{...c.sectionT, marginTop:6}}>Debts you'd roll in</div>
@@ -592,18 +600,27 @@ function CalculatorScreen({ onNav, kind = "loan-repayment" }) {
               <span style={c.resultLabel}>Your result</span>
               {!r.ok ? (
                 <span style={c.compareHeadline}>Add at least one debt to compare.</span>
-              ) : monthlySaving > 0 ? (
+              ) : freed > 0 ? (
                 <React.Fragment>
-                  <span style={c.resultKicker}>Consolidate on minimum repayments and it's</span>
+                  <span style={c.resultKicker}>Your monthly budget, before and after</span>
                   <div style={c.statTiles}>
                     <div style={c.statTile}>
-                      <span style={c.statV}>{fmt(monthlySaving)}</span>
-                      <span style={c.statL}>lower each month</span>
+                      <span style={c.statL}>What you pay today</span>
+                      <span style={c.statV}>{fmt(todayTotal)}</span>
+                      <span style={c.statFoot}>Home loan {fmt(r.home.monthly)} + other debts {fmt(debtRepay)}</span>
                     </div>
                     <div style={c.statTile}>
-                      <span style={c.statV}>{fmt(Math.abs(extraInterest))}</span>
-                      <span style={c.statL}>{extraInterest >= 0 ? "more" : "less"} interest over the loan</span>
+                      <span style={c.statL}>After consolidating</span>
+                      <span style={c.statV}>{fmt(r.minimum.monthly)}</span>
+                      <span style={c.statFoot}>One repayment, minimum over {homeYears} years</span>
                     </div>
+                  </div>
+                  <div style={c.freedTile}>
+                    <div>
+                      <span style={c.freedL}>Freed up in your budget</span>
+                      <span style={c.freedV}>{fmt(freed)}<span style={c.freedPer}> a month</span></span>
+                    </div>
+                    <span style={c.freedYear}>{fmt(freed * 12)} a year</span>
                   </div>
                 </React.Fragment>
               ) : (
@@ -626,6 +643,7 @@ function CalculatorScreen({ onNav, kind = "loan-repayment" }) {
             <div style={c.breakEvenBox}>
               <span style={c.breakEvenLabel}>Breathing space, not a finish line</span>
               <span style={c.breakEvenBody}>Consolidating is a short-term move to get your cash flow back on track, not a long-term way to carry debt. It gives you room to catch up. Then, in about a year, we sit down again and make a plan to tackle the debt and get rid of it.</span>
+              {r.ok && freed > 0 && <span style={c.breakEvenBody}>The first thing we do with the {fmt(freed)} is go through your budget together and decide where it goes: a buffer first, then back into the loan. Details below.</span>}
             </div>
             <div style={c.resultFoot}>
               <Button block size="lg" onClick={()=>onNav("debt-consolidation-loans")} iconRight={<ArrowRight width={18} height={18}/>}>How we'd structure it</Button>
@@ -822,6 +840,24 @@ function DebtConsolidationInfo({ onNav }) {
                 </div>
                 <div style={info.stepT}>{s.t}</div>
                 <div style={info.numB}>{s.b}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {d.freedCash && (
+        <div style={info.block}>
+          <h2 style={info.h2}>{d.freedCash.title}</h2>
+          <p style={{...info.p, maxWidth:760}}>{d.freedCash.intro}</p>
+          <div style={{...info.stepGrid, gridTemplateColumns: isMobile ? "1fr" : "repeat(2,1fr)"}}>
+            {d.freedCash.steps.map((s,i)=>(
+              <div key={i} style={{...info.stepCard, border:"1px solid var(--border-subtle)"}}>
+                <div style={info.stepTop}>
+                  <span style={info.stepNum}>{i+1}</span>
+                  <span style={info.stepT}>{s.t}</span>
+                </div>
+                <div style={info.numB}>{Array.isArray(s.b) ? s.b.map((run,k)=> typeof run === "string" ? run : <L key={k} to={run.to}>{run.t}</L>) : s.b}</div>
               </div>
             ))}
           </div>
@@ -1600,6 +1636,12 @@ const c = {
   statTile: { background:"rgba(255,255,255,.14)", border:"1px solid rgba(255,255,255,.22)", borderRadius:"var(--radius-md)", padding:"12px 14px", display:"flex", flexDirection:"column", gap:2 },
   statV: { fontFamily:"var(--font-display)", fontWeight:800, fontSize:26, lineHeight:1.05, letterSpacing:"-.02em" },
   statL: { fontSize:12.5, color:"rgba(255,255,255,.88)", lineHeight:1.35 },
+  statFoot: { fontSize:11.5, color:"rgba(255,255,255,.78)", lineHeight:1.35, marginTop:2 },
+  freedTile: { marginTop:10, background:"#fff", color:"var(--navy-700)", borderRadius:"var(--radius-md)", padding:"14px 16px", display:"flex", flexWrap:"wrap", alignItems:"flex-end", justifyContent:"space-between", gap:"8px 12px", boxShadow:"var(--shadow-sm)" },
+  freedL: { display:"block", fontSize:12.5, fontWeight:700, color:"var(--color-primary)", textTransform:"uppercase", letterSpacing:".04em", marginBottom:2 },
+  freedV: { fontFamily:"var(--font-display)", fontWeight:800, fontSize:32, lineHeight:1, letterSpacing:"-.02em", color:"var(--navy-700)", whiteSpace:"nowrap" },
+  freedPer: { fontSize:14, fontWeight:600, color:"var(--text-muted)", letterSpacing:0 },
+  freedYear: { fontSize:13, fontWeight:700, color:"var(--green-600)", background:"var(--green-50)", borderRadius:999, padding:"4px 10px", whiteSpace:"nowrap" },
   resultNote: { marginTop:12, fontSize:13.5, lineHeight:1.5, color:"#fff", background:"rgba(255,255,255,.12)", borderLeft:"3px solid rgba(255,255,255,.7)", borderRadius:"0 var(--radius-sm) var(--radius-sm) 0", padding:"10px 12px" },
   optCard: { background:"#fff", padding:"16px 18px 18px", display:"flex", flexDirection:"column", gap:7 },
   optCardWin: { background:"var(--green-50)" },
