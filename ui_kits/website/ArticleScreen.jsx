@@ -59,6 +59,7 @@ function ArticleScreen({ onNav, slug }) {
   const rt = (content) => Array.isArray(content)
     ? content.map((run, ri) => {
         if (typeof run === "string") return run;
+        if (run.strong) return <strong key={ri} style={artS.strong}>{run.t}</strong>;
         if (run.href) return (
           <a key={ri} href={run.href} target="_blank" rel="noopener noreferrer" style={artS.link}>{run.t}</a>
         );
@@ -126,7 +127,7 @@ function ArticleScreen({ onNav, slug }) {
                 <div style={artS.numGrid}>
                   {b.numbered.map((n,j)=>(
                     <div key={j} style={artS.numCard}>
-                      <span style={artS.numBadge}>{j+1}</span>
+                      <span style={artS.numBadge}>{(b.start || 1) + j}</span>
                       <div>
                         <div style={artS.numT}>{rt(n.t)}</div>
                         <div style={artS.numB}>{rt(n.b)}</div>
@@ -195,7 +196,8 @@ const artS = {
   closingBtns: { display:"flex", gap:12, flexWrap:"wrap", alignItems:"center" },
   disclaimer: { fontSize:12.5, lineHeight:1.55, color:"var(--text-subtle)", fontStyle:"italic", margin:"22px 0 0" },
   link: { color:"var(--color-primary)", fontWeight:600, textDecoration:"underline", textUnderlineOffset:2 },
-  numGrid: { display:"grid", gap:14 },
+  numGrid: { display:"grid", gap:14, marginTop:14 },
+  strong: { color:"var(--navy-700)", fontWeight:700 },
   numCard: { display:"flex", gap:14, padding:"14px 16px", background:"var(--blue-50)", borderRadius:"var(--radius-md)" },
   numBadge: { flex:"none", width:28, height:28, borderRadius:"50%", background:"var(--color-primary)", color:"#fff",
     display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"var(--font-display)", fontWeight:700, fontSize:13 },

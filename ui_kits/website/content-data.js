@@ -1609,7 +1609,12 @@ window.MeshContent = {
             "Once we've read your file with you, we'll tell you which of the steps below actually apply to you. Some people need all of them. Plenty need one or two. Do them in the wrong order, or do ones you didn't need, and you can set yourself back months. So speak to us first.",
           ],
           numbered: [
-            { t: "Talk to a broker first", b: "Before you pay anything, dispute anything or apply anywhere. We look at your report, work out which lender tier fits, and map out exactly what needs to happen next." },
+            { t: "Talk to a broker first", b: [{ t: "Before you pay anything, dispute anything or apply anywhere.", strong: true }, " We look at your report, work out which lender tier fits, and map out exactly what needs to happen next."] },
+          ],
+        },
+        { body: ["The steps below are the ones we may go through together, if they're needed. We'll tell you which ones apply to you."],
+          start: 2,
+          numbered: [
             { t: "Get all three credit reports and check them for errors", b: ["Our ", { t: "credit file guide", to: "my-credit-file" }, " shows you how, and we'll help dispute anything that shouldn't be there."] },
             { t: "Pay out any small unpaid defaults", b: "Only the ones we agree are worth clearing, and keep the receipts." },
             { t: "Stop applying for anything", b: "Including buy-now-pay-later and store cards, for at least three months. Every application is an enquiry on your file." },
