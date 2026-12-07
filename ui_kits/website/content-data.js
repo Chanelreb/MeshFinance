@@ -885,6 +885,7 @@ window.MeshContent = {
         { q: "Can ATO or tax debt be included?", a: "Often, yes. We work with lenders who accept ATO debt in consolidation, see our ATO Tax Debt Loans page for the details." },
       ],
       links: [
+        { label: "Debt Consolidation Calculator", id: "calc-debt-consolidation" },
         { label: "ATO Tax Debt Loans", id: "ato-debt" },
         { label: "Bad Credit Home Loans", id: "bad-credit-home-loans" },
         { label: "Extra & Lump Sum Repayments Calculator", id: "calc-extra-repayment" },
@@ -997,9 +998,41 @@ window.MeshContent = {
       { emoji: "🐷", title: "Grow My Savings", name: "Saving Calculator", id: "calc-savings", body: "See how a regular deposit and interest rate can grow your savings balance over time." },
       { emoji: "💵", title: "Extra & Lump Sum Repayments", name: "Extra & Lump Sum Repayment Calculator", id: "calc-extra-repayment", body: "See how paying extra each month, adding a one-off lump sum, or doing both, can cut your loan term and interest bill." },
       { emoji: "⏳", title: "How Long to Repay?", name: "How Long to Repay Calculator", id: "calc-how-long", body: "Find out how long it'll take to pay off your loan at a given repayment amount." },
+      { emoji: "🧹", title: "Should I Consolidate?", name: "Debt Consolidation Calculator", id: "calc-debt-consolidation", body: "Roll credit cards, personal and car loans into your home loan and see the honest trade-off: lower monthly repayments against total interest, three ways." },
       { emoji: "⚖️", title: "Offset or Redraw?", name: "Offset vs Redraw Calculator", id: "calc-offset-vs-redraw", body: "Compare a loan with an offset account against a cheaper redraw-only loan, and find your break-even offset balance." },
     ],
     closing: "Start Calculating Today! Our calculators are free, easy to use, and designed to help you make better financial decisions.",
+  },
+
+  /* Educational copy under the debt consolidation calculator. */
+  debtConsolidationCalc: {
+    intro: "The calculator compares four paths for the same debts, from today until everything is paid off, using the figures you enter.",
+    howItWorks: [
+      { h: "Keep debts separate", body: "Your home loan runs to the end of its term at your rate. Each other debt is paid off at its current repayment and rate, and the calculator works out how long that takes and how much interest it costs. A debt whose repayment does not cover its interest never clears, so it is flagged." },
+      { h: "Consolidate, minimum repayments", body: "The debts and the consolidation costs are added to your home loan balance and repaid over the remaining term at the home loan rate. This gives the lowest monthly repayment and usually the highest total interest, because short-term debt is stretched over decades." },
+      { h: "Consolidate, keep paying the same", body: "The same consolidation, but you keep paying the total you pay today. The extra goes straight to principal, so the loan clears years earlier and total interest falls. This is where the real saving lives." },
+      { h: "Consolidate as a 5-year split", body: "The debts sit in a separate split of the home loan, at the home loan rate, cleared over five years, while the main loan runs as normal. A middle path: lower rate, but the short-term debt stays short-term." },
+    ],
+    helps: { title: "When consolidating tends to help", list: [
+      "Several debts at rates well above your home loan rate, especially credit cards and personal loans.",
+      "You will put most of the freed-up repayment back into the loan, or use a short split.",
+      "Cash flow is the problem and a lower monthly commitment stops missed payments and credit damage.",
+      "You have enough equity that the lender will not charge lenders mortgage insurance on the bigger loan.",
+      "One repayment and one lender is genuinely easier to manage for you.",
+    ] },
+    doesNot: { title: "When it tends not to", list: [
+      "The debts are small or nearly paid off: the fees can outweigh the interest saved.",
+      "You would pay only the minimum for 25 or 30 years, so a $20,000 car loan becomes decades of interest.",
+      "The cards would be run up again after consolidation. Closing or reducing limits is part of the plan.",
+      "Your home loan is fixed and the break cost is large.",
+      "The new loan would push you above 80% of your home's value, triggering lenders mortgage insurance.",
+    ] },
+    considerations: [
+      { t: "Total interest, not just the rate", b: "A 6% rate over 25 years can cost more than a 12% rate over 4 years. The calculator shows both numbers for a reason." },
+      { t: "Equity and loan-to-value", b: "Lenders usually want the consolidated loan under 80% of the property value to avoid LMI, and they value the property fresh. Falling values narrow the window." },
+      { t: "Fees and break costs", b: "Discharge fees, application fees, government fees and any fixed-rate break cost all add to the loan. Put them in the costs field." },
+      { t: "Habits and limits", b: "Consolidation clears the balances, not the behaviour. We talk about closing cards or lowering limits as part of the structure." },
+    ],
   },
 
   offsetVsRedraw: {

@@ -1,5 +1,5 @@
 /* Calculators, interactive tools driven by a `kind` prop.
-   kind: "loan-repayment" | "interest-only" | "stamp-duty" | "borrowing-power" | "savings" | "extra-repayment" | "how-long" | "offset-vs-redraw"
+   kind: "loan-repayment" | "interest-only" | "stamp-duty" | "borrowing-power" | "savings" | "extra-repayment" | "how-long" | "offset-vs-redraw" | "debt-consolidation" | ...
    Slider = range slider + typed number input (module scope so inputs keep focus across re-renders). */
 function CalculatorScreen({ onNav, kind = "loan-repayment" }) {
   const DS = window.MeshFinanceDesignSystem_5c98d0;
@@ -495,6 +495,114 @@ function CalculatorScreen({ onNav, kind = "loan-repayment" }) {
     );
   }
 
+  if (kind === "debt-consolidation") {
+    const [homeBalance, setHomeBalance] = useState(550000);
+    const [homeRate, setHomeRate] = useState(6.25);
+    const [homeYears, setHomeYears] = useState(25);
+    const [costs, setCosts] = useState(800);
+    const [debts, setDebts] = useState([
+      { label: "Credit card", balance: 15000, rate: 20.5, repayment: 450 },
+      { label: "Personal loan", balance: 20000, rate: 12.5, repayment: 475 },
+      { label: "Car loan", balance: 25000, rate: 9.3, repayment: 520 },
+    ]);
+    const DEBT_TYPES = ["Credit card", "Personal loan", "Car loan", "Buy now pay later", "Tax debt", "Other"];
+    const setDebt = (i, key, v) => setDebts((ds) => ds.map((d, k) => k === i ? { ...d, [key]: v } : d));
+    const addDebt = () => setDebts((ds) => ds.length >= 6 ? ds : ds.concat([{ label: "Other", balance: 5000, rate: 15, repayment: 200 }]));
+    const removeDebt = (i) => setDebts((ds) => ds.filter((_, k) => k !== i));
+
+    const r = window.MeshCalc.consolidateDebts({ home: { balance: homeBalance, rate: homeRate, years: homeYears }, costs, debts, splitYears: 5 });
+    const yrs = (m) => { if (!isFinite(m)) return "never"; const y = Math.floor(m / 12), mo = Math.round(m % 12); return (y ? y + (y === 1 ? " year" : " years") : "") + (y && mo ? " " : "") + (mo ? mo + (mo === 1 ? " month" : " months") : "") || "now"; };
+    const monthlySaving = r.before.monthly - r.minimum.monthly;
+    const extraInterest = r.minimum.interest - r.before.interest;
+    const sameSaving = r.before.interest - r.same.interest;
+    const sooner = r.home.months - r.same.months;
+    const headline = !r.ok ? "Add at least one debt to compare."
+      : monthlySaving > 0
+        ? `Consolidating could lower your repayments by about ${fmt(monthlySaving)} a month, but on minimum repayments it could cost about ${fmt(Math.abs(extraInterest))} ${extraInterest >= 0 ? "more" : "less"} in interest over the loan.`
+        : "On these figures consolidating would not lower your monthly repayments.";
+    const sub = r.ok && sameSaving > 0 && sooner > 0
+      ? `Keep paying what you pay today after consolidating and you could clear everything about ${yrs(sooner)} sooner and pay about ${fmt(sameSaving)} less interest than you would now.`
+      : (r.before.anyNeverClears ? "One of your debts never clears at its current repayment, so its interest is open-ended and excluded from the before figure." : "");
+
+    const col = (label, o, win, extra) => (
+      <div style={{...c.compareCard, ...(win ? c.compareCardWin : {})}}>
+        <span style={c.compareLabel}>{label}</span>
+        <div style={c.compareBigRow}>
+          <span style={c.compareBig}>{fmt(o.monthly)}<span style={c.perMonth}> /month</span></span>
+          {win && <Badge color="blue" dot>Least interest</Badge>}
+        </div>
+        <span style={c.compareSub}>{`Total interest ${fmt(o.interest)}`}</span>
+        <span style={c.compareSub}>{`Debt-free in ${yrs(o.months)}`}</span>
+        {extra && <span style={c.compareSub}>{extra}</span>}
+      </div>
+    );
+    const least = r.ok ? Math.min(r.before.interest, r.minimum.interest, r.same.interest, r.split.interest) : null;
+
+    return (
+      <Shell onNav={onNav} badge="Calculator" title="Debt Consolidation Calculator"
+        lead="See the honest trade-off of rolling credit cards, personal loans or a car loan into your home loan: what it does to your monthly repayments, and what it does to the total interest you pay. Three ways to do it, side by side."
+        note="An estimate only. It assumes level monthly repayments, no rate changes, and that your lender will approve the consolidation. It does not include lenders mortgage insurance, break costs on fixed loans, or whether the loan suits you.">
+        <div style={{...c.layout, ...(isMobile ? c.layoutMobile : {})}}>
+          <Card elevation="shadow" style={{padding:28}}>
+            <div style={c.sectionT}>Your home loan</div>
+            <div style={{...c.fieldGrid, ...(isMobile ? c.fieldGridMobile : {})}}>
+              <AmountField label="Home loan balance" value={homeBalance} set={setHomeBalance} prefix="$" step={1000} hint="Roughly what you still owe."/>
+              <AmountField label="Home loan interest rate" value={homeRate} set={setHomeRate} prefix="%" step={0.01} hint="Your current variable rate (p.a.)."/>
+              <AmountField label="Years remaining" value={homeYears} set={setHomeYears} step={1} hint="Years left on the loan term."/>
+              <AmountField label="Consolidation costs" value={costs} set={setCosts} prefix="$" step={50} hint="Discharge, application and government fees, added to the loan."/>
+            </div>
+            <div style={c.sectionT}>Debts you would roll in</div>
+            {debts.map((d, i) => (
+              <div key={i} style={{...c.debtRow, ...(isMobile ? c.debtRowMobile : {})}}>
+                <div style={c.field}>
+                  <label style={c.label}>Type</label>
+                  <select value={d.label} onChange={(e)=>setDebt(i, "label", e.target.value)} style={c.select}>
+                    {DEBT_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
+                  </select>
+                </div>
+                <AmountField label="Balance" value={d.balance} set={(v)=>setDebt(i, "balance", v)} prefix="$" step={500}/>
+                <AmountField label="Rate" value={d.rate} set={(v)=>setDebt(i, "rate", v)} prefix="%" step={0.1}/>
+                <AmountField label="Monthly repayment" value={d.repayment} set={(v)=>setDebt(i, "repayment", v)} prefix="$" step={10}
+                  hint={r.debts[i] && r.debts[i].neverClears ? "Never clears at this repayment." : undefined}/>
+                <button type="button" onClick={()=>removeDebt(i)} aria-label={"Remove " + d.label} style={c.removeBtn}>Remove</button>
+              </div>
+            ))}
+            {debts.length < 6 && <button type="button" onClick={addDebt} style={c.addBtn}>+ Add another debt</button>}
+          </Card>
+
+          <Card padded={false} style={{...c.result, ...(isMobile ? c.resultMobile : {})}}>
+            <div style={c.resultTop}>
+              <span style={c.resultLabel}>Your result</span>
+              <span style={c.compareHeadline}>{headline}</span>
+              {sub && <span style={c.resultSub}>{sub}</span>}
+            </div>
+            <div style={c.compareHeading}>
+              <span style={c.compareHeadingT}>Four ways to handle {fmt(r.debtTotal)} of debt</span>
+              <span style={c.compareHeadingSub}>Monthly repayments, total interest from today until everything is paid off, and how long that takes.</span>
+            </div>
+            {r.ok && (
+              <div style={{...c.compareGrid, gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr"}}>
+                {col("Keep debts separate", r.before, r.before.interest === least, `Home loan ${fmt(r.home.monthly)} + debts ${fmt(r.before.monthly - r.home.monthly)}`)}
+                {col("Consolidate, minimum repayments", r.minimum, r.minimum.interest === least, "Everything repaid over the remaining home loan term.")}
+                {col("Consolidate, keep paying the same", r.same, r.same.interest === least, "Same total repayment as today, all going to the one loan.")}
+                {col("Consolidate as a 5-year split", r.split, r.split.interest === least, "Debts in a separate split cleared over 5 years at the home loan rate.")}
+              </div>
+            )}
+            <div style={c.breakEvenBox}>
+              <span style={c.breakEvenLabel}>The honest version</span>
+              <span style={c.breakEvenBody}>A lower rate is only half the story. Spreading short-term debt over a 25 or 30-year mortgage means paying interest on it for decades. The gain is real when the freed-up cash goes back into the loan, or when the debt sits in a short split. We structure it that way.</span>
+            </div>
+            <div style={c.resultFoot}>
+              <Button block size="lg" onClick={()=>onNav("debt-consolidation-loans")} iconRight={<ArrowRight width={18} height={18}/>}>How we structure debt consolidation</Button>
+            </div>
+          </Card>
+        </div>
+
+        <DebtConsolidationInfo onNav={onNav}/>
+      </Shell>
+    );
+  }
+
   if (kind === "max-purchase-price") {
     return <MaxPurchasePriceCalculator onNav={onNav} contactUrl="/contact"/>;
   }
@@ -632,6 +740,63 @@ function AmountField({ label, value, set, prefix, hint, step = 1 }) {
           style={{...c.numInput, ...(prefix ? c.numInputPad : {})}}/>
       </div>
       {hint && <span style={c.inputHint}>{hint}</span>}
+    </div>
+  );
+}
+
+/* Educational content block for the debt consolidation calculator, data-driven. */
+function DebtConsolidationInfo({ onNav }) {
+  const { Check: CheckIcon } = window.MeshIcons;
+  const d = window.MeshContent.debtConsolidationCalc;
+  const isMobile = window.useIsMobile();
+  if (!d) return null;
+  const L = ({ to, children }) => <a href={window.meshHref(to)} onClick={(e)=>{e.preventDefault(); onNav(to);}} style={{color:"var(--color-primary)", fontWeight:600}}>{children}</a>;
+  return (
+    <div style={info.wrap}>
+      <div style={info.block}>
+        <h2 style={info.h2}>How the calculator works</h2>
+        <p style={info.p}>{d.intro}</p>
+        <div style={info.numGrid}>
+          {d.howItWorks.map((s,i)=>(
+            <div key={i} style={info.numCard}>
+              <div style={info.numT}>{s.h}</div>
+              <div style={info.numB}>{s.body}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{...info.twoCol, ...(isMobile ? info.twoColMobile : {})}}>
+        <div style={info.suitCard}>
+          <div style={info.suitT}>{d.helps.title}</div>
+          <ul style={info.checks}>
+            {d.helps.list.map((item,j)=>(
+              <li key={j} style={info.checkItem}><span style={info.checkIcon}><CheckIcon width={13} height={13}/></span>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div style={info.suitCard}>
+          <div style={info.suitT}>{d.doesNot.title}</div>
+          <ul style={info.checks}>
+            {d.doesNot.list.map((item,j)=>(
+              <li key={j} style={info.checkItem}><span style={info.checkIcon}><CheckIcon width={13} height={13}/></span>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div style={info.block}>
+        <h3 style={info.h3}>Things to consider before consolidating</h3>
+        <div style={{...info.considerGrid, ...(isMobile ? info.considerGridMobile : {})}}>
+          {d.considerations.map((it,i)=>(
+            <div key={i} style={info.considerCard}>
+              <div style={info.numT}>{it.t}</div>
+              <div style={info.numB}>{it.b}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={info.block}>
+        <p style={info.p}>Read more on our <L to="debt-consolidation-loans">debt consolidation page</L>, or if credit history is part of the picture, our <L to="bad-credit-home-loans-perth-guide-2026">bad credit home loans guide</L>. If repayments are already a struggle, start with <L to="financial-hardship-support">financial hardship support</L>.</p>
+      </div>
     </div>
   );
 }
@@ -1346,6 +1511,13 @@ const c = {
   compareBig: { fontFamily:"var(--font-display)", fontWeight:800, fontSize:23, color:"var(--navy-700)" },
   compareSub: { fontSize:12.5, color:"var(--text-muted)" },
   breakEvenBox: { padding:"18px 22px", background:"#fff", borderTop:"1px solid var(--border-subtle)", display:"flex", flexDirection:"column", gap:5 },
+  sectionT: { fontFamily:"var(--font-display)", fontSize:15, fontWeight:700, color:"var(--navy-700)", margin:"4px 0 14px" },
+  debtRow: { display:"grid", gridTemplateColumns:"1.1fr 1fr .8fr 1fr auto", gap:"0 14px", alignItems:"end", paddingBottom:4, borderBottom:"1px solid var(--border-subtle)", marginBottom:14 },
+  debtRowMobile: { gridTemplateColumns:"1fr 1fr" },
+  select: { width:"100%", padding:"11px 12px", border:"1px solid var(--border-default)", borderRadius:"var(--radius-md)", fontSize:15, fontFamily:"var(--font-body)", background:"#fff", color:"var(--text-strong)" },
+  removeBtn: { background:"none", border:"none", color:"var(--text-subtle)", fontSize:13, fontWeight:600, cursor:"pointer", padding:"0 0 26px", fontFamily:"var(--font-body)" },
+  addBtn: { background:"var(--blue-50)", border:"1px dashed var(--color-primary)", color:"var(--color-primary)", borderRadius:"var(--radius-md)", padding:"10px 16px", fontSize:14, fontWeight:600, cursor:"pointer", fontFamily:"var(--font-body)" },
+  perMonth: { fontSize:13, fontWeight:600, color:"var(--text-muted)" },
   breakEvenLabel: { fontSize:13, fontWeight:700, color:"var(--navy-700)" },
   breakEvenBody: { fontSize:13.5, lineHeight:1.5, color:"var(--text-muted)" },
 };

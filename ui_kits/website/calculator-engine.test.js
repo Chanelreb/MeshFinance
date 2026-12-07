@@ -275,6 +275,39 @@ test("values with cents are handled", () => {
   assert.ok(r.ok && Number.isFinite(r.primary.maxPrice));
 });
 
+/* -------------------------------------------------------------------------
+ * DEBT CONSOLIDATION
+ * ---------------------------------------------------------------------- */
+const { consolidateDebts, levelRepayment, monthsToClear } = M;
+test("level repayment: $600,000 at 6% over 30 years is $3,597.30", () => near(levelRepayment(600000, 6, 360), 3597.30, 0.01));
+test("level repayment at 0% is straight-line", () => near(levelRepayment(12000, 0, 12), 1000));
+test("months to clear: $10,000 at 20% paying $300 is about 49 months", () => near(monthsToClear(10000, 20, 300), 49.06, 0.1));
+test("months to clear is Infinity when the payment does not cover interest", () => assert.strictEqual(monthsToClear(10000, 20, 100), Infinity));
+test("months to clear round-trips the level repayment", () => near(monthsToClear(400000, 6.5, levelRepayment(400000, 6.5, 300)), 300, 0.01));
+
+const sample = { home: { balance: 550000, rate: 6.25, years: 25 }, costs: 800,
+  debts: [ { label: "Credit card", balance: 15000, rate: 20.5, repayment: 450 },
+           { label: "Personal loan", balance: 20000, rate: 12.5, repayment: 475 },
+           { label: "Car loan", balance: 25000, rate: 9.3, repayment: 520 } ] };
+const r = consolidateDebts(sample);
+test("consolidation: result is ok with inputs", () => assert.ok(r.ok));
+test("consolidation: new balance adds debts and costs", () => near(r.newBalance, 550000 + 60000 + 800));
+test("consolidation: minimum repayment is lower than today's total", () => assert.ok(r.minimum.monthly < r.before.monthly));
+test("consolidation: minimum repayments cost more interest over the term", () => assert.ok(r.minimum.interest > r.before.interest));
+test("consolidation: keeping repayments unchanged clears the loan sooner than the term", () => assert.ok(r.same.months < r.home.months));
+test("consolidation: keeping repayments unchanged costs less interest than minimum", () => assert.ok(r.same.interest < r.minimum.interest));
+test("consolidation: split loan sits between minimum and unchanged on interest", () => assert.ok(r.split.interest > r.same.interest && r.split.interest < r.minimum.interest));
+test("consolidation: each debt row reports months and interest", () => assert.ok(r.debts.every((d) => isFinite(d.months) && d.interest > 0)));
+test("consolidation: a debt whose repayment never covers interest is flagged", () => {
+  const x = consolidateDebts({ home: { balance: 500000, rate: 6, years: 20 }, debts: [{ balance: 10000, rate: 22, repayment: 150 }] });
+  assert.ok(x.debts[0].neverClears && x.before.anyNeverClears);
+});
+test("consolidation: no debts means not ok", () => assert.strictEqual(consolidateDebts({ home: { balance: 500000, rate: 6, years: 20 }, debts: [] }).ok, false));
+test("consolidation: zero-rate debt is handled", () => {
+  const x = consolidateDebts({ home: { balance: 500000, rate: 6, years: 20 }, debts: [{ balance: 6000, rate: 0, repayment: 250 }] });
+  assert.ok(x.ok && near(x.debts[0].months, 24) === undefined);
+});
+
 /* -------------------------------------------------------------------------- */
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

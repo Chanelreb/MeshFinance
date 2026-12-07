@@ -555,9 +555,89 @@
   }
 
   /* ==========================================================================
+   * DEBT CONSOLIDATION
+   * Compares keeping debts separate against rolling them into the home loan,
+   * three ways: minimum repayments over the remaining home loan term, keeping
+   * total repayments unchanged, and a split loan that clears the consolidated
+   * debt over a few years. Pure arithmetic on monthly compounding; no lender
+   * policy. All inputs are plain numbers; rates are annual percentages.
+   * ========================================================================*/
+  function monthlyRate(annualPct) { return (+annualPct || 0) / 100 / 12; }
+
+  /* Level monthly repayment that clears principal over months. */
+  function levelRepayment(principal, annualPct, months) {
+    var r = monthlyRate(annualPct);
+    if (!(months > 0)) return principal;
+    if (r === 0) return principal / months;
+    return principal * r / (1 - Math.pow(1 + r, -months));
+  }
+
+  /* Months to clear principal at a fixed monthly payment; Infinity if the
+     payment never covers the interest. */
+  function monthsToClear(principal, annualPct, payment) {
+    var r = monthlyRate(annualPct);
+    if (!(principal > 0)) return 0;
+    if (!(payment > 0)) return Infinity;
+    if (r === 0) return principal / payment;
+    if (payment <= principal * r) return Infinity;
+    return -Math.log(1 - principal * r / payment) / Math.log(1 + r);
+  }
+
+  function consolidateDebts(input) {
+    var home = input.home || {};
+    var debts = (input.debts || []).filter(function (d) { return d && +d.balance > 0; });
+    var costs = Math.max(0, +input.costs || 0);
+    var splitYears = +input.splitYears > 0 ? +input.splitYears : 5;
+    var remMonths = Math.max(1, Math.round((+home.years || 0) * 12));
+    var homeBalance = Math.max(0, +home.balance || 0);
+    var homeRate = +home.rate || 0;
+
+    var homePay = levelRepayment(homeBalance, homeRate, remMonths);
+    var homeInterest = homePay * remMonths - homeBalance;
+
+    var debtRows = debts.map(function (d) {
+      var n = monthsToClear(+d.balance, +d.rate, +d.repayment);
+      var finite = isFinite(n);
+      return { label: d.label || "Debt", balance: +d.balance, rate: +d.rate, repayment: +d.repayment,
+        months: n, interest: finite ? (+d.repayment * n - +d.balance) : null, neverClears: !finite };
+    });
+    var debtTotal = 0, debtPay = 0, debtInterest = 0, longest = 0, anyNeverClears = false;
+    debtRows.forEach(function (d) {
+      debtTotal += d.balance; debtPay += d.repayment;
+      if (d.neverClears) anyNeverClears = true; else { debtInterest += d.interest; if (d.months > longest) longest = d.months; }
+    });
+
+    var before = { monthly: homePay + debtPay, interest: homeInterest + debtInterest,
+      months: Math.max(remMonths, longest), anyNeverClears: anyNeverClears };
+
+    var newBalance = homeBalance + debtTotal + costs;
+
+    var minPay = levelRepayment(newBalance, homeRate, remMonths);
+    var minimum = { monthly: minPay, interest: minPay * remMonths - newBalance, months: remMonths };
+
+    var sameN = monthsToClear(newBalance, homeRate, before.monthly);
+    var same = isFinite(sameN)
+      ? { monthly: before.monthly, interest: before.monthly * sameN - newBalance, months: sameN }
+      : { monthly: before.monthly, interest: minimum.interest, months: remMonths };
+    if (same.months > remMonths) same = { monthly: minimum.monthly, interest: minimum.interest, months: remMonths };
+
+    var splitMonths = Math.round(splitYears * 12);
+    var splitPay = levelRepayment(debtTotal + costs, homeRate, splitMonths);
+    var split = { monthly: homePay + splitPay, interest: homeInterest + (splitPay * splitMonths - (debtTotal + costs)),
+      months: remMonths, years: splitYears };
+
+    return { ok: debtRows.length > 0 && homeBalance > 0, before: before, minimum: minimum, same: same, split: split,
+      debts: debtRows, home: { balance: homeBalance, rate: homeRate, months: remMonths, monthly: homePay, interest: homeInterest },
+      debtTotal: debtTotal, costs: costs, newBalance: newBalance };
+  }
+
+  /* ==========================================================================
    * Public API
    * ========================================================================*/
   return {
+    consolidateDebts: consolidateDebts,
+    levelRepayment: levelRepayment,
+    monthsToClear: monthsToClear,
     CALC_CONFIG: CALC_CONFIG,
     DEFAULT_LMI_TABLE: DEFAULT_LMI_TABLE,
     PATHWAY: PATHWAY,

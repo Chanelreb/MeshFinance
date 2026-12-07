@@ -39,7 +39,8 @@ function Footer({ onNav }) {
           {label:"Borrowing Power",id:"calc-borrowing-power"},{label:"Maximum Purchase Price",id:"calc-max-purchase-price"},{label:"Funding Position",id:"calc-funding-position"},{label:"Equity Calculator",id:"equity-calculator"},{label:"Loan Repayment",id:"calc-loan-repayment"},
           {label:"Stamp Duty Calculator",id:"stamp-duty-calculator"},{label:"Saving Calculator",id:"calc-savings"},
           {label:"Extra & Lump Sum Repayments",id:"calc-extra-repayment"},
-          {label:"How Long to Repay",id:"calc-how-long"},{label:"Offset vs Redraw",id:"calc-offset-vs-redraw"}]}/>
+          {label:"How Long to Repay",id:"calc-how-long"},{label:"Offset vs Redraw",id:"calc-offset-vs-redraw"},
+          {label:"Debt Consolidation",id:"calc-debt-consolidation"}]}/>
         <Col title="Guides & Tools" items={[
           {label:"FAQ's",id:"faqs"},{label:"Knowledge Centre",id:"knowledge-centre"},
           {label:"Helpful Articles",id:"helpful-articles"},{label:"RBA Cash Rate",id:"rba-cash-rate"},{label:"My Credit File",id:"my-credit-file"},
