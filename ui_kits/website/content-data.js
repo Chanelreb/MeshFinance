@@ -1594,13 +1594,16 @@ window.MeshContent = {
           ],
         },
         { h: "What to do before you apply",
-          body: ["In this order:"],
-          list: [
-            ["Get all three credit reports and check them for errors. Our ", { t: "credit file guide", to: "my-credit-file" }, " shows you how, and we'll help dispute anything that shouldn't be there."],
-            "Pay out any small unpaid defaults and keep the receipts.",
-            "Stop applying for anything, including buy-now-pay-later and store cards, for at least three months. Every application is an enquiry.",
-            ["Get every existing repayment on time for as long as you can before the application. If cash flow is the problem, our ", { t: "Money by Design budget planner", to: "money-by-design" }, " helps."],
-            "Talk to a broker before you talk to a lender. One conversation with us costs nothing and saves you the declined applications that make everything harder.",
+          body: [
+            "Step one is always the same: talk to us before you talk to a lender. One conversation costs nothing, and it's what stops the declined applications that make everything harder.",
+            "Once we've read your file with you, we'll tell you which of the steps below actually apply to you. Some people need all of them. Plenty need one or two. Do them in the wrong order, or do ones you didn't need, and you can set yourself back months. So speak to us first.",
+          ],
+          numbered: [
+            { t: "Talk to a broker first", b: "Before you pay anything, dispute anything or apply anywhere. We look at your report, work out which lender tier fits, and map out exactly what needs to happen next." },
+            { t: "Get all three credit reports and check them for errors", b: ["Our ", { t: "credit file guide", to: "my-credit-file" }, " shows you how, and we'll help dispute anything that shouldn't be there."] },
+            { t: "Pay out any small unpaid defaults", b: "Only the ones we agree are worth clearing, and keep the receipts." },
+            { t: "Stop applying for anything", b: "Including buy-now-pay-later and store cards, for at least three months. Every application is an enquiry on your file." },
+            { t: "Get every existing repayment on time", b: ["For as long as you can before the application. If cash flow is the problem, our ", { t: "Money by Design budget planner", to: "money-by-design" }, " helps."] },
           ],
         },
         { h: "What we will and won't say",
