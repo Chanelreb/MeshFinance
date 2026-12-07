@@ -536,11 +536,13 @@ function CalculatorScreen({ onNav, kind = "loan-repayment" }) {
         <div style={{...c.optCard, ...(win ? c.optCardWin : {})}}>
           <div style={c.optHead}>
             <span style={{...c.optIcon, ...(win ? c.optIconWin : {})}}><Icon width={15} height={15}/></span>
-            <span style={c.optLabel}>{label}</span>
+            <span style={c.optLabelWrap}>
+              <span style={c.optLabel}>{label}</span>
+              {win && <span style={c.winPill}>Least interest</span>}
+            </span>
           </div>
           <div style={c.compareBigRow}>
             <span style={c.compareBig}>{fmt(o.monthly)}<span style={c.perMonth}> /month</span></span>
-            {win && <span style={c.winPill}>Least interest</span>}
           </div>
           <div style={c.barRow}>
             <span style={c.barLabel}>Total interest</span>
@@ -548,7 +550,7 @@ function CalculatorScreen({ onNav, kind = "loan-repayment" }) {
           </div>
           <div style={c.barTrack}><div style={{...c.barFill, ...(win ? c.barFillWin : {}), width: (most > 0 ? Math.max(4, Math.round(o.interest / most * 100)) : 0) + "%"}}/></div>
           <span style={c.compareSub}>Debt-free in {yrs(o.months)}</span>
-          {extra && <span style={c.optNote}>{extra}</span>}
+          <span style={c.optNote}>{extra || ""}</span>
         </div>
       );
     };
@@ -1643,14 +1645,18 @@ const c = {
   freedPer: { fontSize:14, fontWeight:600, color:"var(--text-muted)", letterSpacing:0 },
   freedYear: { fontSize:13, fontWeight:700, color:"var(--green-600)", background:"var(--green-50)", borderRadius:999, padding:"4px 10px", whiteSpace:"nowrap" },
   resultNote: { marginTop:12, fontSize:13.5, lineHeight:1.5, color:"#fff", background:"rgba(255,255,255,.12)", borderLeft:"3px solid rgba(255,255,255,.7)", borderRadius:"0 var(--radius-sm) var(--radius-sm) 0", padding:"10px 12px" },
-  optCard: { background:"#fff", padding:"16px 18px 18px", display:"flex", flexDirection:"column", gap:7 },
+  /* Subgrid keeps the six rows (head, amount, bar label, bar, debt-free, note)
+     level across cards that sit side by side, whatever the header wraps to.
+     Browsers without subgrid fall back to a plain grid with auto rows. */
+  optCard: { background:"#fff", padding:"16px 18px 18px", display:"grid", gridTemplateRows:"subgrid", gridRow:"span 6", rowGap:7, alignContent:"start", alignItems:"start" },
+  optLabelWrap: { display:"flex", flexDirection:"column", alignItems:"flex-start", gap:4 },
   optCardWin: { background:"var(--green-50)" },
-  optHead: { display:"flex", alignItems:"center", gap:8 },
+  optHead: { display:"flex", alignItems:"flex-start", gap:8 },
   optIcon: { flex:"none", width:28, height:28, borderRadius:"50%", background:"var(--blue-50)", color:"var(--color-primary)", display:"flex", alignItems:"center", justifyContent:"center" },
   optIconWin: { background:"var(--color-success)", color:"#fff" },
   optLabel: { fontSize:13, fontWeight:700, color:"var(--navy-700)", lineHeight:1.25 },
-  winPill: { fontSize:11, fontWeight:700, color:"var(--green-600)", background:"#fff", border:"1px solid var(--green-500)", borderRadius:999, padding:"2px 8px", letterSpacing:".02em", textTransform:"uppercase" },
-  barRow: { display:"flex", justifyContent:"space-between", alignItems:"baseline", gap:8, marginTop:2 },
+  winPill: { fontSize:10.5, fontWeight:700, color:"var(--green-600)", background:"#fff", border:"1px solid var(--green-500)", borderRadius:999, padding:"1px 7px", letterSpacing:".02em", textTransform:"uppercase", lineHeight:1.5 },
+  barRow: { display:"flex", justifyContent:"space-between", alignItems:"baseline", gap:8, marginTop:2, alignSelf:"end" },
   barLabel: { fontSize:12, color:"var(--text-muted)" },
   barValue: { fontSize:13, fontWeight:700, color:"var(--navy-700)", fontVariantNumeric:"tabular-nums" },
   barTrack: { height:6, borderRadius:999, background:"var(--border-subtle)", overflow:"hidden" },
