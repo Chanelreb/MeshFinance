@@ -104,7 +104,7 @@ function RbaCashRateScreen({ onNav }) {
 
             {faqs.length > 0 && (
               <div style={rbaS.block}>
-                <h2 style={rbaS.h2}>Cash rate questions we are asked</h2>
+                <h2 style={rbaS.h2}>Cash rate questions we get asked</h2>
                 <Accordion defaultOpen={[0]} items={faqs.map(f => ({question:f.q, answer:f.a}))}/>
               </div>
             )}
