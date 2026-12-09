@@ -154,7 +154,7 @@ function ArticleScreen({ onNav, slug }) {
               {all.map((a,i)=>(
                 <a key={i} href={window.meshHref(a.slug)} onClick={(e)=>{e.preventDefault();onNav(a.slug);}}
                   style={{...artS.sideItem, ...(a.slug===slug?artS.sideItemActive:{})}}>
-                  <span style={artS.sideDate}>{a.date}</span>
+                  <span style={artS.sideDate}>{a.updated && a.updated !== a.date ? "Updated " + a.updated : a.date}</span>
                   <span style={artS.sideTitle}>{a.title}</span>
                 </a>
               ))}

@@ -99,7 +99,7 @@
       "ato-debt-lending-solutions-business-owners": "ATO Debt Lending Solutions for Business Owners | Mesh Finance",
       "using-parents-property-as-security-first-home-buyer": "Using a Parent's Property as Security | Mesh Finance",
       "wa-new-home-guarantee-scheme": "WA First Home Buyers: Home Guarantee Scheme | Mesh Finance",
-      "protect-your-credit-file": "How to Place and Remove a Credit Ban | Mesh Finance",
+      "protect-your-credit-file": "How to Put a Ban on Your Credit File After a Data Breach | Mesh Finance",
     },
 
     /* Per-page meta descriptions. Routes without an entry keep the default. */
@@ -178,7 +178,7 @@
       "ato-debt-lending-solutions-business-owners": "ATO debt is getting more expensive. Mesh Finance explains why business owners should review their lending options beyond an ATO payment arrangement.",
       "using-parents-property-as-security-first-home-buyer": "Thinking of a family guarantee? Mesh Finance explains how using a parent's property as security works and what first home buyers need to know.",
       "wa-new-home-guarantee-scheme": "Mesh Finance explains what the expanded Home Guarantee Scheme changes mean for Perth first-home buyers, including deposit and income cap updates.",
-      "protect-your-credit-file": "Worried about fraud or identity theft? Mesh Finance explains how to place and remove a credit ban in Australia to protect your credit file.",
+      "protect-your-credit-file": "Caught in a data breach? A credit ban stops anyone opening credit in your name. How to place one with Equifax and Experian, how long it lasts, and how to lift it when you need a loan.",
     },
   };
 

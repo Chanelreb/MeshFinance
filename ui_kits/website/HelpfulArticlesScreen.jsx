@@ -18,7 +18,7 @@ function HelpfulArticlesScreen({ onNav }) {
   const renderCard = (a, compact) => (
     <Card key={a.slug} elevation="shadow" style={{...haS.card, ...(compact ? haS.cardCompact : {}), ...(a.featured ? haS.cardFeatured : {})}} onClick={()=>onNav(a.slug)}>
       <div style={haS.cardMeta}>
-        <span style={haS.date}>{a.date}</span>
+        <span style={haS.date}>{a.updated && a.updated !== a.date ? "Updated " + a.updated : a.date}</span>
         {a.topic && <span style={haS.topicTag}>{a.topic}</span>}
         {a.featured && <span style={haS.featBadge}>Essential guide</span>}
       </div>
@@ -137,7 +137,9 @@ const haS = {
    with the article sidebar so every list on the site agrees. */
 function meshArticlesByDate() {
   const list = window.MeshContent.helpfulArticles.slice();
-  const ts = (a) => { const t = Date.parse(a.date); return isNaN(t) ? 0 : t; };
+  /* Order by the most recent of published and updated dates, so a refreshed
+     article comes back to the front of the list. */
+  const ts = (a) => { const t = Date.parse(a.updated || a.date); return isNaN(t) ? 0 : t; };
   return list.sort((a, b) => ts(b) - ts(a));
 }
 
