@@ -3662,7 +3662,7 @@ window.MeshContent = {
           body: ["Australia now has two main credit bureaus, and you want the ban on both. illion became part of Experian in 2025, so a ban with Experian covers your old illion file too."],
           numbered: [
             { t: "Equifax", b: ["Fill in the ", { t: "Equifax credit ban form", href: "https://www.equifax.com.au/eform/submit/credit_ban03" }, ". You'll give your name, date of birth, contact details and address history, pick a reason (there's a box for being caught in a data breach), and you can ask Equifax to pass the ban on to the other bureau. Equifax emails you when it's active."] },
-            { t: "Experian", b: ["Use the ", { t: "Experian place-a-ban page", href: "https://www.experian.com.au/place-a-ban" }, ". Same idea: a short online form, and you can tick a box for Experian to notify Equifax. Experian also offers a free alert service that emails you if anyone tries to access your file while the ban is on. Turn it on."] },
+            { t: "Experian", b: ["Fill in the ", { t: "Experian credit ban request form", href: "https://www.experian.com.au/consumer/request-a-ban" }, ". Same idea: a short online form, and you can tick a box for Experian to notify Equifax. Experian's ", { t: "place-a-ban page", href: "https://www.experian.com.au/place-a-ban" }, " has the extend and lift forms too, plus a free alert service that emails you if anyone tries to access your file while the ban is on. Turn it on."] },
             { t: "Check both have it", b: "Even if you ask one bureau to tell the other, log back in or watch for the confirmation email from each. The bureaus are clear that they aren't responsible for what the other one does with the request." },
           ],
         },
