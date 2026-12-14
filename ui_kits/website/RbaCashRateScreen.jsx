@@ -44,7 +44,7 @@ function RbaCashRateScreen({ onNav }) {
           <p style={rbaS.lead}>{d.lead}</p>
           <div style={{...rbaS.stats, ...(isMobile ? rbaS.statsMobile : {})}}>
             <div style={rbaS.stat}><span style={rbaS.statN}>{d.rate}%</span><span style={rbaS.statL}>Cash rate target</span></div>
-            <div style={rbaS.stat}><span style={rbaS.statN}>{d.move}</span><span style={rbaS.statL}>Last move, {d.decisionDate}</span></div>
+            <div style={rbaS.stat}><span style={rbaS.statN}>{d.move}</span><span style={rbaS.statL}>Last decision, {d.decisionDate}</span></div>
             <div style={rbaS.stat}><span style={rbaS.statN}>{d.nextShort}</span><span style={rbaS.statL}>Next decision</span></div>
           </div>
         </div>

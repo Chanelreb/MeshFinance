@@ -1183,27 +1183,24 @@ window.MeshContent = {
   rba: {
     title: "RBA Cash Rate: 4.85%. What the Latest Decision Means for Perth Home Loans",
     lead: "One page we update after every Reserve Bank decision: what they decided, what the lenders did with it, what it does to a typical Perth repayment, and what's actually worth doing about it.",
-    rate: "4.85", move: "+0.25%", decisionDate: "3 November 2026",
-    nextMeeting: "Tuesday 8 December 2026", nextShort: "8 Dec", updated: "2 December 2026",
+    rate: "4.85", move: "Hold", decisionDate: "8 December 2026",
+    nextMeeting: "Tuesday 9 February 2027", nextShort: "9 Feb", updated: "14 December 2026",
     sections: [
       { h: "What the Reserve Bank decided",
         body: [
-          "On 3 November 2026 the Reserve Bank's Monetary Policy Board lifted the cash rate target by 25 basis points to 4.85%, the highest it's been since 2008. The vote was six to three, with three members wanting to hold at 4.60%. The Board's reasoning: the data showed underlying inflation was still broad, and tightening a bit further was needed to get it back to target.",
-          "The next decision is due on Tuesday 8 December 2026. As we write this, most major bank economists expect a hold at 4.85%, and a few have called this the peak. We'll update this page on the afternoon of the decision.",
+          "On 8 December 2026 the Reserve Bank's Monetary Policy Board left the cash rate target unchanged at 4.85%. The decision was unanimous, and it's the first hold since August after five rises this year took the rate from 3.60% to 4.85%. The Board's reasoning: inflation is still elevated and broadly based, policy needs to stay restrictive for a time, and it expects inflation to sit above 3% for most of 2027 before getting back into the target band late in the year.",
+          "The Board didn't lean either way on the next move. It said it will be guided by the data, and Governor Bullock told the press conference that whether another rise is needed is unclear. The first decision of 2027 is due on Tuesday 9 February 2027. We'll update this page on the afternoon of the decision.",
         ],
       },
       { h: "What lenders did with it",
-        body: ["If you're on a variable rate, you felt the full rise within a fortnight:"],
-        list: [
-          "CBA, Westpac, NAB, ANZ and ING lifted variable home loan rates by 0.25 percentage points from 13 November 2026.",
-          "Teachers Mutual Bank moved from 12 November, Bank of Sydney from 17 November, and Macquarie from 19 November.",
-          "Keystart, WA's government-backed lender, lifted its standard variable rate by 0.25% from 19 November 2026.",
-          "Fixed rates went the other way at a few lenders in late November. NAB cut its two- and three-year fixed rates while most others put theirs up. Worth noting, because fixed pricing tells you more about where the banks think rates are heading than variable pricing does.",
+        body: [
+          "Nothing, and that's the point. A hold means your variable rate stays where it landed after the November rise, which the major banks passed on in full from 13 November. As at 14 December 2026, no lender had announced a variable rate change in response to the December decision, and we don't expect one.",
+          "Fixed rates are the ones to watch over the next few weeks. The banks' economists are split between a first cut around mid 2027 and later in the year, and fixed pricing tells you more about where they think rates are heading than anything in the RBA statement. If a lender starts trimming its two and three year fixed rates, that's them betting the peak is in.",
         ],
       },
       { h: "What it does to a Perth repayment",
         body: [
-          "The table shows principal-and-interest repayments over 30 years at an illustrative variable rate: before the 0.25 percentage point rise, after it, and what another 1.00 percentage point of rises would do. Your own figures depend on your rate, your balance and how many years you've got left.",
+          "The table shows principal-and-interest repayments over 30 years at an illustrative variable rate: where it sits now, what another 0.25 percentage point rise would add, and what a further 1.00 percentage point of rises would do. Your own figures depend on your rate, your balance and how many years you've got left.",
         ],
         table: true,
       },
@@ -1220,6 +1217,7 @@ window.MeshContent = {
     table: { rate: 6.50, step: 0.25, yearRise: 1.00, loans: [500000, 600000, 750000],
       note: "Illustrative only. Assumes a new 30-year principal-and-interest loan at the rate shown; an existing loan with fewer years remaining will show a smaller dollar change. Actual lender rates vary." },
     history: [
+      { date: "8 December 2026", move: "Hold", rate: "4.85%" },
       { date: "3 November 2026", move: "+0.25%", rate: "4.85%" },
       { date: "Before 3 November 2026", move: "", rate: "4.60%" },
     ],
@@ -1230,8 +1228,8 @@ window.MeshContent = {
       { t: "Refinancing in Perth", to: "refinance-home-loans" },
       { t: "Loan repayment calculator", to: "calc-loan-repayment" },
     ],
-    closing: "Not sure if your rate is still competitive after the November rise? A free review is one short conversation, and if you're already on a good deal we'll tell you so.",
-    disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Cash rate figures are from the Reserve Bank of Australia; lender rate changes are from lender announcements reported on 4 to 9 November 2026. Repayment figures are illustrative calculations, not quotes. Consider whether the information is right for you and seek advice before acting.",
+    closing: "Rates are on hold, but that doesn't mean yours is competitive. A free review is one short conversation, and if you're already on a good deal we'll tell you so.",
+    disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Cash rate figures are from the Reserve Bank of Australia; lender rate changes are from lender announcements reported in November and December 2026. Repayment figures are illustrative calculations, not quotes. Consider whether the information is right for you and seek advice before acting.",
   },
 
   pageFaqs: {
@@ -1245,11 +1243,11 @@ window.MeshContent = {
       { q: "Can I use a grant and a family guarantee together?", a: "Often, yes. We structure them so they work together rather than against each other, and we check that the property fits inside each scheme's price cap." },
     ],
     "rba-cash-rate": [
-      { q: "What is the RBA cash rate right now?", a: "The cash rate target is 4.85%, set by the Reserve Bank's Monetary Policy Board on 3 November 2026. That was a rise of 0.25 percentage points from 4.60%. The next decision is due on 8 December 2026, and we update this page on the day." },
+      { q: "What is the RBA cash rate right now?", a: "The cash rate target is 4.85%. The Reserve Bank's Monetary Policy Board left it unchanged on 8 December 2026, after lifting it by 0.25 percentage points from 4.60% on 3 November. The next decision is due on 9 February 2027, and we update this page on the day." },
       { q: "Does my home loan rate move by the same amount as the cash rate?", a: "Usually, if you're on a variable loan with one of the major banks, within one to three weeks of the decision. Lenders don't have to match it though. Some pass on more or less, or move at different times. Fixed-rate loans don't change until the fixed period ends." },
       { q: "How much does a 0.25% rise add to repayments?", a: "On a new 30-year loan at around 6.5%, a 0.25 percentage point rise adds roughly $80 a month for every $500,000 borrowed. If you've got fewer years left on the loan, the dollar change is smaller. The table on this page has worked examples." },
       { q: "Should I fix my rate now?", a: "There's no single answer, and it's not something we can decide for you without knowing your situation. Fixing buys you certainty and costs you flexibility. That's right for some households and wrong for others. A split loan, part fixed and part variable, is a common middle path. Happy to talk it through in a free review." },
-      { q: "Will rates come down in 2027?", a: "Nobody knows, and that includes the Reserve Bank, which decides meeting by meeting on the data. As at early December 2026, financial markets and the major banks weren't pricing a cut before the second half of 2027. Plan on today's rate, with a buffer, not on a forecast." },
+      { q: "Will rates come down in 2027?", a: "Nobody knows, and that includes the Reserve Bank, which decides meeting by meeting on the data. As at mid December 2026, the Reserve Bank's own statement expected inflation to stay above 3% for most of 2027, and the major banks' economists were split between a first cut around mid 2027 and later in the year. Plan on today's rate, with a buffer, not on a forecast." },
     ],
     "areas-we-serve": [
       { q: "Do I need to come into the office?", a: "No. Most of our clients never visit the office. Phone, email and video appointments cover everything, and documents are signed online. If you prefer to sit down together, book a time at our South Perth office." },
@@ -1699,7 +1697,7 @@ window.MeshContent = {
     "perth-home-values-fall-2026": {
       title: "Perth Home Values Fell 7.2% This Quarter. What It Means If You Bought Recently, or Are About To",
       date: "2 December 2026",
-      updated: "2 December 2026",
+      updated: "14 December 2026",
       intro: "On 1 December 2026, Cotality reported that Australian home values fell 1.7% in November, the biggest monthly drop in at least 40 years. Perth was among the hardest hit, down 2.5% for the month and 7.2% over the quarter. Here's what those numbers do and don't mean for Perth households.",
       blocks: [
         { h: "The numbers, and where they come from",
@@ -1759,7 +1757,7 @@ window.MeshContent = {
         },
         { h: "What happens next",
           body: [
-            ["The Reserve Bank meets again on Tuesday 8 December. We'll update our ", { t: "cash rate page", to: "rba-cash-rate" }, " on the afternoon of the decision with what it means for Perth repayments, and the next Cotality figures land on 1 January."],
+            ["The Reserve Bank met on Tuesday 8 December and left the cash rate on hold at 4.85%, with the next decision due on 9 February 2027. Our ", { t: "cash rate page", to: "rba-cash-rate" }, " has what that means for Perth repayments, and the next Cotality figures land on 1 January."],
             "Whatever they say, the things you control stay the same: your rate, your repayment history, your buffer and your plan. We're happy to go through all four with you.",
           ],
         },
