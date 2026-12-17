@@ -326,6 +326,102 @@ test("consolidation: zero-rate debt is handled", () => {
   assert.ok(x.ok && near(x.debts[0].months, 24) === undefined);
 });
 
+/* -------------------------------------------------------------------------
+ * INVESTMENT PROPERTY COST (WA)
+ * ---------------------------------------------------------------------- */
+const { investmentPropertyCost, waLandTax, marginalTaxRate, incomeTax } = M;
+test("land tax: nil at and below $300,000", () => { assert.strictEqual(waLandTax(300000).total, 0); assert.strictEqual(waLandTax(250000).applies, false); });
+test("land tax: flat $300 band plus MRIT just over threshold", () => { const r = waLandTax(300001); near(r.landTax, 300); near(r.mrit, 0.0014); });
+test("land tax: $420,000 is $300 + MRIT $168", () => { const r = waLandTax(420000); near(r.landTax, 300); near(r.mrit, 168); near(r.total, 468); });
+test("land tax: $600,000 is $750 + MRIT $420", () => { const r = waLandTax(600000); near(r.landTax, 750); near(r.mrit, 420); });
+test("land tax: $1,000,000 band edge is $1,750", () => near(waLandTax(1000000).landTax, 1750));
+test("land tax: $1,400,000 is $1,750 + 0.9% of $400,000", () => near(waLandTax(1400000).landTax, 1750 + 3600));
+test("land tax: $1,800,000 band edge is $8,950", () => near(waLandTax(1800000).landTax, 8950));
+test("land tax: no MRIT outside the metro area", () => near(waLandTax(600000, { metro: false }).mrit, 0));
+test("tax: 2026-27 tax on $100,000 is $22,520 incl Medicare", () => near(incomeTax(100000, "2026-27"), 22520));
+test("tax: 2027-28 second bracket drops to 14%", () => near(incomeTax(45000, "2027-28"), 26800 * 0.14 + 45000 * 0.02));
+test("tax: marginal rate $100,000 is 32% incl Medicare", () => near(marginalTaxRate(100000, "2026-27"), 0.32));
+test("tax: marginal rate $200,000 is 47%", () => near(marginalTaxRate(200000, "2026-27"), 0.47));
+test("tax: below the tax-free threshold pays nothing", () => assert.strictEqual(incomeTax(18000, "2026-27"), 0));
+
+const IP = {
+  price: 650000, propertyType: "house", build: "established", gearing: "afterCutover", weeklyRent: 650, landValue: 292500,
+  fundingType: "savings", deposit: 130000, rate: 7, repayType: "IO", termYears: 30, ioYears: 5,
+  costs: { councilRates: 1900, water: 1300, insurance: 2100, strata: 0, managementPct: 9, lettingWeeks: 2, lettingEveryYears: 2,
+    maintenance: 6500, vacancyWeeks: 2, includeLandTax: true, conveyancing: 2000, inspections: 600, loanFees: 1000 },
+  taxableIncome: 100000, depreciation: 1500,
+};
+test("invest: uses the general (investor) duty rate", () => near(investmentPropertyCost(IP).upfront.duty, gd(650000)));
+test("invest: cash to settle is deposit plus duty and costs", () => { const r = investmentPropertyCost(IP); near(r.upfront.cash, 130000 + gd(650000) + 2000 + 600 + 1000); });
+test("invest: 80% LVR has no LMI, loan is price less deposit", () => { const r = investmentPropertyCost(IP); near(r.lmi, 0); near(r.loan, 520000); });
+test("invest: 90% LVR adds capitalised LMI", () => { const r = investmentPropertyCost({ ...IP, deposit: 65000 }); assert.ok(r.lmi > 0); near(r.loan, 585000 + r.lmi); });
+test("invest: interest-only year one interest equals loan x rate", () => near(investmentPropertyCost(IP).lines[0].amount, 520000 * 0.07));
+test("invest: rent received drops by the vacancy weeks", () => near(investmentPropertyCost(IP).rent.received, 650 * 50));
+test("invest: management is a percentage of rent received", () => near(investmentPropertyCost(IP).lines.find((l) => l.key === "management").amount, 650 * 50 * 0.09));
+test("invest: letting fee spreads two weeks over two years", () => near(investmentPropertyCost(IP).lines.find((l) => l.key === "letting").amount, 650));
+test("invest: cash gap is rent received less everything out", () => { const r = investmentPropertyCost(IP); near(r.cashGap, r.rent.received - r.cashOut); near(r.cashGapWeekly * 52, r.cashGap); });
+test("invest: land tax line appears once the land value clears the threshold", () => {
+  const r = investmentPropertyCost({ ...IP, landValue: 600000 });
+  near(r.lines.find((l) => l.key === "landTax").amount, 1170);
+  assert.strictEqual(investmentPropertyCost(IP).lines.some((l) => l.key === "landTax"), false);
+});
+test("invest: land tax can be switched off", () => assert.strictEqual(investmentPropertyCost({ ...IP, landValue: 600000, costs: { ...IP.costs, includeLandTax: false } }).lines.some((l) => l.key === "landTax"), false));
+test("invest: afterCutover quarantines the loss, no tax benefit, loss carried forward", () => {
+  const r = investmentPropertyCost(IP);
+  assert.ok(r.taxableResult < 0);
+  near(r.tax.benefitNow, 0); near(r.tax.benefitLater, 0); near(r.tax.carriedForward, -r.taxableResult); near(r.afterTaxGap, r.cashGap);
+});
+test("invest: newBuild and heldBefore get the full deduction at the marginal rate", () => {
+  const n = investmentPropertyCost({ ...IP, gearing: "newBuild" }), h = investmentPropertyCost({ ...IP, gearing: "heldBefore" });
+  const expected = incomeTax(100000, "2027-28") - incomeTax(100000 + n.taxableResult, "2027-28");
+  near(n.tax.benefitLater, expected); near(h.tax.benefitLater, expected); near(n.afterTaxGap, n.cashGap + expected); near(n.tax.carriedForward, 0);
+});
+test("invest: beforeCutover is geared this year only, headline uses the later rule", () => {
+  const r = investmentPropertyCost({ ...IP, gearing: "beforeCutover" });
+  assert.ok(r.tax.benefitNow > 0); near(r.tax.benefitLater, 0); near(r.afterTaxGap, r.cashGap); assert.ok(r.tax.carriedForward > 0);
+});
+test("invest: a positively geared property pays tax on the profit under every rule", () => {
+  const p = { ...IP, weeklyRent: 1500 };
+  ["afterCutover", "beforeCutover", "newBuild", "heldBefore"].forEach((g) => {
+    const r = investmentPropertyCost({ ...p, gearing: g });
+    assert.ok(r.taxableResult > 0, g); assert.ok(r.tax.benefitLater < 0, g); near(r.tax.carriedForward, 0); near(r.afterTaxGap, r.cashGap + r.tax.benefitLater);
+  });
+});
+test("invest: depreciation deepens the tax loss but not the cash gap", () => {
+  const a = investmentPropertyCost({ ...IP, gearing: "newBuild", depreciation: 0 }), b = investmentPropertyCost({ ...IP, gearing: "newBuild", depreciation: 8000 });
+  near(a.cashGap, b.cashGap); near(a.taxableResult - b.taxableResult, 8000); assert.ok(b.tax.benefitLater > a.tax.benefitLater);
+});
+test("invest: break-even rent zeroes the cash gap", () => {
+  const r = investmentPropertyCost(IP);
+  const z = investmentPropertyCost({ ...IP, weeklyRent: r.breakEvenRent });
+  near(z.cashGap, 0, 0.5);
+});
+test("invest: principal and interest year one splits interest and principal", () => {
+  const r = investmentPropertyCost({ ...IP, repayType: "PI" });
+  near(r.lines[0].amount + r.lines[1].amount, r.repay.monthly * 12, 0.01);
+  assert.ok(r.lines[0].amount < 520000 * 0.07 && r.lines[0].amount > 520000 * 0.069);
+});
+test("invest: IO repayment steps up to P&I over the remaining term", () => {
+  const r = investmentPropertyCost(IP);
+  near(r.repay.piAfterIO, M.levelRepayment(520000, 7, 300));
+});
+test("invest: equity path borrows 80% of the new property plus the rest from usable equity", () => {
+  const r = investmentPropertyCost({ ...IP, fundingType: "equity", homeValue: 900000, homeLoan: 400000 });
+  near(r.equity.usable, 320000); near(r.equity.shortfall, 0); near(r.upfront.cash, 0); near(r.loan, 650000 + r.upfront.total);
+});
+test("invest: equity path reports a shortfall when usable equity is thin", () => {
+  const r = investmentPropertyCost({ ...IP, fundingType: "equity", homeValue: 700000, homeLoan: 500000 });
+  near(r.equity.usable, 60000); near(r.equity.shortfall, 650000 + r.upfront.total - 520000 - 60000); near(r.upfront.cash, r.equity.shortfall);
+});
+test("invest: gross yield is annual rent over price", () => near(investmentPropertyCost(IP).grossYield, 650 * 52 / 650000));
+test("invest: month-by-month simulation of year one matches the P&I interest", () => {
+  const r = investmentPropertyCost({ ...IP, repayType: "PI" });
+  let bal = 520000, interest = 0; const pay = M.levelRepayment(520000, 7, 360);
+  for (let i = 0; i < 12; i++) { const it = bal * 0.07 / 12; interest += it; bal -= pay - it; }
+  near(r.lines[0].amount, interest, 0.01);
+});
+test("invest: zero price is not ok", () => assert.strictEqual(investmentPropertyCost({ ...IP, price: 0 }).ok, false));
+
 /* -------------------------------------------------------------------------- */
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

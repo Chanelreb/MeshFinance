@@ -705,6 +705,7 @@ window.MeshContent = {
         { h: "Why use an investment property mortgage broker in Perth?", body: ["Banks assess investors differently from owner-occupiers: rental income is shaded, interest-only periods are capped, and some lenders limit how many properties they will fund. An investment mortgage broker knows which lenders suit a first investment property and which suit a growing portfolio, so your loan is structured for the next purchase, not just this one.","Mesh Finance is a Perth investment property mortgage broker comparing investment home loans across 40+ lenders. We look at your usable equity, your borrowing power with rental income included, and whether interest-only or principal and interest makes sense for your plan, then handle the application through to settlement."] },
       ],
       faqs: [
+        { q: "What does an investment property actually cost each week?", a: "Usually more than the gap between the rent and the loan repayment. Add rates, water, landlord insurance, property management, a maintenance allowance, a couple of weeks empty and, on a lot of Perth blocks, land tax. Our investment property cost calculator in the calculator hub adds all of it up for you and shows the weekly figure before and after tax, under the negative gearing rules that start in July 2027." },
         { q: "Do I need an investment property mortgage broker, or can I just go to my bank?", a: "You can go direct, but your bank will only show you its own investment loans and its own policy on rental income, interest-only terms and portfolio limits. A broker compares that against 40+ lenders and structures the loan with your next property in mind. There is no cost to you for the comparison." },
         { q: "Can I use the equity in my home to buy an investment property in Perth?", a: "Often, yes. Lenders will usually let you borrow against up to 80% of your home's value without lenders mortgage insurance, and the released equity can fund the deposit and costs on an investment property. Our equity calculator gives you a quick estimate, and we confirm the figure with a lender valuation." },
         { q: "How much deposit do I need for an investment property?", a: "Many lenders want 10 to 20 percent, but if you own property already you may be able to use equity instead of cash. We'll model both paths for you." },
@@ -712,6 +713,7 @@ window.MeshContent = {
         { q: "Can you compare investment loans across lenders?", a: "Yes. We compare rates, structures and investor policies across our lender panel, which often turns up sharper deals than any single bank offers." },
       ],
       links: [
+        { label: "Investment Property Cost Calculator", id: "calc-investment-property" },
         { label: "Home Equity Calculator", id: "equity-calculator" },
         { label: "Refinance to Release Equity", id: "refinance-home-loans" },
         { label: "Borrowing Power Calculator", id: "calc-borrowing-power" },
@@ -992,6 +994,7 @@ window.MeshContent = {
       { emoji: "🧮", title: "What Could I Borrow?", name: "Borrowing Power Calculator", id: "calc-borrowing-power", body: "Estimate your maximum borrowing capacity based on income, expenses and commitments, with living expense figures kept up to date." },
       { emoji: "🔑", title: "What's My Ceiling?", name: "Max Purchase Price Calculator", id: "calc-max-purchase-price", body: "Estimate the most you may be able to spend on a WA home to live in, factoring in your deposit, borrowing power, stamp duty, government deposit schemes and the First Home Owner Grant." },
       { emoji: "🧾", title: "What Do I Need to Complete?", name: "Funding Position Calculator", id: "calc-funding-position", body: "Enter a WA purchase price and either your deposit or loan. See the other, plus stamp duty and a $5,000 costs allowance, and the total cash you'll need to settle." },
+      { emoji: "🏘️", title: "What Will an Investment Property Cost Me?", name: "Investment Property Cost Calculator", id: "calc-investment-property", body: "For first-time investors in Perth. Put in the price, the rent and how you'd fund it, and see the cash you need to settle and what the property costs you each week, before and after tax, under the 2027 negative gearing rules." },
       { emoji: "📊", title: "How Much Equity Do I Have?", name: "Home Equity Calculator", id: "equity-calculator", body: "Enter your property value and loan balance to see your total equity, plus how much you may actually be able to use at 80% and 90% LVR, and what you could do with it." },
       { emoji: "🏠", title: "Crunch My Repayments", name: "Loan Repayment Calculator", id: "calc-loan-repayment", body: "Estimate your monthly or fortnightly repayments for a principal and interest or interest-only loan, based on your loan amount, interest rate and term." },
       { emoji: "💸", title: "Stamp Duty Decoder", name: "Stamp Duty Calculator", id: "stamp-duty-calculator", body: "Know exactly how much you'll need to budget for based on your state, property value, and buyer type." },
@@ -1002,6 +1005,71 @@ window.MeshContent = {
       { emoji: "⚖️", title: "Offset or Redraw?", name: "Offset vs Redraw Calculator", id: "calc-offset-vs-redraw", body: "Compare a loan with an offset account against a cheaper redraw-only loan, and find your break-even offset balance." },
     ],
     closing: "Start Calculating Today! Our calculators are free, easy to use, and designed to help you make better financial decisions.",
+  },
+
+/* Educational copy under the investment property cost calculator. */
+  investmentPropertyCalc: {
+    intro: "Most first-time investors have a price in mind and a rent in mind, and nothing in between. This fills in the between. It takes the property, the loan and every running cost we see on real Perth investment properties, and turns them into two numbers: the cash you need to settle, and what the property costs you each week once the rent has come in.",
+    howItWorks: [
+      { icon: "Home", h: "The property and the loan", body: "Price, deposit or equity, interest rate and whether you pay interest only or principal and interest. We add WA transfer duty at the investor rate, lenders mortgage insurance if your loan is above 80 percent, and the usual settlement costs. That gives you the cash to get in." },
+      { icon: "Coins", h: "Rent in, costs out", body: "Your weekly rent, less a couple of weeks empty, less the property manager's cut. Against that, every cost of holding the place for a year: the loan, rates, water, insurance, strata, maintenance, the letting fee, and WA land tax if the land value is high enough. The gap is your before-tax cost." },
+      { icon: "Shield", h: "Then tax", body: "If the costs are bigger than the rent, that's a rental loss. Whether you can use it against your wages depends on what you buy and when, under the rules that start on 1 July 2027. Pick the answer that fits you and we show the after-tax figure, with the rule named underneath." },
+      { icon: "Calculator", h: "Then stress it", body: "Rates move and tenants leave. The strip under the result shows the same property with the rate up one and two percent, six weeks empty, and the rent down fifty dollars. If one of those breaks your budget, that's worth knowing before you sign." },
+    ],
+    taxChange: {
+      title: "The negative gearing change, in plain words",
+      intro: "The May 2026 Budget changed how rental losses work, and it's now law. From 1 July 2027, a loss on an established investment property can no longer be deducted against your wages. It's carried forward and used against future rent or the capital gain when you sell. Which rule applies to you comes down to one question.",
+      cards: [
+        { when: "Owned before 12 May 2026", t: "Nothing changes", b: "If you held the property at 7:30pm on 12 May 2026, including under contract but not yet settled, you keep full negative gearing until you sell it." },
+        { when: "New build", t: "Full negative gearing", b: "A brand new dwelling on vacant land, or a demolition replaced with more homes, never sold before. Off the plan counts. A one-for-one knock-down rebuild does not." },
+        { when: "Established, settling before 1 July 2027", t: "Geared this year only", b: "You can claim the loss against your wages until 30 June 2027. From then on the loss is carried forward. We headline the later figure, because that's the one you'll live with." },
+        { when: "Established, settling from 1 July 2027", t: "Loss carried forward", b: "No deduction against your wages. The loss isn't wasted, it sits there and reduces future rental profit or the gain when you sell. Your weekly cost is the before-tax number." },
+      ],
+    },
+    firstYear: {
+      title: "What the first year really looks like",
+      intro: "Year one costs more than year three. Here's where the money goes early, so none of it is a surprise.",
+      steps: [
+        { t: "Settlement day", b: "Deposit, transfer duty, conveyancing, inspections and loan fees all leave your account at once. If you're using equity, most of this is borrowed instead, which means a bigger loan and a bigger weekly cost." },
+        { t: "The first tenant", b: "The letting fee, usually two weeks' rent, comes out of the first month's rent. Landlord insurance is paid up front for the year. Expect a few hundred dollars of small fixes once someone's living there." },
+        { t: "The first bills", b: "Council rates and water service charges arrive quarterly or annually in your name. Land tax, if it applies, is one bill a year based on who owned the land at midnight on 30 June." },
+        { t: "The buffer", b: "We suggest three months of your weekly shortfall sitting in an offset or savings account before you settle. Vacancy, a hot water system, or a rate rise then costs you sleep, not the property." },
+      ],
+    },
+    helps: { title: "What this calculator is good for", list: [
+      "Seeing the real weekly cost before you fall in love with a property.",
+      "Comparing a house against a unit, or an established property against a new build.",
+      "Working out whether to use savings or the equity in your home.",
+      "Understanding which negative gearing rule applies to you from July 2027.",
+      "Checking whether the budget survives a rate rise or an empty month.",
+    ]},
+    doesNot: { title: "What it leaves out", list: [
+      "Capital growth, equity growth or any prediction of what the property will be worth.",
+      "Capital gains tax when you sell.",
+      "Whether a lender will approve the loan. Rental income is shaded and interest-only terms are capped.",
+      "Properties outside Western Australia, trust or company ownership, and foreign buyer surcharges.",
+      "Your exact tax position. That's your accountant's job, and we'll point you to a good one.",
+    ]},
+    considerations: [
+      { t: "Interest only or principal and interest", b: "Interest only is cheaper week to week and is how most investors start, which is why it's the default here. Principal and interest costs more now but builds equity. Lenders cap interest-only periods, usually at five years, and the repayment steps up after that. We show you the step." },
+      { t: "Rental income gets shaded", b: "Lenders only count 70 to 80 percent of the rent when they assess your borrowing. The calculator uses the full rent for your budget, which is right for cash flow but not for approval. We run both." },
+      { t: "Maintenance is a real cost", b: "One percent of the property value a year is the rule of thumb for an established house. Some years it's nothing. Then it's a hot water system and a fence in the same month. Keep the allowance in the budget even when you don't spend it." },
+      { t: "Land tax catches more people than you'd think", b: "WA land tax starts at a land value of $300,000, and that's land value, not property value. A house on a decent block in many Perth suburbs clears it. Find the figure on the rates notice or Landgate and put it in." },
+      { t: "Insurance is not optional", b: "Landlord insurance covers rent default and tenant damage as well as the building. It's a tax deduction and it's the thing that saves you when a tenancy goes wrong. Budget around two thousand a year for a house in WA." },
+      { t: "Talk to your accountant before you buy", b: "Depreciation, ownership split between partners, and the timing of settlement around 1 July 2027 all change the after-tax number. A conversation now is cheaper than a surprise at tax time." },
+    ],
+    beforeYouBuy: {
+      title: "Before you buy an investment property",
+      intro: "Step one is always the same. The rest we'll go through together, if they're needed.",
+      steps: [
+        { t: "Talk to us first", b: "Before you look at properties, bid at an auction or sign anything. We check your borrowing power with rental income included, how the lender will treat your equity, and whether interest only suits you. Then you know your real budget." },
+        { t: "Run your household budget", b: "Put the weekly shortfall into your own budget and see if it fits. Money by Design does this in ten minutes." },
+        { t: "Get pre-approval", b: "A pre-approval with rental income assessed means you can make an offer with confidence, and it tells you which lenders will take the property type you're after." },
+        { t: "See your accountant", b: "Ownership split, depreciation, and settlement timing. Ten minutes with them can change the weekly figure." },
+        { t: "Build the buffer", b: "Three months of the shortfall in an offset before you settle. Then you're investing from a position of strength." },
+      ],
+    },
+    disclaimer: "This calculator gives a general estimate for a Western Australian investment property and is not credit, tax or financial advice. Transfer duty follows the RevenueWA general rate. Land tax follows the WA Department of Finance scale for a single holding in the Perth metropolitan area. Lenders mortgage insurance is an indicative figure. Running cost defaults are typical Perth figures and will differ for your property. Tax figures use the resident individual rates for 2026-27 and 2027-28 and the negative gearing rules legislated after the 2026-27 Budget. They show the shape of your position, not your actual tax. Speak to Mesh Finance about the loan and to your accountant about the tax before you buy.",
   },
 
   /* Educational copy under the debt consolidation calculator. */
@@ -1268,6 +1336,7 @@ window.MeshContent = {
     { slug:"buy-first-home-perth-5-percent-deposit", topic:"First home buyers", title: "Buying Your First Home in Perth With a 5% Deposit: How It Works in 2026", date: "13 August 2026", body: "Can you buy a first home in Perth with a 5% deposit? Learn how the Australian Government 5% Deposit Scheme works, who may qualify and how much you need." },
     { slug:"600000-first-home-deposit-perth", topic:"First home buyers", title: "Buying a $600,000 First Home in Perth: How Much Deposit Do You Need?", date: "12 August 2026", body: "Buying a $600,000 first home in Perth? See how much deposit you may need, the 2026 WA stamp duty savings, 5% deposit options and First Home Owner Grant rules." },
     { slug:"bad-credit-home-loans-perth-guide-2026", topic:"Credit and specialist lending", title: "Bad Credit Home Loans in Perth: The 2026 Guide to Defaults, Debt Agreements and Getting Back In", date: "7 December 2026", body: "A default, a debt agreement or a past bankruptcy doesn't end your home loan story. How long marks stay on your file, which lenders look past them, what it costs, and how to get back to a mainstream rate." },
+    { slug:"what-an-investment-property-really-costs-perth", topic:"Property investment", title: "What an Investment Property Really Costs in Perth (Including the 2027 Tax Change)", date: "17 December 2026", body: "First investment property? The weekly cost is usually more than rent minus repayment. Here's every cost on a typical Perth house, the cash you need to settle, WA land tax, and what the new negative gearing rules mean for you." },
     { slug:"fifo-home-loans-perth", topic:"Credit and specialist lending", title: "FIFO Home Loans in Perth: How Lenders Assess Roster, Allowance and Mining Income", date: "7 December 2026", body: "FIFO pay is often strong but uneven, and lenders treat allowances, overtime and bonuses differently. What counts, what gets shaded, and how to present a roster income so it's assessed fairly." },
     { slug:"perth-home-values-fall-2026", topic:"Rates and the market", title: "Perth Home Values Fell 7.2% This Quarter. What It Means If You Bought Recently, or Are About To", date: "2 December 2026", body: "Cotality's December figures show the biggest national fall in at least 40 years, with Perth down 2.5% in November. A calm guide for recent buyers, first home buyers and anyone wondering whether to wait." },
     { slug:"negative-equity-first-home-buyer-perth", topic:"Rates and the market", title: "Negative Equity in Perth: What It Is, What It Is Not, and When It Actually Matters", date: "2 December 2026", body: "Around one in five WA buyers who used the 5% Deposit Scheme are now estimated to owe more than their home is worth. What that does and doesn't change, and what to do if it's you." },
@@ -1629,6 +1698,89 @@ window.MeshContent = {
       closing: "If your credit history is the thing standing between you and a home loan, book a free, no-judgement chat. We'll read your file with you, tell you honestly where you stand, and map the quickest route back to a mainstream rate.",
       ctaCalc: { route: "bad-credit-home-loans", label: "Bad credit home loans" },
       disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Credit reporting timeframes are from the Privacy Act and the Office of the Australian Information Commissioner. Lender policies, rates and fees vary and change without notice; the ranges quoted are indicative only. Nothing here is a promise of approval. Consider whether the information is right for you and seek advice before acting.",
+    },
+    "what-an-investment-property-really-costs-perth": {
+      title: "What an Investment Property Really Costs in Perth (Including the 2027 Tax Change)",
+      date: "17 December 2026",
+      intro: "Most people buying their first investment property do one sum in their head: rent in, repayment out, and the difference is what it costs. That sum is wrong by a few hundred dollars a week. Here's the full picture on a typical Perth house, so you can decide with your eyes open.",
+      blocks: [
+        { h: "A typical Perth example",
+          body: [
+            "Take an established house at $650,000, renting at $650 a week, bought with a 20 percent deposit and an interest-only investment loan at 7 percent. On the back of the envelope it looks like $650 a week in and about $700 a week out. Not far off, surely.",
+            "Now add the rest. Two weeks a year empty. A property manager taking 9 percent. Council rates, water service charges, landlord insurance, a maintenance allowance of one percent of the value, and a letting fee every couple of years. Year one looks like this:",
+          ],
+          table: { headers: ["", "Per year", "Per week"], align: ["left", "right", "right"], rows: [
+            ["Rent received (50 weeks)", "$32,500", "$650"],
+            ["Loan interest at 7 percent", "$36,400", "$700"],
+            ["Property management and letting", "$3,575", "$69"],
+            ["Council rates and water", "$3,200", "$62"],
+            ["Landlord insurance", "$2,100", "$40"],
+            ["Maintenance allowance", "$6,500", "$125"],
+            ["Out of pocket before tax", "$19,275", "$371"],
+          ]},
+        },
+        { body: [
+          "So the house costs about $371 a week to hold before tax, not $50. That's the number to put into your household budget. It's also the number most people haven't seen when they turn up to an auction.",
+          [{ t: "Run your own figures in the investment property cost calculator", to: "calc-investment-property" }, ". It has every one of these lines prefilled with typical Perth figures, all of them editable."],
+        ]},
+        { h: "The cash you need to get in",
+          body: [
+            "On the same house with a 20 percent deposit, settlement day looks like this: deposit $130,000, WA transfer duty $24,890 at the investor rate (there's no first home concession on an investment), and roughly $3,600 for conveyancing, inspections and loan fees. About $158,500 in total.",
+            ["If you own your home, you may not need the cash at all. Lenders will usually let you borrow against up to 80 percent of your home's value, and the released equity can cover the deposit and costs. Our ", { t: "equity calculator", to: "equity-calculator" }, " shows how much you could use. The trade-off is a bigger loan, so the weekly cost goes up. The investment calculator shows you both paths."],
+          ],
+        },
+        { h: "The running costs people forget",
+          list: [
+            "Vacancy. Even a good property sits empty between tenants. Budget two weeks a year and be pleased when it's less.",
+            "Property management. Perth fees run around 8.5 to 11 percent of the rent plus GST, with a letting fee of one to two weeks' rent each new tenancy. Self-managing saves the fee and costs you weekends.",
+            "Water service charges. The tenant pays for water used, but the owner pays the fixed service charges. Around $1,300 a year on a house.",
+            "Landlord insurance. Not the same as home insurance. It covers rent default and tenant damage, and in WA the average is around $2,100 a year for a house and $400 for a unit.",
+            "Maintenance. One percent of the property value a year is the rule of thumb for an established house. It won't be spent evenly. Keep it in the budget anyway.",
+            "Strata. On a unit or townhouse, levies can be a few thousand a year, and a special levy can arrive at any time.",
+            "The interest-only cliff. Most interest-only periods run five years. After that the repayment steps up to principal and interest over the remaining term. Know the second number before you sign for the first.",
+          ],
+        },
+        { h: "WA land tax",
+          body: [
+            "This one surprises people. Land tax in WA applies once the unimproved land value of everything you own other than your home goes above $300,000. That's the land only, not the house on it, and plenty of Perth blocks clear it. On a land value of $600,000 you'd pay $750 in land tax plus $420 in Metropolitan Region Improvement Tax, so about $1,170 a year. It's based on who owns the land at midnight on 30 June, and it's deductible.",
+            "The land value is on your rates notice, or you can look the address up on Landgate. Put it into the calculator and it works out the bill.",
+          ],
+        },
+        { h: "The negative gearing change, and which rule is yours",
+          body: [
+            "Until now, a rental loss could be deducted against your wages, which is what negative gearing means. The May 2026 Budget changed that, and the change is now law. From 1 July 2027, a loss on an established residential investment property can only be used against other property income or the capital gain when you sell. It isn't lost, it's carried forward. Which rule you fall under depends on one question.",
+          ],
+          numbered: [
+            { t: "You owned it before 7:30pm on 12 May 2026", b: "Nothing changes. Full negative gearing until you sell, and that includes a property that was under contract but not yet settled at that moment." },
+            { t: "You're buying a new build", b: "Full negative gearing continues. A new build is a dwelling on vacant land or a demolition replaced with more homes, never sold before. Off the plan counts. A knock-down rebuild of one house for one house doesn't." },
+            { t: "You're buying established and settling before 1 July 2027", b: "You can claim the loss against your wages this financial year, and then it stops. From July 2027 the loss is carried forward." },
+            { t: "You're buying established and settling from 1 July 2027", b: "No deduction against wages. Your after-tax weekly cost is your before-tax weekly cost, and the loss sits there for later." },
+          ],
+        },
+        { body: [
+          "On our example house, with an income of $100,000, the difference is about $128 a week. A new build investor gets the loss back at tax time and the house costs them about $243 a week. An established-property investor settling after July 2027 wears the full $371, and carries roughly $20,000 of losses forward to use against future rent or the eventual sale.",
+          "That's not an argument for or against either choice. Established property in a good suburb has its own case. It's an argument for knowing the number before you buy, and for a conversation with your accountant about timing, depreciation and whose name goes on the title.",
+        ]},
+        { h: "Before you buy",
+          body: ["Step one is the same for everyone. The rest we'll walk through together where they apply."],
+          numbered: [
+            { t: "Talk to us first", b: [{ t: "Before you inspect anything, bid on anything or sign anything.", strong: true }, " We check your borrowing power with rental income included (lenders shade it to 70 or 80 percent), how your equity would be used, and whether interest only suits you. Then you know your real budget, not the one in your head."] },
+          ],
+        },
+        { start: 2, numbered: [
+          { t: "Run the weekly figure through your household budget", b: "Put the shortfall into Money by Design next to your other commitments and see if it fits with room to spare." },
+          { t: "Get pre-approval", b: "With rental income assessed, so you know which lenders will take the property type and the loan structure you want." },
+          { t: "See your accountant", b: "Ownership split, depreciation schedule, and whether settlement timing around July 2027 matters for you." },
+          { t: "Build the buffer", b: "Three months of the weekly shortfall in an offset account before settlement. A hot water system or an empty month is then an inconvenience, not a crisis." },
+        ]},
+        { h: "The short version",
+          body: [
+            "A first investment property in Perth typically costs a few hundred dollars a week to hold, not a few dollars. The exact number depends on the rent, the rate, the land value and which negative gearing rule applies to you. The calculator gives you that number in a couple of minutes. We'll give you the loan structure that makes it work.",
+          ],
+        },
+      ],
+      ctaCalc: { route: "calc-investment-property", label: "Investment property cost calculator" },
+      disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Figures are a worked example using typical Perth costs as at December 2026, not a quote or a forecast. Transfer duty is the RevenueWA general rate. Land tax is the WA Department of Finance general scale. Negative gearing rules are as legislated following the 2026-27 Federal Budget, per the ATO and Treasury. Tax outcomes depend on your circumstances; speak to a registered tax agent. Consider whether the information is right for you and seek advice before acting.",
     },
     "fifo-home-loans-perth": {
       title: "FIFO Home Loans in Perth: How Lenders Assess Roster, Allowance and Mining Income",

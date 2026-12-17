@@ -643,9 +643,257 @@
   }
 
   /* ==========================================================================
+   * INVESTMENT PROPERTY COST (WA, first investment property)
+   * Year-one holding cost of a Perth investment property: cash to settle,
+   * rent in, every cost out, the weekly gap before tax and after tax under
+   * the negative gearing rules that took effect with the May 2026 Budget.
+   * All config is dated and sits in INVEST_CONFIG. Pure arithmetic, no lender
+   * policy, no growth, no capital gains tax.
+   * ========================================================================*/
+  var INVEST_CONFIG = {
+    lastReviewed: "2026-12-17",
+    /* WA land tax general scale (Department of Finance, page dated 20 May 2026).
+       Bands are [upTo, base, over, rate]. Tax = base + (value - over) * rate. */
+    landTax: {
+      threshold: 300000,
+      bands: [
+        { upTo: 300000, base: 0, over: 0, rate: 0 },
+        { upTo: 420000, base: 300, over: 300000, rate: 0 },
+        { upTo: 1000000, base: 300, over: 420000, rate: 0.0025 },
+        { upTo: 1800000, base: 1750, over: 1000000, rate: 0.009 },
+        { upTo: 5000000, base: 8950, over: 1800000, rate: 0.018 },
+        { upTo: 11000000, base: 66550, over: 5000000, rate: 0.02 },
+        { upTo: Infinity, base: 186550, over: 11000000, rate: 0.0267 },
+      ],
+      /* Metropolitan Region Improvement Tax, Perth metro only. */
+      mrit: { threshold: 300000, rate: 0.0014 },
+    },
+    /* Resident individual income tax. 2026-27 per ATO (15% rate from 1 July
+       2026); 2027-28 drops that rate to 14%. Medicare levy 2% on top. */
+    taxBrackets: {
+      "2026-27": [[18200, 0], [45000, 0.15], [135000, 0.30], [190000, 0.37], [Infinity, 0.45]],
+      "2027-28": [[18200, 0], [45000, 0.14], [135000, 0.30], [190000, 0.37], [Infinity, 0.45]],
+    },
+    medicareLevy: 0.02,
+    /* Negative gearing rules from the 2026-27 Budget, now law. */
+    negativeGearing: {
+      announcement: "2026-05-12",
+      cutover: "2027-07-01",
+    },
+    /* Editable defaults shown in the calculator (per year unless noted). */
+    defaults: {
+      house: { councilRates: 1900, water: 1300, insurance: 2100, strata: 0, maintenancePct: 1.0, landValuePct: 0.45 },
+      unit: { councilRates: 1500, water: 1100, insurance: 400, strata: 3000, maintenancePct: 0.5, landValuePct: 0.15 },
+      managementPct: 9, lettingWeeks: 2, lettingEveryYears: 2, vacancyWeeks: 2,
+      conveyancing: 2000, inspections: 600, loanFees: 1000,
+      depreciation: { newBuild: 8000, established: 1500 },
+      rate: 7.0, ioYears: 5, termYears: 30,
+    },
+  };
+
+  /* WA land tax plus MRIT on a single holding. Returns a breakdown. */
+  function waLandTax(landValue, opts) {
+    var cfg = (opts && opts.config) || INVEST_CONFIG;
+    var metro = !opts || opts.metro !== false;
+    var v = Math.max(0, +landValue || 0);
+    var lt = 0;
+    for (var i = 0; i < cfg.landTax.bands.length; i++) {
+      var b = cfg.landTax.bands[i];
+      if (v <= b.upTo) { lt = b.base + (v - b.over) * b.rate; break; }
+    }
+    var m = cfg.landTax.mrit;
+    var mrit = metro && v > m.threshold ? (v - m.threshold) * m.rate : 0;
+    return { landTax: lt, mrit: mrit, total: lt + mrit, applies: v > cfg.landTax.threshold };
+  }
+
+  /* Marginal rate (including Medicare) on the top dollar of taxable income. */
+  function marginalTaxRate(income, year, cfg) {
+    cfg = cfg || INVEST_CONFIG;
+    var br = cfg.taxBrackets[year] || cfg.taxBrackets["2026-27"];
+    var inc = Math.max(0, +income || 0);
+    var rate = 0;
+    for (var i = 0; i < br.length; i++) { if (inc <= br[i][0]) { rate = br[i][1]; break; } }
+    return inc > br[0][0] ? rate + cfg.medicareLevy : 0;
+  }
+
+  /* Tax payable on taxable income, used so a deduction is valued across brackets. */
+  function incomeTax(income, year, cfg) {
+    cfg = cfg || INVEST_CONFIG;
+    var br = cfg.taxBrackets[year] || cfg.taxBrackets["2026-27"];
+    var inc = Math.max(0, +income || 0), tax = 0, lower = 0;
+    for (var i = 0; i < br.length; i++) {
+      var upper = br[i][0];
+      if (inc > lower) tax += (Math.min(inc, upper) - lower) * br[i][1];
+      lower = upper;
+      if (inc <= upper) break;
+    }
+    if (inc > br[0][0]) tax += inc * cfg.medicareLevy;
+    return tax;
+  }
+
+  /**
+   * @param {object} p
+   * @param {number}  p.price
+   * @param {"house"|"unit"} p.propertyType
+   * @param {"established"|"newBuild"} p.build
+   * @param {"heldBefore"|"newBuild"|"beforeCutover"|"afterCutover"} p.gearing
+   *        heldBefore: owned before 7:30pm 12 May 2026, full negative gearing.
+   *        newBuild: full negative gearing.
+   *        beforeCutover: established, settling before 1 July 2027; gearing
+   *        this year only, losses quarantined from July 2027.
+   *        afterCutover: established, settling from 1 July 2027; quarantined.
+   * @param {number}  p.weeklyRent
+   * @param {number}  p.landValue
+   * @param {"savings"|"equity"} p.fundingType
+   * @param {number}  [p.deposit]        savings path
+   * @param {number}  [p.homeValue]      equity path
+   * @param {number}  [p.homeLoan]       equity path
+   * @param {number}  p.rate             annual %
+   * @param {"IO"|"PI"} p.repayType
+   * @param {number}  [p.termYears=30]
+   * @param {number}  [p.ioYears=5]
+   * @param {object}  p.costs   { councilRates, water, insurance, strata, managementPct,
+   *                             lettingWeeks, lettingEveryYears, maintenance, vacancyWeeks,
+   *                             includeLandTax, conveyancing, inspections, loanFees }
+   * @param {number}  p.taxableIncome   other income, for the marginal rate
+   * @param {number}  p.depreciation    per year
+   */
+  function investmentPropertyCost(p, cfg) {
+    cfg = cfg || INVEST_CONFIG;
+    var price = Math.max(0, +p.price || 0);
+    var rent = Math.max(0, +p.weeklyRent || 0);
+    var costs = p.costs || {};
+    var termYears = +p.termYears > 0 ? +p.termYears : cfg.defaults.termYears;
+    var ioYears = +p.ioYears > 0 ? +p.ioYears : cfg.defaults.ioYears;
+    var rate = +p.rate || 0;
+
+    /* ---- one-off costs ---- */
+    var duty = calculateWATransferDuty({ dutiableValue: price, firstHomeOwnerRateEligible: false, ownerOccupied: false });
+    var conveyancing = Math.max(0, +costs.conveyancing || 0);
+    var inspections = Math.max(0, +costs.inspections || 0);
+    var loanFees = Math.max(0, +costs.loanFees || 0);
+    var otherUpfront = duty + conveyancing + inspections + loanFees;
+
+    /* ---- funding ---- */
+    var loan, cash, lmi = 0, usableEquity = 0, shortfall = 0, lvr = 0;
+    if (p.fundingType === "equity") {
+      var hv = Math.max(0, +p.homeValue || 0), hl = Math.max(0, +p.homeLoan || 0);
+      usableEquity = Math.max(0, hv * 0.8 - hl);
+      var need = price + otherUpfront;
+      /* Borrow 80% against the new property, the rest comes from equity. */
+      var newLoan80 = price * 0.8;
+      var fromEquity = Math.min(usableEquity, need - newLoan80);
+      shortfall = Math.max(0, need - newLoan80 - fromEquity);
+      loan = newLoan80 + fromEquity;
+      cash = shortfall;
+      lvr = 0.8;
+    } else {
+      var deposit = Math.max(0, Math.min(price, +p.deposit || 0));
+      loan = price - deposit;
+      lvr = price > 0 ? loan / price : 0;
+      if (lvr > 0.8) lmi = estimateIndicativeLMI({ baseLoanAmount: loan, propertyValue: price });
+      cash = deposit + otherUpfront;
+      loan += lmi; /* LMI capitalised */
+    }
+
+    /* ---- loan repayments, year one ---- */
+    var months = Math.round(termYears * 12);
+    var piMonthly = levelRepayment(loan, rate, months);
+    var ioMonthly = loan * rate / 100 / 12;
+    var isIO = p.repayType !== "PI";
+    var repayMonthly = isIO ? ioMonthly : piMonthly;
+    var interestYear1 = isIO ? ioMonthly * 12 : (function () {
+      var bal = loan, r = rate / 100 / 12, int = 0;
+      for (var i = 0; i < 12; i++) { var it = bal * r; int += it; bal -= (piMonthly - it); }
+      return int;
+    })();
+    var principalYear1 = repayMonthly * 12 - interestYear1;
+    var piAfterIO = isIO ? levelRepayment(loan, rate, Math.max(1, months - Math.round(ioYears * 12))) : piMonthly;
+
+    /* ---- rent ---- */
+    var vacancyWeeks = Math.max(0, +costs.vacancyWeeks || 0);
+    var grossRent = rent * 52;
+    var rentReceived = rent * Math.max(0, 52 - vacancyWeeks);
+    var management = rentReceived * (Math.max(0, +costs.managementPct || 0) / 100);
+    var letting = rent * Math.max(0, +costs.lettingWeeks || 0) / Math.max(1, +costs.lettingEveryYears || 1);
+
+    /* ---- holding costs ---- */
+    var lt = costs.includeLandTax === false ? { landTax: 0, mrit: 0, total: 0, applies: false } : waLandTax(p.landValue, { config: cfg });
+    var lines = [
+      { key: "interest", label: isIO ? "Loan repayments (interest only)" : "Loan interest", amount: interestYear1, deductible: true },
+      { key: "principal", label: "Loan principal", amount: principalYear1, deductible: false },
+      { key: "management", label: "Property management", amount: management, deductible: true },
+      { key: "letting", label: "Letting fee", amount: letting, deductible: true },
+      { key: "councilRates", label: "Council rates", amount: Math.max(0, +costs.councilRates || 0), deductible: true },
+      { key: "water", label: "Water service charges", amount: Math.max(0, +costs.water || 0), deductible: true },
+      { key: "insurance", label: "Landlord insurance", amount: Math.max(0, +costs.insurance || 0), deductible: true },
+      { key: "strata", label: "Strata levies", amount: Math.max(0, +costs.strata || 0), deductible: true },
+      { key: "maintenance", label: "Repairs and maintenance", amount: Math.max(0, +costs.maintenance || 0), deductible: true },
+      { key: "landTax", label: "Land tax and MRIT", amount: lt.total, deductible: true },
+    ].filter(function (l) { return l.amount > 0 || l.key === "interest"; });
+    var cashOut = lines.reduce(function (s, l) { return s + l.amount; }, 0);
+    var deductibleOut = lines.reduce(function (s, l) { return s + (l.deductible ? l.amount : 0); }, 0);
+    var vacancyCost = grossRent - rentReceived;
+
+    var cashGap = rentReceived - cashOut; /* negative = out of pocket */
+    var depreciation = Math.max(0, +p.depreciation || 0);
+    var taxableResult = rentReceived - deductibleOut - depreciation; /* negative = rental loss */
+
+    /* ---- tax value of a rental loss, by rule ---- */
+    var income = Math.max(0, +p.taxableIncome || 0);
+    function benefit(year) {
+      if (taxableResult >= 0) return -(incomeTax(income + taxableResult, year, cfg) - incomeTax(income, year, cfg)); /* tax payable on a profit */
+      return incomeTax(income, year, cfg) - incomeTax(Math.max(0, income + taxableResult), year, cfg);
+    }
+    var fullNow = benefit("2026-27"), fullLater = benefit("2027-28");
+    var rule = p.gearing || "afterCutover";
+    var geared, taxNow, taxLater, carried;
+    if (rule === "heldBefore" || rule === "newBuild") { geared = true; taxNow = fullNow; taxLater = fullLater; carried = 0; }
+    else if (rule === "beforeCutover") { geared = false; taxNow = fullNow; taxLater = taxableResult < 0 ? 0 : fullLater; carried = taxableResult < 0 ? -taxableResult : 0; }
+    else { geared = false; taxNow = taxableResult < 0 ? 0 : fullNow; taxLater = taxNow === 0 && taxableResult < 0 ? 0 : fullLater; carried = taxableResult < 0 ? -taxableResult : 0; }
+    /* Headline uses the rule they will live with. */
+    var taxBenefit = taxLater;
+    var afterTaxGap = cashGap + taxBenefit;
+
+    var grossYield = price > 0 ? grossRent / price : 0;
+    var netYield = price > 0 ? (rentReceived - (cashOut - interestYear1 - principalYear1)) / price : 0;
+    /* Weekly rent at which cash in equals cash out, before tax. Management
+       scales with rent, so solve rent * (52 - vac) * (1 - m) = fixed costs + letting share. */
+    var mgmtFrac = Math.max(0, +costs.managementPct || 0) / 100;
+    var fixedOut = cashOut - management - letting;
+    var weeksPaid = Math.max(1, 52 - vacancyWeeks);
+    var lettingFrac = Math.max(0, +costs.lettingWeeks || 0) / Math.max(1, +costs.lettingEveryYears || 1);
+    var breakEvenRent = fixedOut / (weeksPaid * (1 - mgmtFrac) - lettingFrac);
+
+    return {
+      ok: price > 0 && loan > 0,
+      price: price, loan: loan, lvr: price > 0 ? loan / price : 0, lmi: lmi,
+      upfront: { duty: duty, conveyancing: conveyancing, inspections: inspections, loanFees: loanFees, lmi: lmi,
+        total: otherUpfront + lmi, cash: cash, deposit: p.fundingType === "equity" ? 0 : Math.max(0, Math.min(price, +p.deposit || 0)) },
+      equity: { usable: usableEquity, shortfall: shortfall },
+      repay: { monthly: repayMonthly, weekly: repayMonthly * 12 / 52, isIO: isIO, piMonthly: piMonthly, ioMonthly: ioMonthly, piAfterIO: piAfterIO, ioYears: ioYears },
+      rent: { weekly: rent, gross: grossRent, received: rentReceived, vacancyCost: vacancyCost, vacancyWeeks: vacancyWeeks },
+      lines: lines, cashOut: cashOut, deductibleOut: deductibleOut, depreciation: depreciation,
+      landTax: lt,
+      cashGap: cashGap, cashGapWeekly: cashGap / 52,
+      taxableResult: taxableResult,
+      tax: { rule: rule, geared: geared, benefitNow: taxNow, benefitLater: taxLater, benefitFull: fullLater, carriedForward: carried,
+        marginalNow: marginalTaxRate(income, "2026-27", cfg), marginalLater: marginalTaxRate(income, "2027-28", cfg) },
+      afterTaxGap: afterTaxGap, afterTaxGapWeekly: afterTaxGap / 52,
+      grossYield: grossYield, netYield: netYield, breakEvenRent: breakEvenRent,
+      buffer: Math.max(0, -cashGap) / 12 * 3,
+    };
+  }
+
+  /* ==========================================================================
    * Public API
    * ========================================================================*/
   return {
+    investmentPropertyCost: investmentPropertyCost,
+    waLandTax: waLandTax,
+    marginalTaxRate: marginalTaxRate,
+    incomeTax: incomeTax,
+    INVEST_CONFIG: INVEST_CONFIG,
     consolidateDebts: consolidateDebts,
     levelRepayment: levelRepayment,
     monthsToClear: monthsToClear,

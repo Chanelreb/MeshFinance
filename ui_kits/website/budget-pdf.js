@@ -249,4 +249,142 @@
   }
 
   window.MeshBudgetPdf = { download: download, build: build, ensureLib: ensureLib };
+
+  /* =========================================================================
+   * Investment property cost summary (window.MeshInvestmentPdf).
+   * One page: the inputs, the headline weekly figures, the year one table,
+   * the tax position and the stress test. Reuses the loader and palette above.
+   * =======================================================================*/
+  function buildInvestment(jsPDF, r, meta) {
+    meta = meta || {};
+    var inp = meta.inputs || {};
+    var now = new Date();
+    var doc = new jsPDF({ unit: "mm", format: "a4" });
+    var PW = 210, M = 16, CW = PW - M * 2;
+    var y = M;
+    function money(n) { return "$" + Math.round(Math.abs(n) || 0).toLocaleString("en-AU"); }
+    function wk(annual) { return money(annual / 52); }
+    function color(c) { doc.setTextColor(c[0], c[1], c[2]); }
+    function fill(c) { doc.setFillColor(c[0], c[1], c[2]); }
+    function draw(c) { doc.setDrawColor(c[0], c[1], c[2]); }
+    function font(style, size) { doc.setFont("helvetica", style); doc.setFontSize(size); }
+    function pageBreak(needed) { if (y + needed > 285) { doc.addPage(); y = M; } }
+    function heading(text) {
+      pageBreak(14); y += 2;
+      font("bold", 13); color(C.navy); doc.text(text, M, y);
+      y += 2; draw(C.line); doc.setLineWidth(0.4); doc.line(M, y, M + CW, y);
+      y += 5;
+    }
+    function para(text, size, c) {
+      font("normal", size || 10); color(c || C.gray);
+      var lines = doc.splitTextToSize(text, CW);
+      lines.forEach(function (ln) { pageBreak(6); doc.text(ln, M, y); y += (size || 10) * 0.46; });
+    }
+    function row(label, right1, right2, bold) {
+      pageBreak(6);
+      font(bold ? "bold" : "normal", 9); color(bold ? C.navy : C.gray);
+      doc.text(label, M + 2, y);
+      doc.text(right1, M + CW - 34, y, { align: "right" });
+      doc.text(right2, M + CW, y, { align: "right" });
+      y += 4.6;
+    }
+
+    /* ---- Branded header band ---- */
+    fill(C.navy); doc.rect(0, 0, PW, 26, "F");
+    font("bold", 20); color(C.white); doc.text("MESH", M, 16);
+    var mw = doc.getTextWidth("MESH");
+    font("normal", 20); doc.setTextColor(200, 210, 222); doc.text(" FINANCE", M + mw, 16);
+    font("normal", 9); doc.setTextColor(200, 210, 222); doc.text("meshfinance.com.au", PW - M, 12, { align: "right" });
+    doc.text("0416 291 241", PW - M, 17, { align: "right" });
+    y = 33;
+
+    font("bold", 20); color(C.navy); doc.text("Investment property cost summary", M, y); y += 7;
+    font("italic", 10.5); color(C.blue); doc.text("What this property would cost you to hold, year one.", M, y); y += 6;
+    font("normal", 8.5); color(C.muted); doc.text("Generated " + fmtDate(now) + "  ·  Western Australia  ·  Estimate only", M, y); y += 2;
+
+    /* ---- The property ---- */
+    heading("The property and the loan");
+    var typeWord = (meta.ptype === "unit" ? "unit" : "house") + ", " + (meta.build === "newBuild" ? "new build" : "established");
+    para("Purchase price " + money(r.price) + " (" + typeWord + "), expected rent " + money(r.rent.weekly) + " a week, land value " + money(inp.landValue || 0) + ".", 10, C.gray);
+    para((inp.fundingType === "equity"
+      ? "Funded with equity: home worth " + money(inp.homeValue || 0) + " with " + money(inp.homeLoan || 0) + " owing, usable equity " + money(r.equity.usable) + "."
+      : "Deposit " + money(r.upfront.deposit) + " from savings, " + Math.round(r.lvr * 100) + "% LVR" + (r.lmi > 0 ? ", LMI of about " + money(r.lmi) + " added to the loan" : "") + ".")
+      + " Loan " + money(r.loan) + " at " + (inp.rate || 0) + "% " + (r.repay.isIO ? "interest only for " + r.repay.ioYears + " years, then about " + money(r.repay.piAfterIO) + " a month principal and interest." : "principal and interest over " + (inp.termYears || 30) + " years."), 10, C.gray);
+
+    /* ---- Headline tiles ---- */
+    heading("Your numbers");
+    var tiles = [
+      ["Before tax", wk(r.cashGap) + " /wk", r.cashGap < 0 ? "out of pocket" : "in your pocket", C.navy],
+      ["After tax", wk(r.afterTaxGap) + " /wk", meta.ruleLabel || "", r.afterTaxGap < 0 ? C.navy : C.green],
+      ["Cash to settle", money(r.upfront.cash), "deposit, duty and costs", C.blue],
+    ];
+    var bw = (CW - 8) / 3;
+    tiles.forEach(function (t, i) {
+      var x = M + i * (bw + 4);
+      fill(C.soft); doc.roundedRect(x, y, bw, 22, 2, 2, "F");
+      font("normal", 8); color(C.muted); doc.text(t[0].toUpperCase(), x + 4, y + 5.5);
+      font("bold", 14); color(t[3]); doc.text(t[1], x + 4, y + 13);
+      font("normal", 7.5); color(C.muted);
+      var sub = doc.splitTextToSize(t[2], bw - 8); doc.text(sub[0] || "", x + 4, y + 18.5);
+    });
+    y += 26;
+    if (meta.note) para(meta.note, 9, C.muted);
+
+    /* ---- Year one table ---- */
+    heading("Year one, line by line");
+    font("bold", 8.5); color(C.muted);
+    doc.text("PER YEAR", M + CW - 34, y, { align: "right" }); doc.text("PER WEEK", M + CW, y, { align: "right" }); y += 5;
+    row("Rent received (" + (52 - r.rent.vacancyWeeks) + " weeks)", money(r.rent.received), wk(r.rent.received), true);
+    r.lines.forEach(function (l) { row(l.label + (l.deductible ? "" : " (not deductible)"), money(l.amount), wk(l.amount), false); });
+    draw(C.line); doc.setLineWidth(0.3); doc.line(M, y - 3, M + CW, y - 3); y += 1;
+    row("Everything out", money(r.cashOut), wk(r.cashOut), true);
+    row(r.cashGap < 0 ? "Out of pocket before tax" : "Left over before tax", money(r.cashGap), wk(r.cashGap), true);
+    y += 2;
+    para("Gross yield " + (r.grossYield * 100).toFixed(1) + "%  ·  Net yield " + (r.netYield * 100).toFixed(1) + "%  ·  Break-even rent about " + money(r.breakEvenRent) + " a week  ·  Suggested buffer " + money(r.buffer) + " (three months of the shortfall).", 9, C.muted);
+
+    /* ---- Tax position ---- */
+    heading("Tax position");
+    para((meta.gearLabel ? meta.gearLabel + ". " : "") + (r.taxableResult < 0
+      ? "Rental loss for tax of about " + money(-r.taxableResult) + " a year, including " + money(r.depreciation) + " depreciation. " +
+        (r.tax.geared ? "Deductible against your other income, worth about " + money(r.tax.benefitLater) + " a year at a marginal rate of " + Math.round(r.tax.marginalLater * 100) + "%."
+          : (r.tax.rule === "beforeCutover" ? "Deductible against your wages until 30 June 2027 (about " + money(r.tax.benefitNow) + " this year). From 1 July 2027 the loss is carried forward against future rental income or the capital gain when you sell."
+            : "Not deductible against your wages. Carried forward against future rental income or the capital gain when you sell."))
+      : "Rental profit for tax of about " + money(r.taxableResult) + " a year, taxed at your marginal rate."), 9.5, C.gray);
+
+    /* ---- Stress test ---- */
+    if (meta.stress && meta.stress.length) {
+      heading("If things move (before tax, per week)");
+      var sw = (CW - 12) / 4;
+      meta.stress.forEach(function (s, i) {
+        var x = M + i * (sw + 4);
+        fill(C.soft); doc.roundedRect(x, y, sw, 14, 2, 2, "F");
+        font("normal", 7.5); color(C.muted); doc.text(s.l.toUpperCase(), x + 3, y + 5);
+        font("bold", 11.5); color(C.navy); doc.text(money(s.weekly) + (s.weekly < 0 ? " out" : " in"), x + 3, y + 11);
+      });
+      y += 18;
+    }
+
+    /* ---- Contact CTA ---- */
+    pageBreak(24); y += 2;
+    fill(C.navy); doc.roundedRect(M, y, CW, 18, 2, 2, "F");
+    font("bold", 11); color(C.white); doc.text("Talk it through before you buy", M + 5, y + 7.5);
+    font("normal", 8.5); doc.setTextColor(210, 220, 230);
+    doc.text("We check your borrowing power with rent included and structure the loan. hello@meshfinance.com.au  ·  0416 291 241  ·  meshfinance.com.au", M + 5, y + 13.5, { maxWidth: CW - 10 });
+    y += 22;
+
+    /* ---- Disclaimer ---- */
+    var disc = (window.MeshContent && window.MeshContent.investmentPropertyCalc && window.MeshContent.investmentPropertyCalc.disclaimer) ||
+      "General estimate only, not credit, tax or financial advice.";
+    para(disc + " Mesh Finance · Credit Representative 506123 · ACL 384704.", 7, C.muted);
+    return doc;
+  }
+
+  function downloadInvestment(r, meta) {
+    return ensureLib().then(function (jsPDF) {
+      var doc = buildInvestment(jsPDF, r, meta);
+      doc.save("Investment-property-cost-" + fmtDateFile(new Date()) + ".pdf");
+    });
+  }
+
+  window.MeshInvestmentPdf = { download: downloadInvestment, build: buildInvestment };
 })();

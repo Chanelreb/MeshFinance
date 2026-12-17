@@ -36,7 +36,7 @@ function Footer({ onNav }) {
         </div>
         <Col title="Calculators" items={[
           {label:"Money by Design",id:"money-by-design"},
-          {label:"Borrowing Power",id:"calc-borrowing-power"},{label:"Maximum Purchase Price",id:"calc-max-purchase-price"},{label:"Funding Position",id:"calc-funding-position"},{label:"Equity Calculator",id:"equity-calculator"},{label:"Loan Repayment",id:"calc-loan-repayment"},
+          {label:"Borrowing Power",id:"calc-borrowing-power"},{label:"Maximum Purchase Price",id:"calc-max-purchase-price"},{label:"Funding Position",id:"calc-funding-position"},{label:"Equity Calculator",id:"equity-calculator"},{label:"Investment Property Cost",id:"calc-investment-property"},{label:"Loan Repayment",id:"calc-loan-repayment"},
           {label:"Stamp Duty Calculator",id:"stamp-duty-calculator"},{label:"Saving Calculator",id:"calc-savings"},
           {label:"Extra & Lump Sum Repayments",id:"calc-extra-repayment"},
           {label:"How Long to Repay",id:"calc-how-long"},{label:"Offset vs Redraw",id:"calc-offset-vs-redraw"},

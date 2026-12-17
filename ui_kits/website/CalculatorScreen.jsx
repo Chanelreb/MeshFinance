@@ -1,5 +1,5 @@
 /* Calculators, interactive tools driven by a `kind` prop.
-   kind: "loan-repayment" | "interest-only" | "stamp-duty" | "borrowing-power" | "savings" | "extra-repayment" | "how-long" | "offset-vs-redraw" | "debt-consolidation" | ...
+   kind: "loan-repayment" | "interest-only" | "stamp-duty" | "borrowing-power" | "savings" | "extra-repayment" | "how-long" | "offset-vs-redraw" | "debt-consolidation" | "investment-property" | ...
    Slider = range slider + typed number input (module scope so inputs keep focus across re-renders). */
 function CalculatorScreen({ onNav, kind = "loan-repayment" }) {
   const DS = window.MeshFinanceDesignSystem_5c98d0;
@@ -659,6 +659,305 @@ function CalculatorScreen({ onNav, kind = "loan-repayment" }) {
     );
   }
 
+  if (kind === "investment-property") {
+    const CFG = window.MeshCalc.INVEST_CONFIG;
+    const DEF = CFG.defaults;
+    const [price, setPrice] = useState(650000);
+    const [ptype, setPtype] = useState("house");
+    const [build, setBuild] = useState("established");
+    const [rent, setRent] = useState(650);
+    const [landValue, setLandValue] = useState(null);
+    const [funding, setFunding] = useState("savings");
+    const [deposit, setDeposit] = useState(null);
+    const [homeValue, setHomeValue] = useState(900000);
+    const [homeLoan, setHomeLoan] = useState(450000);
+    const [rate, setRate] = useState(DEF.rate);
+    const [repayType, setRepayType] = useState("IO");
+    const [gearing, setGearing] = useState("beforeCutover");
+    const [income, setIncome] = useState(100000);
+    const [depreciation, setDepreciation] = useState(null);
+    const [costs, setCosts] = useState({});
+    const [includeLandTax, setIncludeLandTax] = useState(true);
+    const [showCosts, setShowCosts] = useState(!isMobile);
+    const [pdfBusy, setPdfBusy] = useState(false);
+
+    const td = DEF[ptype];
+    const cv = (k, dflt) => (costs[k] == null ? dflt : costs[k]);
+    const setCost = (k) => (v) => setCosts((cs) => ({ ...cs, [k]: v }));
+    const maintPct = build === "newBuild" ? td.maintenancePct / 2 : td.maintenancePct;
+    const resolved = {
+      councilRates: cv("councilRates", td.councilRates), water: cv("water", td.water), insurance: cv("insurance", td.insurance),
+      strata: cv("strata", td.strata), managementPct: cv("managementPct", DEF.managementPct), lettingWeeks: cv("lettingWeeks", DEF.lettingWeeks),
+      lettingEveryYears: DEF.lettingEveryYears, maintenance: cv("maintenance", Math.round(price * maintPct / 100)),
+      vacancyWeeks: cv("vacancyWeeks", DEF.vacancyWeeks), includeLandTax,
+      conveyancing: cv("conveyancing", DEF.conveyancing), inspections: cv("inspections", DEF.inspections), loanFees: cv("loanFees", DEF.loanFees),
+    };
+    const landUsed = landValue == null ? Math.round(price * td.landValuePct / 10000) * 10000 : landValue;
+    const depositUsed = deposit == null ? Math.round(price * 0.2) : deposit;
+    const deprUsed = depreciation == null ? (build === "newBuild" ? DEF.depreciation.newBuild : DEF.depreciation.established) : depreciation;
+    const inputs = { price, propertyType: ptype, build, gearing, weeklyRent: rent, landValue: landUsed, fundingType: funding, deposit: depositUsed,
+      homeValue, homeLoan, rate, repayType, termYears: DEF.termYears, ioYears: DEF.ioYears, costs: resolved, taxableIncome: income, depreciation: deprUsed };
+    const r = window.MeshCalc.investmentPropertyCost(inputs);
+    const run = (patch) => window.MeshCalc.investmentPropertyCost({ ...inputs, ...patch });
+    const stress = [
+      { l: "Rate +1%", v: run({ rate: rate + 1 }) },
+      { l: "Rate +2%", v: run({ rate: rate + 2 }) },
+      { l: "6 weeks empty", v: run({ costs: { ...resolved, vacancyWeeks: 6 } }) },
+      { l: "Rent down $50", v: run({ weeklyRent: Math.max(0, rent - 50) }) },
+    ];
+    const other = run({ repayType: repayType === "IO" ? "PI" : "IO" });
+    const wk = (annual) => fmt(Math.abs(annual) / 52);
+    const gapWord = (annual) => (annual < 0 ? " a week out of pocket" : " a week in your pocket");
+    const GEAR = [
+      ["beforeCutover", "Buying established, settling before 1 July 2027"],
+      ["afterCutover", "Buying established, settling from 1 July 2027"],
+      ["newBuild", "Buying a new build or off the plan"],
+      ["heldBefore", "I already owned it before 12 May 2026"],
+    ];
+    const ruleLabel = { heldBefore: "Full negative gearing, held before 12 May 2026", newBuild: "Full negative gearing, new build",
+      beforeCutover: "From 1 July 2027, loss carried forward", afterCutover: "Loss carried forward, no deduction against wages" }[r.tax.rule];
+    const onBuild = (b) => { setBuild(b); if (b === "newBuild") setGearing("newBuild"); else if (gearing === "newBuild") setGearing("beforeCutover"); };
+    const onGear = (g) => { setGearing(g); if (g === "newBuild" && build !== "newBuild") setBuild("newBuild"); if (g !== "newBuild" && build === "newBuild") setBuild("established"); };
+    const resetCosts = () => { setCosts({}); setLandValue(null); setDepreciation(null); setIncludeLandTax(true); };
+    const weeklyLines = r.lines.map((l) => ({ ...l, weekly: l.amount / 52 }));
+    const maxLine = Math.max(r.rent.received, r.cashOut) || 1;
+    const note = r.taxableResult >= 0
+      ? "On these figures the property makes a small profit before tax, so there's no rental loss to deduct. You'd pay tax on the profit instead."
+      : r.tax.rule === "beforeCutover"
+        ? `This financial year you'd get about ${fmt(r.tax.benefitNow)} back at tax time. From 1 July 2027 the loss of about ${fmt(r.tax.carriedForward)} a year is carried forward instead, so the ${wk(r.cashGap)} is what you budget for.`
+        : r.tax.rule === "afterCutover"
+          ? `The rental loss of about ${fmt(r.tax.carriedForward)} a year isn't deductible against your wages. It's carried forward against future rent or the gain when you sell.`
+          : `The rental loss of about ${fmt(-r.taxableResult)} a year comes off your taxable income, worth about ${fmt(r.tax.benefitLater)} back at tax time at your marginal rate of ${Math.round(r.tax.marginalLater * 100)} percent.`;
+    /* budget-pdf.js is loaded on demand (see MESH_LAZY_SCRIPTS in App.jsx); fetch it the first time the button is pressed. */
+    const ensurePdf = () => new Promise((res, rej) => {
+      if (window.MeshInvestmentPdf) return res();
+      const v = (document.querySelector('meta[name="mesh-build"]') || {}).content;
+      const sc = document.createElement("script");
+      sc.src = "budget-pdf.js" + (v ? "?v=" + v : "");
+      sc.onload = res; sc.onerror = () => rej(new Error("Failed to load budget-pdf.js"));
+      document.body.appendChild(sc);
+    });
+    const downloadPdf = async () => {
+      setPdfBusy(true);
+      try { await ensurePdf(); await window.MeshInvestmentPdf.download(r, { inputs, stress: stress.map((s) => ({ l: s.l, weekly: s.v.cashGapWeekly })), ruleLabel, gearLabel: (GEAR.find((g) => g[0] === gearing) || [])[1], ptype, build, repayType, note }); }
+      catch (e) { console.error(e); }
+      finally { setPdfBusy(false); }
+    };
+    const toggle = (value, set, options) => (
+      <div style={c.toggleRow}>
+        {options.map(([val, lbl]) => (
+          <button key={val} type="button" onClick={() => set(val)} style={{ ...c.toggleBtn, ...(value === val ? c.toggleBtnActive : {}) }}>{lbl}</button>
+        ))}
+      </div>
+    );
+
+    return (
+      <Shell onNav={onNav} badge="Calculator" title="Investment Property Cost Calculator"
+        lead="For your first investment property in Perth. Put in the price, the rent and how you'd pay for it, and see the cash you need to settle and what the property costs you each week once the rent has come in, before tax and after tax, under the negative gearing rules that start on 1 July 2027."
+        note="An estimate only, for a Western Australian property, and not credit or tax advice. Transfer duty is the investor rate, land tax is the WA scale for a single holding, LMI is indicative, and running costs are typical Perth figures you should change to suit the property. Tax figures show the shape of your position, not your actual tax. Your accountant confirms that.">
+        <div style={{ ...c.layout, ...(isMobile ? c.layoutMobile : {}) }}>
+          <Card elevation="shadow" style={{ padding: isMobile ? 0 : 6 }}>
+            <div style={c.sectionT}>The property</div>
+            <div style={{ ...c.fieldGrid, ...(isMobile ? c.fieldGridMobile : {}) }}>
+              <AmountField label="Purchase price" value={price} set={setPrice} prefix="$" step={10000}/>
+              <AmountField label="Expected weekly rent" value={rent} set={setRent} prefix="$" step={10} hint={price > 0 ? `${(r.grossYield * 100).toFixed(1)}% gross yield on this price.` : undefined}/>
+              <div style={c.field}>
+                <label style={c.label}>House or unit</label>
+                {toggle(ptype, setPtype, [["house", "House"], ["unit", "Unit or townhouse"]])}
+              </div>
+              <div style={c.field}>
+                <label style={c.label}>Established or new build</label>
+                {toggle(build, onBuild, [["established", "Established"], ["newBuild", "New build"]])}
+              </div>
+              <AmountField label="Land value (unimproved)" value={landUsed} set={setLandValue} prefix="$" step={10000}
+                hint={landValue == null ? "A rough guess from the price. Find the real figure on the rates notice or Landgate. Used for land tax only." : (r.landTax.applies ? "Above the $300,000 threshold, so land tax applies." : "Under the $300,000 threshold, so no land tax.")}/>
+            </div>
+
+            <div style={{ ...c.sectionT, marginTop: 6 }}>How you'd pay for it</div>
+            <div style={c.field}>
+              <label style={c.label}>Deposit from</label>
+              {toggle(funding, setFunding, [["savings", "Savings"], ["equity", "Equity in my home"]])}
+            </div>
+            <div style={{ ...c.fieldGrid, ...(isMobile ? c.fieldGridMobile : {}) }}>
+              {funding === "savings" ? (
+                <AmountField label="Deposit" value={depositUsed} set={setDeposit} prefix="$" step={5000}
+                  hint={r.lvr > 0.8 ? `Loan is ${Math.round(r.lvr * 100)}% of the price, so LMI of about ${fmt(r.lmi)} is added to the loan.` : `${Math.round((1 - r.lvr) * 100)}% deposit, no lenders mortgage insurance.`}/>
+              ) : (
+                <React.Fragment>
+                  <AmountField label="My home is worth" value={homeValue} set={setHomeValue} prefix="$" step={10000}/>
+                  <AmountField label="I owe on it" value={homeLoan} set={setHomeLoan} prefix="$" step={10000}
+                    hint={r.equity.shortfall > 0 ? `Usable equity ${fmt(r.equity.usable)} at 80%. You'd still need ${fmt(r.equity.shortfall)} in cash.` : `Usable equity ${fmt(r.equity.usable)} at 80%, enough to cover the deposit and costs.`}/>
+                </React.Fragment>
+              )}
+              <AmountField label="Interest rate" value={rate} set={setRate} prefix="%" step={0.05} hint="Investor rates usually sit a little above owner-occupier rates."/>
+              <div style={c.field}>
+                <label style={c.label}>Repayments</label>
+                {toggle(repayType, setRepayType, [["IO", "Interest only"], ["PI", "Principal & interest"]])}
+                <span style={c.inputHint}>{repayType === "IO" ? `Interest only for ${DEF.ioYears} years, then about ${fmt(r.repay.piAfterIO)} a month on principal and interest.` : `Over ${DEF.termYears} years. About ${fmt(r.repay.ioMonthly)} a month if it were interest only.`}</span>
+              </div>
+            </div>
+
+            <div style={{ ...c.sectionT, marginTop: 6 }}>Your tax position</div>
+            <div style={c.field}>
+              <label style={c.label}>Which one is you?</label>
+              <select value={gearing} onChange={(e) => onGear(e.target.value)} style={c.select}>
+                {GEAR.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </select>
+              <span style={c.inputHint}>This sets which negative gearing rule applies. The four cases are explained below the calculator.</span>
+            </div>
+            <div style={{ ...c.fieldGrid, ...(isMobile ? c.fieldGridMobile : {}) }}>
+              <AmountField label="Your taxable income" value={income} set={setIncome} prefix="$" step={5000} hint={`Marginal rate about ${Math.round(r.tax.marginalLater * 100)}% including Medicare.`}/>
+              <AmountField label="Depreciation per year" value={deprUsed} set={setDepreciation} prefix="$" step={500}
+                hint={build === "newBuild" ? "A typical first-year figure for a new build. A quantity surveyor's report gives the real one." : "Building allowance only on an established property. Nil if it was built before 1987."}/>
+            </div>
+
+            <div style={ip.costsHead}>
+              <div style={{ ...c.sectionT, margin: 0 }}>Running costs, per year</div>
+              <div style={ip.costsActions}>
+                <button type="button" onClick={resetCosts} style={c.removeBtn}>Reset to typical Perth figures</button>
+                {isMobile && <button type="button" onClick={() => setShowCosts((s) => !s)} style={c.removeBtn}>{showCosts ? "Hide" : "Edit"}</button>}
+              </div>
+            </div>
+            {(showCosts || !isMobile) && (
+              <React.Fragment>
+                <div style={{ ...c.fieldGrid, ...(isMobile ? c.fieldGridMobile : {}) }}>
+                  <AmountField label="Council rates" value={resolved.councilRates} set={setCost("councilRates")} prefix="$" step={50}/>
+                  <AmountField label="Water service charges" value={resolved.water} set={setCost("water")} prefix="$" step={50} hint="The owner pays the fixed charges. The tenant pays for water used."/>
+                  <AmountField label="Landlord insurance" value={resolved.insurance} set={setCost("insurance")} prefix="$" step={50} hint="WA averages: about $2,100 for a house, $400 for a unit."/>
+                  <AmountField label="Strata levies" value={resolved.strata} set={setCost("strata")} prefix="$" step={100}/>
+                  <AmountField label="Property management" value={resolved.managementPct} set={setCost("managementPct")} prefix="%" step={0.5} hint="Of rent. Perth runs about 8.5 to 11% plus GST."/>
+                  <AmountField label="Letting fee, weeks of rent" value={resolved.lettingWeeks} set={setCost("lettingWeeks")} step={0.5} hint="Each new tenancy, spread over two years here."/>
+                  <AmountField label="Repairs and maintenance" value={resolved.maintenance} set={setCost("maintenance")} prefix="$" step={250} hint={costs.maintenance == null ? `About ${maintPct}% of the price a year.` : undefined}/>
+                  <AmountField label="Weeks empty each year" value={resolved.vacancyWeeks} set={setCost("vacancyWeeks")} step={1}/>
+                </div>
+                <label style={ip.checkRow}>
+                  <input type="checkbox" checked={includeLandTax} onChange={(e) => setIncludeLandTax(e.target.checked)} style={ip.checkbox}/>
+                  <span>Include WA land tax and MRIT{r.landTax.applies && includeLandTax ? `, about ${fmt(r.landTax.total)} a year on this land value` : ""}. Untick if you already own other investment land, because it's assessed on the total.</span>
+                </label>
+                <div style={{ ...c.sectionT, marginTop: 18 }}>One-off costs to settle</div>
+                <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, minmax(0,1fr))", gap: "0 16px" }}>
+                  <AmountField label="Conveyancing" value={resolved.conveyancing} set={setCost("conveyancing")} prefix="$" step={100}/>
+                  <AmountField label="Inspections" value={resolved.inspections} set={setCost("inspections")} prefix="$" step={50}/>
+                  <AmountField label="Loan setup fees" value={resolved.loanFees} set={setCost("loanFees")} prefix="$" step={100}/>
+                </div>
+              </React.Fragment>
+            )}
+          </Card>
+
+          <Card padded={false} style={{ ...c.result, ...(isMobile ? c.resultMobile : {}) }}>
+            <div style={c.resultTop}>
+              <span style={c.resultLabel}>Your result</span>
+              {!r.ok ? (
+                <span style={c.compareHeadline}>Enter a price and a deposit to see the cost.</span>
+              ) : (
+                <React.Fragment>
+                  <span style={c.resultKicker}>What this property costs you each week</span>
+                  <div style={c.statTiles}>
+                    <div style={c.statTile}>
+                      <span style={c.statL}>Before tax</span>
+                      <span style={c.statV}>{wk(r.cashGap)}</span>
+                      <span style={c.statFoot}>{r.cashGap < 0 ? "a week out of pocket" : "a week in your pocket"}, year one</span>
+                    </div>
+                    <div style={c.statTile}>
+                      <span style={c.statL}>After tax</span>
+                      <span style={c.statV}>{wk(r.afterTaxGap)}</span>
+                      <span style={c.statFoot}>{ruleLabel}</span>
+                    </div>
+                  </div>
+                  <div style={c.freedTile}>
+                    <div>
+                      <span style={c.freedL}>Cash to settle</span>
+                      <span style={c.freedV}>{fmt(r.upfront.cash)}</span>
+                    </div>
+                    <span style={c.freedYear}>Loan {fmt(r.loan)}{funding === "savings" ? `, ${Math.round(r.lvr * 100)}% LVR` : ""}</span>
+                  </div>
+                  <div style={c.resultNote}>{note}</div>
+                </React.Fragment>
+              )}
+            </div>
+
+            {r.ok && (
+              <React.Fragment>
+                <div style={c.compareHeading}>
+                  <span style={c.compareHeadingT}>Where the money goes, per week</span>
+                  <span style={c.compareHeadingSub}>Rent in against everything out, year one. The gap is your number.</span>
+                </div>
+                <div style={ip.flowWrap}>
+                  <div style={ip.flowRow}>
+                    <span style={ip.flowLabel}>Rent received</span>
+                    <span style={{ ...ip.flowValue, color: "var(--green-600)" }}>{fmt(r.rent.received / 52)}</span>
+                  </div>
+                  <div style={c.barTrack}><div style={{ ...c.barFill, background: "var(--green-500)", width: Math.round(r.rent.received / maxLine * 100) + "%" }}/></div>
+                  <div style={{ ...ip.flowRow, marginTop: 10 }}>
+                    <span style={ip.flowLabel}>Everything out</span>
+                    <span style={ip.flowValue}>{fmt(r.cashOut / 52)}</span>
+                  </div>
+                  <div style={{ ...ip.stackBar, width: Math.round(r.cashOut / maxLine * 100) + "%" }}>
+                    {weeklyLines.map((l, i) => (
+                      <div key={l.key} title={l.label} style={{ width: (l.amount / r.cashOut * 100) + "%", background: ip.palette[i % ip.palette.length], height: "100%" }}/>
+                    ))}
+                  </div>
+                  <div style={ip.lineList}>
+                    {weeklyLines.map((l, i) => (
+                      <div key={l.key} style={ip.lineRow}>
+                        <span style={{ ...ip.swatch, background: ip.palette[i % ip.palette.length] }}/>
+                        <span style={ip.lineLabel}>{l.label}{!l.deductible && <span style={ip.nonDed}>not deductible</span>}</span>
+                        <span style={ip.lineAmt}>{fmt(l.weekly)}</span>
+                      </div>
+                    ))}
+                    {r.rent.vacancyCost > 0 && (
+                      <div style={ip.lineRow}>
+                        <span style={{ ...ip.swatch, background: "transparent", border: "1px dashed var(--text-subtle)" }}/>
+                        <span style={ip.lineLabel}>Rent lost to vacancy, {r.rent.vacancyWeeks} weeks</span>
+                        <span style={ip.lineAmt}>{fmt(r.rent.vacancyCost / 52)}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div style={c.compareHeading}>
+                  <span style={c.compareHeadingT}>If things move</span>
+                  <span style={c.compareHeadingSub}>Your before-tax weekly cost if one thing changes.</span>
+                </div>
+                <div style={{ ...ip.stressGrid, gridTemplateColumns: "repeat(2, 1fr)" }}>
+                  {stress.map((s) => (
+                    <div key={s.l} style={ip.stressTile}>
+                      <span style={ip.stressL}>{s.l}</span>
+                      <span style={ip.stressV}>{fmt(Math.abs(s.v.cashGapWeekly))}</span>
+                      <span style={ip.stressSub}>{s.v.cashGapWeekly < 0 ? "a week out" : "a week in"}{Math.abs(s.v.cashGapWeekly - r.cashGapWeekly) < 0.5 ? ", no change" : `, ${fmt(Math.abs(s.v.cashGapWeekly - r.cashGapWeekly))} a week ${s.v.cashGapWeekly < r.cashGapWeekly ? "more" : "less"}`}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div style={c.resultGrid}>
+                  <div style={c.miniStat}><span style={c.miniV}>{(r.grossYield * 100).toFixed(1)}%</span><span style={c.miniL}>Gross yield</span></div>
+                  <div style={c.miniStat}><span style={c.miniV}>{(r.netYield * 100).toFixed(1)}%</span><span style={c.miniL}>Net yield, after costs, before the loan</span></div>
+                  <div style={c.miniStat}><span style={c.miniV}>{isFinite(r.breakEvenRent) && r.breakEvenRent > 0 ? fmt(r.breakEvenRent) : "n/a"}</span><span style={c.miniL}>Weekly rent to break even before tax</span></div>
+                  <div style={c.miniStat}><span style={c.miniV}>{fmt(r.buffer)}</span><span style={c.miniL}>Suggested buffer, 3 months of shortfall</span></div>
+                </div>
+
+                <div style={c.breakEvenBox}>
+                  <span style={c.breakEvenLabel}>{repayType === "IO" ? "If you paid principal and interest instead" : "If you went interest only instead"}</span>
+                  <span style={c.breakEvenBody}>
+                    {repayType === "IO"
+                      ? `About ${wk(other.cashGap)}${gapWord(other.cashGap)} before tax, ${fmt(Math.abs(other.cashGapWeekly - r.cashGapWeekly))} a week more, with about ${fmt(other.lines[1] ? other.lines[1].amount : 0)} of it paying the loan down in year one. And remember the step up: after ${DEF.ioYears} years interest only, the repayment becomes about ${fmt(r.repay.piAfterIO)} a month.`
+                      : `About ${wk(other.cashGap)}${gapWord(other.cashGap)} before tax, ${fmt(Math.abs(other.cashGapWeekly - r.cashGapWeekly))} a week less, but nothing comes off the loan. After ${DEF.ioYears} years it steps up to about ${fmt(other.repay.piAfterIO)} a month.`}
+                  </span>
+                </div>
+              </React.Fragment>
+            )}
+            <div style={c.resultFoot}>
+              <Button block size="lg" onClick={() => onNav("contact")} iconRight={<ArrowRight width={18} height={18}/>}>Talk it through with Chanel</Button>
+              <Button block size="lg" variant="secondary" onClick={downloadPdf} disabled={pdfBusy || !r.ok}>{pdfBusy ? "Building your PDF..." : "Download my cost summary (PDF)"}</Button>
+            </div>
+          </Card>
+        </div>
+
+        <InvestmentPropertyInfo onNav={onNav}/>
+      </Shell>
+    );
+  }
+
   if (kind === "max-purchase-price") {
     return <MaxPurchasePriceCalculator onNav={onNav} contactUrl="/contact"/>;
   }
@@ -902,6 +1201,129 @@ function DebtConsolidationInfo({ onNav }) {
   );
 }
 
+/* Educational content block for the investment property cost calculator, data-driven. */
+function InvestmentPropertyInfo({ onNav }) {
+  const { Check: CheckIcon } = window.MeshIcons;
+  const d = window.MeshContent.investmentPropertyCalc;
+  const isMobile = window.useIsMobile();
+  if (!d) return null;
+  const L = ({ to, children }) => <a href={window.meshHref(to)} onClick={(e)=>{e.preventDefault(); onNav(to);}} style={{color:"var(--color-primary)", fontWeight:600}}>{children}</a>;
+  const tc = d.taxChange, fy = d.firstYear, by = d.beforeYouBuy;
+  return (
+    <div style={info.wrap}>
+      <div style={info.block}>
+        <h2 style={info.h2}>How the calculator works</h2>
+        <p style={info.p}>{d.intro}</p>
+        <div style={{...info.hiwGrid, ...(isMobile ? info.hiwGridMobile : {})}}>
+          {d.howItWorks.map((s,i)=>{
+            const Icon = window.MeshIcons[s.icon] || window.MeshIcons.Coins;
+            return (
+              <div key={i} style={info.hiwCard}>
+                <span style={info.hiwIcon}><Icon width={20} height={20}/></span>
+                <div>
+                  <div style={info.numT}>{s.h}</div>
+                  <div style={info.numB}>{s.body}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {tc && (
+        <div style={info.breathWrap}>
+          <h2 style={{...info.h2, color:"#fff"}}>{tc.title}</h2>
+          <p style={{...info.p, maxWidth:760, color:"rgba(255,255,255,.9)", marginBottom:18}}>{tc.intro}</p>
+          <div style={{...info.stepGrid, gridTemplateColumns: isMobile ? "1fr" : "repeat(2,1fr)"}}>
+            {tc.cards.map((s,i)=>(
+              <div key={i} style={info.stepCard}>
+                <div style={info.stepTop}>
+                  <span style={info.stepNum}>{i+1}</span>
+                  <span style={info.stepWhen}>{s.when}</span>
+                </div>
+                <div style={info.stepT}>{s.t}</div>
+                <div style={info.numB}>{s.b}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {fy && (
+        <div style={info.block}>
+          <h2 style={info.h2}>{fy.title}</h2>
+          <p style={{...info.p, maxWidth:760}}>{fy.intro}</p>
+          <div style={{...info.stepGrid, gridTemplateColumns: isMobile ? "1fr" : "repeat(2,1fr)"}}>
+            {fy.steps.map((s,i)=>(
+              <div key={i} style={{...info.stepCard, border:"1px solid var(--border-subtle)"}}>
+                <div style={info.stepTop}>
+                  <span style={info.stepNum}>{i+1}</span>
+                  <span style={info.stepT}>{s.t}</span>
+                </div>
+                <div style={info.numB}>{s.b}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div style={{...info.twoCol, ...(isMobile ? info.twoColMobile : {})}}>
+        <div style={info.suitCard}>
+          <div style={info.suitT}>{d.helps.title}</div>
+          <ul style={info.checks}>
+            {d.helps.list.map((item,j)=>(
+              <li key={j} style={info.checkItem}><span style={info.checkIcon}><CheckIcon width={13} height={13}/></span>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div style={info.suitCard}>
+          <div style={info.suitT}>{d.doesNot.title}</div>
+          <ul style={info.checks}>
+            {d.doesNot.list.map((item,j)=>(
+              <li key={j} style={info.checkItem}><span style={{...info.checkIcon, background:"var(--amber-500)"}}><CheckIcon width={13} height={13}/></span>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div style={info.block}>
+        <h3 style={info.h3}>Things to weigh up before you buy</h3>
+        <div style={{...info.considerGrid, gridTemplateColumns: isMobile ? "1fr" : "repeat(2,1fr)"}}>
+          {d.considerations.map((it,i)=>(
+            <div key={i} style={info.considerCard}>
+              <div style={info.numT}>{it.t}</div>
+              <div style={info.numB}>{it.b}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {by && (
+        <div style={info.block}>
+          <h2 style={info.h2}>{by.title}</h2>
+          <p style={{...info.p, maxWidth:760}}>{by.intro}</p>
+          <div style={{...info.numGrid, marginTop:14}}>
+            {by.steps.map((s,i)=>(
+              <div key={i} style={{...info.numCard, display:"flex", gap:14, alignItems:"flex-start", ...(i === 0 ? {background:"#fff", border:"2px solid var(--color-primary)"} : {})}}>
+                <span style={info.stepNum}>{i+1}</span>
+                <div>
+                  <div style={info.numT}>{s.t}</div>
+                  <div style={info.numB}>{s.b}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div style={info.block}>
+        <p style={info.p}>There's more on our <L to="investment-home-loans">investment home loans page</L> and in the article <L to="what-an-investment-property-really-costs-perth">what an investment property really costs in Perth</L>. If you'd use equity, start with the <L to="equity-calculator">equity calculator</L>. To see whether the weekly figure fits your life, run it through <L to="money-by-design">Money by Design</L>.</p>
+        <p style={{...info.p, fontSize:12.5, color:"var(--text-subtle)", lineHeight:1.55}}>{d.disclaimer}</p>
+      </div>
+    </div>
+  );
+}
+
 /* Educational content block for the offset-vs-redraw calculator, data-driven. */
 function OffsetVsRedrawInfo() {
   const { Check: CheckIcon } = window.MeshIcons;
@@ -1030,6 +1452,31 @@ const info = {
   stepNum: { width:24, height:24, borderRadius:"50%", background:"var(--color-primary)", color:"#fff", fontSize:12.5, fontWeight:700, display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"var(--font-display)" },
   stepWhen: { fontSize:12, fontWeight:700, color:"var(--color-primary)", textTransform:"uppercase", letterSpacing:".04em" },
   stepT: { fontFamily:"var(--font-display)", fontWeight:700, fontSize:16, color:"var(--navy-700)" },
+};
+
+/* Investment property calculator, extra styles. */
+const ip = {
+  palette: ["var(--navy-700)", "var(--blue-500)", "var(--blue-300)", "var(--amber-500)", "#8DA2B8", "#C9D6E3", "var(--green-500)", "#E07A5F", "#6C5B7B", "#355C7D"],
+  costsHead: { display:"flex", justifyContent:"space-between", alignItems:"center", gap:12, flexWrap:"wrap", margin:"10px 0 14px" },
+  costsActions: { display:"flex", gap:14, alignItems:"center" },
+  checkRow: { display:"flex", gap:10, alignItems:"flex-start", fontSize:13, lineHeight:1.5, color:"var(--text-body)", marginTop:2, cursor:"pointer" },
+  checkbox: { marginTop:3, accentColor:"var(--color-primary)", width:16, height:16, flex:"none" },
+  flowWrap: { padding:"8px 22px 16px", background:"#fff" },
+  flowRow: { display:"flex", justifyContent:"space-between", alignItems:"baseline", marginBottom:6 },
+  flowLabel: { fontSize:13, fontWeight:700, color:"var(--navy-700)" },
+  flowValue: { fontFamily:"var(--font-display)", fontWeight:800, fontSize:20, color:"var(--navy-700)", fontVariantNumeric:"tabular-nums" },
+  stackBar: { display:"flex", height:10, borderRadius:999, overflow:"hidden", background:"var(--border-subtle)" },
+  lineList: { display:"grid", gap:6, marginTop:12 },
+  lineRow: { display:"flex", alignItems:"center", gap:9, fontSize:13 },
+  swatch: { width:11, height:11, borderRadius:3, flex:"none" },
+  lineLabel: { flex:1, color:"var(--text-body)", lineHeight:1.3 },
+  lineAmt: { fontWeight:700, color:"var(--navy-700)", fontVariantNumeric:"tabular-nums" },
+  nonDed: { fontSize:11, color:"var(--text-subtle)", fontWeight:600, marginLeft:6 },
+  stressGrid: { display:"grid", gap:1, background:"var(--border-subtle)" },
+  stressTile: { background:"#fff", padding:"12px 16px", display:"flex", flexDirection:"column", gap:2 },
+  stressL: { fontSize:12, fontWeight:700, color:"var(--text-muted)", textTransform:"uppercase", letterSpacing:".03em" },
+  stressV: { fontFamily:"var(--font-display)", fontWeight:800, fontSize:20, color:"var(--navy-700)" },
+  stressSub: { fontSize:12, color:"var(--text-subtle)" },
 };
 
 /* ===========================================================================
