@@ -394,7 +394,7 @@ function breadcrumbLd(route, m) {
 
 function jsonLdFor(route, url, m) {
   var out = [];
-  if (["home", "areas-we-serve", "contact", "about-us"].indexOf(route) >= 0) out.push(businessLd());
+  if (["home", "mortgage-broker-perth", "contact", "about-us"].indexOf(route) >= 0) out.push(businessLd());
   var faq = faqLd(route);
   if (faq) out.push(faq);
   var bc = breadcrumbLd(route, m);

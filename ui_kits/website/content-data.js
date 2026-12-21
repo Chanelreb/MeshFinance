@@ -32,7 +32,7 @@ window.MeshContent = {
     { id: "contact", label: "Connect With Us", children: [
       { id: "about-us", label: "About Us" },
       { id: "referral-hub", label: "Referral Hub" },
-      { id: "areas-we-serve", label: "Areas We Serve" },
+      { id: "mortgage-broker-perth", label: "Mortgage Broker Perth" },
       { id: "contact", label: "Contact Us" },
     ]},
   ],
@@ -595,8 +595,7 @@ window.MeshContent = {
         { label: "Borrowing Power Calculator", id: "calc-borrowing-power" },
         { label: "Try Our Online Calculators", id: "calculator-hub" },
         { label: "Check My Credit Score", id: "my-credit-file" },
-        { label: "What's My Property Worth?", id: "property-profile-report" },
-      ],
+        { label: "What's My Property Worth?", id: "property-profile-report" }, { label: "Mortgage Broker Perth", id: "mortgage-broker-perth" } ],
     },
 
     "refinance-home-loans": {
@@ -633,8 +632,7 @@ window.MeshContent = {
         { label: "Offset vs Redraw Calculator", id: "calc-offset-vs-redraw" },
         { label: "Borrowing Power Calculator", id: "calc-borrowing-power" },
         { label: "Debt Consolidation", id: "debt-consolidation-loans" },
-        { label: "Try Our Online Calculators", id: "calculator-hub" },
-      ],
+        { label: "Try Our Online Calculators", id: "calculator-hub" }, { label: "RBA hold: what to check before February", id: "rba-december-2026-hold-perth-january-checklist" } ],
     },
 
     "construction-home-loans": {
@@ -718,8 +716,7 @@ window.MeshContent = {
         { label: "Refinance to Release Equity", id: "refinance-home-loans" },
         { label: "Borrowing Power Calculator", id: "calc-borrowing-power" },
         { label: "Interest Only Calculator", id: "calc-interest-only" },
-        { label: "Home Loans", id: "home-loans" },
-      ],
+        { label: "Home Loans", id: "home-loans" }, { label: "Mortgage Broker Perth", id: "mortgage-broker-perth" } ],
       closing: "🏘️ Ready to Build Your Wealth? Contact Mesh Finance today to discuss your investment home loan options and start building a profitable property portfolio.",
     },
 
@@ -756,8 +753,7 @@ window.MeshContent = {
         { label: "Bad Credit Home Loans Guide 2026", id: "bad-credit-home-loans-perth-guide-2026" },
         { label: "Debt Consolidation Loans", id: "debt-consolidation-loans" },
         { label: "ATO Tax Debt Loans", id: "ato-debt" },
-        { label: "Check My Credit Score", id: "my-credit-file" },
-      ],
+        { label: "Check My Credit Score", id: "my-credit-file" }, { label: "Mortgage Broker Perth", id: "mortgage-broker-perth" } ],
       closing: "Ready for a Fresh Start? 🙋‍♀️ You don't have to navigate this alone. With Mesh Finance, you'll have a team by your side, ready to find opportunities and open doors.",
     },
 
@@ -890,8 +886,7 @@ window.MeshContent = {
         { label: "Debt Consolidation Calculator", id: "calc-debt-consolidation" },
         { label: "ATO Tax Debt Loans", id: "ato-debt" },
         { label: "Bad Credit Home Loans", id: "bad-credit-home-loans" },
-        { label: "Extra & Lump Sum Repayments Calculator", id: "calc-extra-repayment" },
-      ],
+        { label: "Extra & Lump Sum Repayments Calculator", id: "calc-extra-repayment" }, { label: "Mortgage Broker Perth", id: "mortgage-broker-perth" } ],
       closing: "Ready to simplify your finances? Reach out and let's build a consolidation plan that works for you.",
     },
   },
@@ -1305,6 +1300,7 @@ window.MeshContent = {
       { date: "Before 3 November 2026", move: "", rate: "4.60%" },
     ],
     related: [
+      { t: "RBA holds at 4.85%: what to check before February", to: "rba-december-2026-hold-perth-january-checklist" },
       { t: "Perth home values fell 7.2% this quarter: what it means for you", to: "perth-home-values-fall-2026" },
       { t: "Negative equity: what it is, what it is not, when it matters", to: "negative-equity-first-home-buyer-perth" },
       { t: "Free home loan review", to: "home-loan-review" },
@@ -1332,11 +1328,13 @@ window.MeshContent = {
       { q: "Should I fix my rate now?", a: "There's no single answer, and it's not something we can decide for you without knowing your situation. Fixing buys you certainty and costs you flexibility. That's right for some households and wrong for others. A split loan, part fixed and part variable, is a common middle path. Happy to talk it through in a free review." },
       { q: "Will rates come down in 2027?", a: "Nobody knows, and that includes the Reserve Bank, which decides meeting by meeting on the data. As at mid December 2026, the Reserve Bank's own statement expected inflation to stay above 3% for most of 2027, and the major banks' economists were split between a first cut around mid 2027 and later in the year. Plan on today's rate, with a buffer, not on a forecast." },
     ],
-    "areas-we-serve": [
+    "mortgage-broker-perth": [
+      { q: "Do you charge a fee?", a: "No. Our service is free to you. For home loans the lender pays us a commission once your loan settles, we disclose it upfront, and it doesn't change the rate you get. The only time a fee could apply is on some specialist or commercial loans, and we'd tell you in writing before you commit to anything." },
+      { q: "Do you help with bad credit?", a: "Yes, and without judgement. Defaults, arrears, a Part IV agreement or a messy year don't automatically rule you out. We work with specialist lenders who look at your current income, equity and story, and we plan the path back to a mainstream rate from day one. Start on our bad credit home loans page or just call." },
+      { q: "Which Perth suburbs do you cover?", a: "All of them. Our office is in South Perth, Chanel lives in the Hills, and we work with clients from Yanchep to Mandurah and out to the Wheatbelt. In person, by phone or by video, the service is the same. The suburb lists on this page are where most of our clients are, not a boundary." },
       { q: "Do I need to come into the office?", a: "No. Most of our clients never visit the office. Phone, email and video appointments cover everything, and documents are signed online. If you prefer to sit down together, book a time at our South Perth office." },
       { q: "Are you a local mortgage broker for the Perth Hills?", a: "Yes. Chanel grew up in the Hills and still lives there, and a large share of our clients are in Kalamunda, Maida Vale, High Wycombe, Forrestfield and the surrounding suburbs." },
       { q: "Do you work with clients outside Perth?", a: "Yes. We work with clients across regional WA online, exactly as we do with Perth clients. Lender valuations are arranged locally and settlement happens the same way." },
-      { q: "Which parts of Perth do you cover?", a: "All of it. Our office is in South Perth and our home base is the Perth Hills, but phone and video appointments mean we work with clients from Yanchep to Mandurah and everywhere in between." },
       { q: "Which lenders do you compare?", a: "A panel of 40+ lenders, from the major banks to specialist and non-bank lenders. You can see the full list on our What We Finance pages." },
     ],
   },
@@ -1351,6 +1349,8 @@ window.MeshContent = {
     { slug:"buy-first-home-perth-5-percent-deposit", topic:"First home buyers", title: "Buying Your First Home in Perth With a 5% Deposit: How It Works in 2026", date: "13 August 2026", body: "Can you buy a first home in Perth with a 5% deposit? Learn how the Australian Government 5% Deposit Scheme works, who may qualify and how much you need." },
     { slug:"600000-first-home-deposit-perth", topic:"First home buyers", title: "Buying a $600,000 First Home in Perth: How Much Deposit Do You Need?", date: "12 August 2026", body: "Buying a $600,000 first home in Perth? See how much deposit you may need, the 2026 WA stamp duty savings, 5% deposit options and First Home Owner Grant rules." },
     { slug:"bad-credit-home-loans-perth-guide-2026", topic:"Credit and specialist lending", title: "Bad Credit Home Loans in Perth: The 2026 Guide to Defaults, Debt Agreements and Getting Back In", date: "7 December 2026", body: "A default, a debt agreement or a past bankruptcy doesn't end your home loan story. How long marks stay on your file, which lenders look past them, what it costs, and how to get back to a mainstream rate." },
+    { slug: "rba-december-2026-hold-perth-january-checklist", topic: "Rates and the market", title: "RBA Holds at 4.85%: What Perth Borrowers Should Check Before February", date: "22 December 2026",
+      body: "The hold buys you six weeks before the 9 February decision. Three things to check in January: the rate you're actually paying, a fixed term ending in 2027, and your buffer. Plus why first home buyers should treat January as a planning month." },
     { slug:"what-an-investment-property-really-costs-perth", topic:"Property investment", title: "What an Investment Property Really Costs in Perth (Including the 2027 Tax Change)", date: "17 December 2026", body: "First investment property? The weekly cost is usually more than rent minus repayment. Here's every cost on a typical Perth house, the cash you need to settle, WA land tax, and what the new negative gearing rules mean for you." },
     { slug:"fifo-home-loans-perth", topic:"Credit and specialist lending", title: "FIFO Home Loans in Perth: How Lenders Assess Roster, Allowance and Mining Income", date: "7 December 2026", body: "FIFO pay is often strong but uneven, and lenders treat allowances, overtime and bonuses differently. What counts, what gets shaded, and how to present a roster income so it's assessed fairly." },
     { slug:"perth-home-values-fall-2026", topic:"Rates and the market", title: "Perth Home Values Fell 7.2% This Quarter. What It Means If You Bought Recently, or Are About To", date: "2 December 2026", body: "Cotality's December figures show the biggest national fall in at least 40 years, with Perth down 2.5% in November. A calm guide for recent buyers, first home buyers and anyone wondering whether to wait." },
@@ -1713,6 +1713,59 @@ window.MeshContent = {
       closing: "If your credit history is the thing standing between you and a home loan, book a free, no-judgement chat. We'll read your file with you, tell you honestly where you stand, and map the quickest route back to a mainstream rate.",
       ctaCalc: { route: "bad-credit-home-loans", label: "Bad credit home loans" },
       disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Credit reporting timeframes are from the Privacy Act and the Office of the Australian Information Commissioner. Lender policies, rates and fees vary and change without notice; the ranges quoted are indicative only. Nothing here is a promise of approval. Consider whether the information is right for you and seek advice before acting.",
+    },
+    "rba-december-2026-hold-perth-january-checklist": {
+      title: "RBA Holds at 4.85%: What Perth Borrowers Should Check Before February",
+      date: "22 December 2026",
+      intro: "The Reserve Bank left the cash rate at 4.85% on 8 December, the first hold after five rises in 2026, and the next decision isn't until 9 February 2027. That's a six week gap, and the worst thing you can do with it is nothing. Here's what we'd check if we were sitting at your kitchen table in January.",
+      blocks: [
+        { h: "What actually happened on 8 December", body: [
+          "The Board held, unanimously, after lifting the cash rate from 3.60% to 4.85% over the course of the year. The reasoning was that inflation is still above where they want it and policy needs to stay tight for a while, with inflation expected to sit above 3% for most of 2027. They didn't say the next move is down. They said they'll be guided by the data.",
+          ["For your variable rate, a hold means nothing changes. The repayment you made in December is the one you'll make in January and February. No lender has moved a variable rate in response, and we don't expect one to. Our ", { t: "RBA cash rate page", to: "rba-cash-rate" }, " tracks every decision and what the lenders do with it."],
+        ]},
+        { h: "What a hold does to your repayment, and what a cut would", body: [
+          "The table shows a 30 year principal and interest loan at an illustrative variable rate of 6.50%. Your own figures depend on your rate, your balance and how many years are left, but the shape is the same for everyone.",
+        ], table: { headers: ["Loan", "Now (6.50%)", "After a 0.25% rise", "If rates rose 1.00%", "After a 0.25% cut"], align: ["left", "right", "right", "right", "right"], rows: [
+          ["$500,000", "$3,160", "+$83", "+$336", "$82 less"],
+          ["$600,000", "$3,792", "+$99", "+$403", "$98 less"],
+          ["$750,000", "$4,741", "+$124", "+$504", "$123 less"],
+        ]}},
+        { body: [
+          "Notice the last column. The first cut, whenever it comes, is worth around a hundred dollars a month on a typical Perth loan. The gap between what a lender charges its existing customers and what it offers new ones is often two or three times that. You don't need to wait for the Reserve Bank to get that back. You need to ask.",
+        ]},
+        { h: "Check one: the rate you're actually paying", body: [
+          "Not the one on your original paperwork. Open your lender's app or your latest statement and find the current rate. Then look at what the same lender is advertising to new customers for the same type of loan, with the same loan to value ratio and the same features. The gap is commonly 0.3 to 0.8 percentage points, and it widens every year you don't ask.",
+          ["If there's a gap, ring the lender and say so: \"I've been a customer for six years, I'm paying 6.7%, you're offering new customers 6.1%. What can you do?\" Most lenders have a retention team for exactly this call. If the answer is no, or the number they come back with still isn't close, that's when a ", { t: "free home loan review", to: "home-loan-review" }, " earns its keep. We compare your loan against 40+ lenders and tell you straight whether switching is worth the cost, including the ones where it isn't."],
+        ]},
+        { h: "Check two: a fixed term ending in 2027", body: [
+          "A lot of Perth borrowers fixed in 2024 and 2025 at rates that look very good now. If your fixed term ends in 2027, this is the year that matters, and the mistake people make is leaving it until the month it expires.",
+          "When a fixed term ends, the loan rolls onto the lender's revert rate, which is usually their standard variable rate and often well above what they offer new customers. Most lenders let you lock in your next move 60 to 90 days before the term ends. So if your term finishes in April, you want the conversation happening in January.",
+          "The decision is whether to refix, go variable, or refinance somewhere else, and the honest answer depends on what you want certainty over. A two year fixed rate priced below the variable rate is the bank telling you it expects cuts. That doesn't make it the right choice for you if you might sell, renovate or need to redraw in that time, because breaking a fixed loan early can cost thousands. If your term ends later in 2027 and you're tempted to break it now, get the break cost in writing first. Sometimes it's small. Sometimes it isn't.",
+        ]},
+        { h: "Check three: your buffer and your structure", body: [
+          "Five rises in a year will have eaten into most people's buffer. In January, check three things. Is your savings actually sitting in your offset account, or in a separate account earning less than the loan costs? Do you have redraw you've never used, or a package fee for features you don't touch? And if the Reserve Bank did move again in February, could you absorb the extra $80 to $120 a month without touching the credit card?",
+          ["If the answer to the last one is no, say so early. Lenders have hardship options that work far better before you miss a payment than after. Our ", { t: "offset vs redraw calculator", to: "calc-offset-vs-redraw" }, " shows what parking savings in the right place is worth, and ", { t: "Money by Design", to: "money-by-design" }, " puts the whole household budget on one page in about ten minutes."],
+        ]},
+        { h: "If you're a first home buyer, January is a planning month", body: [
+          "Rates on hold, prices coming off and the most generous first home buyer settings WA has had in years don't usually line up at the same time. Right now they do.",
+          ["Perth values fell 7.2% over the three months to November, listings are up sharply on a year ago, and homes are taking around a month to sell rather than a week. That's a different market from the one your friends bought into in 2024. Our ", { t: "home values article", to: "perth-home-values-fall-2026" }, " goes through what that does and doesn't mean."],
+          "On the government side, WA first home buyers pay no transfer duty on an established home up to $600,000, with a concession up to $800,000. The First Home Owner Grant cap is $800,000 for a new build. The 5% Deposit Scheme has a Perth price cap of $850,000, no income caps, and no lenders mortgage insurance. Those three settings together mean a $600,000 first home can be bought with a $30,000 deposit and no duty.",
+          ["None of that means buy in January. It means January is when you work out your number: what you can borrow, what you can comfortably repay if rates rise once more, and what a sensible buffer looks like. Then you can walk into February with a pre-approval and a price limit you believe in. That's what our ", { t: "First Home Buyer Plan", to: "first-home-buyer-plan" }, " is for, and it's free."],
+        ]},
+        { h: "What the banks are forecasting", body: [
+          ["Nobody is forecasting another rise, but the big four disagree on when the first cut comes: NAB says May 2027, ANZ June, Commonwealth Bank and Westpac August. A Reuters poll in early December had most economists expecting two cuts in 2027, with the first most likely between July and September. We keep the detail current on the ", { t: "RBA cash rate page", to: "rba-cash-rate" }, ". Treat it as a direction, not a date, and don't build your January decisions on a cut that might be eight months away."],
+        ]},
+        { h: "Before 9 February", body: ["Five things, in order."], numbered: [
+          { t: "Talk to us first", b: "A twenty minute call in January covers all three checks and tells you whether a refinance, a refix or staying put is the right call. Free, no obligation, and if your loan is already good we'll say so." },
+          { t: "Find your actual rate and your lender's new-customer rate", b: "App or statement for yours, the lender's website for theirs. Write both down." },
+          { t: "Check when any fixed term ends", b: "If it's in 2027, note the date and count back 90 days. That's your deadline to decide." },
+          { t: "Move savings into the offset", b: "Every dollar sitting elsewhere is costing you the loan rate. Ten minutes in the app." },
+          { t: "Run the budget once with rates 0.25% higher", b: "If it still works, you have a buffer. If it doesn't, we need to talk about structure before February, not after." },
+        ]},
+      ],
+      closing: "The hold is a pause, not a finish line. Use the six weeks. If you'd like us to go through your loan before the February decision, book a free review and we'll have your numbers ready in one conversation.",
+      ctaCalc: { route: "home-loan-review", label: "Book a free home loan review" },
+      disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Cash rate figures are from the Reserve Bank of Australia. Repayment figures are illustrative calculations at an assumed rate, not quotes. Bank forecasts are from the banks' published economics notes as reported on 14 December 2026 and can change. Perth value figures are from Cotality's December 2026 reporting. WA first home buyer settings are as published by the WA Government and Housing Australia and are subject to eligibility. Consider whether the information is right for you and seek advice before acting.",
     },
     "what-an-investment-property-really-costs-perth": {
       title: "What an Investment Property Really Costs in Perth (Including the 2027 Tax Change)",
