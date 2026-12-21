@@ -22,7 +22,8 @@ function RbaCashRateScreen({ onNav }) {
     const before = pmt(loan, d.table.rate, 30);
     const after = pmt(loan, d.table.rate + step, 30);
     const year = pmt(loan, d.table.rate + d.table.yearRise, 30);
-    return [money(loan), money(before), money(after), "+" + money(after - before), "+" + money(year - before)];
+    const cut = pmt(loan, d.table.rate - step, 30);
+    return [money(loan), money(before), money(after), "+" + money(after - before), "+" + money(year - before), money(before - cut) + " less"];
   });
 
   const rt = (content) => Array.isArray(content)
@@ -58,11 +59,12 @@ function RbaCashRateScreen({ onNav }) {
                 <h2 style={rbaS.h2}>{s.h}</h2>
                 {s.body.map((p, k) => <p key={k} style={rbaS.p}>{rt(p)}</p>)}
                 {s.list && <ul style={rbaS.list}>{s.list.map((it, k) => <li key={k} style={rbaS.li}>{rt(it)}</li>)}</ul>}
+                {s.after && s.after.map((p, k) => <p key={"a" + k} style={{...rbaS.p, ...(k === 0 ? { marginTop: 16 } : {})}}>{rt(p)}</p>)}
                 {s.table && (
                   <div style={rbaS.tableWrap}>
                     <table style={rbaS.table}>
                       <thead><tr>
-                        {["Loan", "Now (" + d.table.rate.toFixed(2) + "%)", "After +" + step.toFixed(2) + "%", "Per month", "If rates rose " + d.table.yearRise.toFixed(2) + "%"].map((h, k) => (
+                        {["Loan", "Now (" + d.table.rate.toFixed(2) + "%)", "After +" + step.toFixed(2) + "%", "Per month", "If rates rose " + d.table.yearRise.toFixed(2) + "%", "After a " + step.toFixed(2) + "% cut"].map((h, k) => (
                           <th key={k} style={{...rbaS.th, textAlign: k === 0 ? "left" : "right"}}>{h}</th>
                         ))}
                       </tr></thead>

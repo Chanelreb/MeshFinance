@@ -589,7 +589,7 @@ window.MeshContent = {
         { q: "What help is available for Perth first home buyers?", a: "WA first home buyers may be eligible for the First Home Owner Grant, stamp duty concessions and the Home Guarantee Scheme. We check every scheme against your situation before you commit." },
         { q: "Does using a home loan broker cost me anything?", a: "No. Our service is free to you, the lender pays us a commission once your loan settles, and we disclose it upfront." },
       ],
-      links: [
+      links: [ { label: "Client story: Upgrading the Family Home", id: "cs-upgrade-their-home" },
         { label: "Home Equity Calculator", id: "equity-calculator" },
         { label: "First Home Buyers Guide", id: "first-home-buyers" },
         { label: "Borrowing Power Calculator", id: "calc-borrowing-power" },
@@ -628,7 +628,7 @@ window.MeshContent = {
         { q: "Can I access my equity when I refinance?", a: "Often, yes. If your property has grown in value you may be able to access usable equity as part of a refinance, subject to your borrowing capacity and the lender's policy. We work out both before making any plans." },
         { q: "Will refinancing extend my loan term?", a: "It can, and stretching a loan over a longer term can increase the total interest you pay. We can structure a refinance to keep your term on track, so you get breathing room without paying more over the life of the loan." },
       ],
-      links: [
+      links: [ { label: "Client story: Refinancing With Confidence", id: "cs-refinance-with-confidence" },
         { label: "Perth Property Values & Home Loan Review", id: "perth-home-loan-equity-review" },
         { label: "Offset vs Redraw Calculator", id: "calc-offset-vs-redraw" },
         { label: "Borrowing Power Calculator", id: "calc-borrowing-power" },
@@ -676,7 +676,7 @@ window.MeshContent = {
         { q: "Can I get a construction loan as a first home buyer?", a: "Yes, and building a new home is exactly what the WA First Home Owner Grant is aimed at. We check the grant, the Home Guarantee Scheme and any stamp duty concessions against your situation and build them into your plan." },
         { q: "Does using Mesh Finance for a construction loan cost me anything?", a: "No. Our service is free to you, the lender pays us a commission once your loan settles and we disclose it upfront." },
       ],
-      links: [
+      links: [ { label: "Client story: Upgrading the Family Home", id: "cs-upgrade-their-home" },
         { label: "First Home Buyers Guide", id: "first-home-buyers" },
         { label: "First Home Owner Grant WA 2026", id: "first-home-owner-grant-wa-2026" },
         { label: "Borrowing Power Calculator", id: "calc-borrowing-power" },
@@ -712,7 +712,7 @@ window.MeshContent = {
         { q: "Should I choose interest-only or principal and interest?", a: "Interest-only boosts short-term cash flow while principal and interest reduces debt faster. The right choice depends on your strategy, tax position and how long you plan to hold." },
         { q: "Can you compare investment loans across lenders?", a: "Yes. We compare rates, structures and investor policies across our lender panel, which often turns up sharper deals than any single bank offers." },
       ],
-      links: [
+      links: [ { label: "Client story: Self-Employed Cash Flow", id: "cs-self-employed-find-options" },
         { label: "Investment Property Cost Calculator", id: "calc-investment-property" },
         { label: "Home Equity Calculator", id: "equity-calculator" },
         { label: "Refinance to Release Equity", id: "refinance-home-loans" },
@@ -752,7 +752,7 @@ window.MeshContent = {
         { q: "Will applying hurt my credit score further?", a: "Going through a broker protects your score. We match you to the right lender first, so you avoid the multiple credit enquiries that come from applying bank by bank." },
         { q: "What interest rate will I pay with bad credit?", a: "Specialist lenders usually charge a premium, but many clients refinance to a mainstream rate after 12 to 24 months of clean repayments. We plan that exit path with you from day one." },
       ],
-      links: [
+      links: [ { label: "Client story: After a Bank Says No", id: "cs-after-a-bank-says-no" },
         { label: "Bad Credit Home Loans Guide 2026", id: "bad-credit-home-loans-perth-guide-2026" },
         { label: "Debt Consolidation Loans", id: "debt-consolidation-loans" },
         { label: "ATO Tax Debt Loans", id: "ato-debt" },
@@ -886,7 +886,7 @@ window.MeshContent = {
         { q: "Can I consolidate debt into my home loan?", a: "If you have equity, yes. Rolling debts into a home loan usually means a much lower rate, though we'll structure it so short-term debt doesn't quietly become 30-year debt." },
         { q: "Can ATO or tax debt be included?", a: "Often, yes. We work with lenders who accept ATO debt in consolidation, see our ATO Tax Debt Loans page for the details." },
       ],
-      links: [
+      links: [ { label: "Client story: A Family Consolidates Debt", id: "cs-families-consolidate-debt" },
         { label: "Debt Consolidation Calculator", id: "calc-debt-consolidation" },
         { label: "ATO Tax Debt Loans", id: "ato-debt" },
         { label: "Bad Credit Home Loans", id: "bad-credit-home-loans" },
@@ -1252,7 +1252,7 @@ window.MeshContent = {
     title: "RBA Cash Rate: 4.85%. What the Latest Decision Means for Perth Home Loans",
     lead: "One page we update after every Reserve Bank decision: what they decided, what the lenders did with it, what it does to a typical Perth repayment, and what's actually worth doing about it.",
     rate: "4.85", move: "Hold", decisionDate: "8 December 2026",
-    nextMeeting: "Tuesday 9 February 2027", nextShort: "9 Feb", updated: "14 December 2026",
+    nextMeeting: "Tuesday 9 February 2027", nextShort: "9 Feb", updated: "21 December 2026",
     sections: [
       { h: "What the Reserve Bank decided",
         body: [
@@ -1268,9 +1268,24 @@ window.MeshContent = {
       },
       { h: "What it does to a Perth repayment",
         body: [
-          "The table shows principal-and-interest repayments over 30 years at an illustrative variable rate: where it sits now, what another 0.25 percentage point rise would add, and what a further 1.00 percentage point of rises would do. Your own figures depend on your rate, your balance and how many years you've got left.",
+          "A hold means the repayment you made in December is the one you'll make in January and February. The table shows principal-and-interest repayments over 30 years at an illustrative variable rate: where it sits now, what another 0.25 percentage point rise would add, what a further 1.00 percentage point of rises would do, and what the first 0.25 percentage point cut would take off. Your own figures depend on your rate, your balance and how many years you've got left.", "The last column is the one to notice. A single cut is worth roughly a hundred dollars a month on a typical Perth loan. The gap between a lender's back-book rate and its new-customer rate is often two or three times that, and you can close that gap now rather than wait for the Reserve Bank.",
         ],
         table: true,
+      },
+      { h: "What the banks expect in 2027",
+        body: [
+          "Nobody is forecasting another rise from here. The disagreement is about when the first cut comes, and the gap between the forecasts is wide enough to matter if you're deciding whether to fix. As at 14 December 2026, the big four's published forecasts were:",
+        ],
+        list: [
+          "NAB: first cut in May 2027, four cuts over the year, cash rate 3.85% by December 2027.",
+          "ANZ: first cut in June 2027, a second in August, cash rate 4.35% by December 2027, with one more pencilled in for early 2028.",
+          "Commonwealth Bank: first cut in August 2027, two cuts over the year, cash rate 4.35% by December 2027.",
+          "Westpac: first cut in August 2027, two cuts over the year, cash rate 4.35% by December 2027.",
+        ],
+        after: [
+          ["A Reuters poll of 35 economists taken in the week before the December meeting had most of them expecting two cuts in 2027, with the first most likely between July and September. One firm still had a rise to 5.10% pencilled in. Forecasts shift with every inflation print, so read these as a direction, not a date. ", { t: "The forecasts are summarised here", href: "https://investinglive.com/central-banks/nab-now-sees-four-rba-rate-cuts-in-2027-starting-in-may-taking-the-cash-rate-to-3-85/" }, ", and we update this section when a major bank moves."],
+          "What it means in practice: if you're on a variable rate, the first cut is at least five months away on the most optimistic view, and the table above shows what it's worth when it arrives. If you're thinking about fixing, a two year fixed rate priced below your variable rate is the banks telling you they expect cuts. Whether that's a good deal for you depends on your plans for the next two years, not just the rate.",
+        ],
       },
       { h: "What is worth doing now",
         body: ["Four things, easiest first:"],
@@ -1297,7 +1312,7 @@ window.MeshContent = {
       { t: "Loan repayment calculator", to: "calc-loan-repayment" },
     ],
     closing: "Rates are on hold, but that doesn't mean yours is competitive. A free review is one short conversation, and if you're already on a good deal we'll tell you so.",
-    disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Cash rate figures are from the Reserve Bank of Australia; lender rate changes are from lender announcements reported in November and December 2026. Repayment figures are illustrative calculations, not quotes. Consider whether the information is right for you and seek advice before acting.",
+    disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Cash rate figures are from the Reserve Bank of Australia; lender rate changes are from lender announcements reported in November and December 2026; bank cash rate forecasts are from the banks' published economics notes as reported on 14 December 2026. Repayment figures are illustrative calculations, not quotes. Consider whether the information is right for you and seek advice before acting.",
   },
 
   pageFaqs: {

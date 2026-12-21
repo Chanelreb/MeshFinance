@@ -25,6 +25,10 @@
       "calc-stamp-duty": "stamp-duty-calculator",
       "contact-us": "contact",
       "calc-lump-sum": "calc-extra-repayment",
+      /* Guessed hub URLs (the /blog 404 showed up in the 21 Dec 2026 competitor report). */
+      "blog": "helpful-articles",
+      "articles": "helpful-articles",
+      "news": "helpful-articles",
     },
 
     /* Routes that must never be indexed (thank-you / booking confirmation). */
