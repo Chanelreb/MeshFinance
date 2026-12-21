@@ -138,6 +138,7 @@ function AreasScreen({ onNav }) {
             <Badge color="solid">{d.eyebrow}</Badge>
             <h1 style={arS.h1}>{d.title}</h1>
             <p style={arS.lead}>{d.lead}</p>
+            <window.MeshByline onNav={onNav}/>
             <div style={{...arS.heroBtns, ...(isMobile ? arS.heroBtnsMobile : {})}}>
               <Button size="lg" onClick={()=>onNav("contact")} iconRight={<ArrowRight width={18} height={18}/>}>Book a free chat</Button>
               <a href="tel:+61416291241" style={arS.callBtn}><Phone width={16} height={16}/> 0416 291 241</a>

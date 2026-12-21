@@ -37,6 +37,30 @@ window.MeshContent = {
     ]},
   ],
 
+  /* Who stands behind the service pages. Shown as a byline under each page's
+     intro and emitted as author / reviewedBy schema by build.js. Bump the
+     date when a page's facts are checked. Pages can override with their own
+     `reviewed` field. */
+  authorReview: {
+    name: "Chanel Harris",
+    role: "Finance Broker",
+    quals: "BSc (Mathematics and Statistics)",
+    experience: "17 years in Perth lending",
+    credit: "Credit Representative 506123 under Australian Credit Licence 384704",
+    reviewed: "22 December 2026",
+  },
+  /* Who stands behind the service pages. Shown as a byline under each page's
+     intro and emitted as author / reviewedBy schema by build.js. Bump the
+     date when a page's facts are checked. Pages can override with their own
+     `reviewed` field. */
+  authorReview: {
+    name: "Chanel Harris",
+    role: "Finance Broker",
+    quals: "BSc (Mathematics and Statistics)",
+    experience: "17 years in Perth lending",
+    credit: "Credit Representative 506123 under Australian Credit Licence 384704",
+    reviewed: "22 December 2026",
+  },
   about: {
     eyebrow: "About Us",
     title: "Meet the team behind Mesh Finance.",
@@ -626,6 +650,11 @@ window.MeshContent = {
         { q: "Does refinancing cost me anything to use Mesh Finance?", a: "Our service is free to you, the lender pays us a commission once your loan settles and we disclose it upfront. Refinancing itself can involve lender and government fees, which we factor into whether it's worthwhile." },
         { q: "Can I access my equity when I refinance?", a: "Often, yes. If your property has grown in value you may be able to access usable equity as part of a refinance, subject to your borrowing capacity and the lender's policy. We work out both before making any plans." },
         { q: "Will refinancing extend my loan term?", a: "It can, and stretching a loan over a longer term can increase the total interest you pay. We can structure a refinance to keep your term on track, so you get breathing room without paying more over the life of the loan." },
+      { q: "Can I refinance to pay off my car loan and credit cards?", a: "Yes, that's debt consolidation, and it's one of the most common reasons Perth families refinance. The debts are paid out at settlement and you're left with one repayment at the home loan rate. The catch is the term: a card balance spread over 25 years costs more in total interest, so we structure the loan to clear that part fast. There's more on our debt consolidation page, and the calculator shows the monthly saving and the total cost side by side." },
+      { q: "Can I refinance if I've missed a repayment?", a: "Often, yes. One missed repayment a while ago, with a clean record since, is manageable with several lenders. Arrears in the last few months narrows it to specialist lenders at a higher rate, with a plan to move back to a mainstream rate after 12 months of clean history. Tell us before you apply anywhere, because a declined application sits on your credit file." },
+      { q: "Can I use my equity to buy another property without selling this one?", a: "Often, yes. If your home is worth more than you owe, a lender will usually let you borrow up to 80% of its value, and the released equity becomes the deposit and costs on the next property. The existing home can stay as your home or become a rental. Whether it works depends on your income supporting both loans, and on the structure, because mixing the two loans into one makes the tax side messy later. Our equity calculator shows how much you could release. Talk to us before you sign anything on the second property." },
+      { q: "Can I access equity for renovations?", a: "Yes. For a kitchen, bathroom or extension, the usual options are a top-up on your existing loan, a refinance that releases equity, or for bigger structural work a construction loan that pays the builder in stages. The right one depends on the size of the job and whether your current lender is competitive. The honest check is whether the renovation adds more to the home's value than it costs, and we'll say so if the numbers don't stack up." },
+      { q: "My fixed rate ends in 2027. When should I start looking?", a: "About three months before it ends. Most lenders let you lock in your next move 60 to 90 days out, and when a fixed term expires the loan rolls onto the revert rate, which is usually well above what new customers are offered. If you do nothing, you pay that rate until you act. Breaking a fixed loan early can cost thousands, so if your term ends later in the year, get the break cost in writing before deciding. Our RBA cash rate page has what the banks expect rates to do in 2027." },
       ],
       links: [ { label: "Client story: Refinancing With Confidence", id: "cs-refinance-with-confidence" },
         { label: "Perth Property Values & Home Loan Review", id: "perth-home-loan-equity-review" },
@@ -881,6 +910,11 @@ window.MeshContent = {
         { q: "Does debt consolidation hurt my credit score?", a: "Done well, it usually helps over time. One managed repayment is easier to keep clean than five separate ones, and going through a broker avoids unnecessary credit enquiries along the way." },
         { q: "Can I consolidate debt into my home loan?", a: "If you have equity, yes. Rolling debts into a home loan usually means a much lower rate, though we'll structure it so short-term debt doesn't quietly become 30-year debt." },
         { q: "Can ATO or tax debt be included?", a: "Often, yes. We work with lenders who accept ATO debt in consolidation, see our ATO Tax Debt Loans page for the details." },
+      { q: "Can I refinance my mortgage to pay off my car loan and credit cards?", a: "Usually, yes, if you have enough equity and the new repayment fits your income. The car loan and the cards are paid out at settlement and you're left with one repayment at the home loan rate, which is a lot lower than a card rate. The honest trade-off: a card balance spread over 25 years costs more in total interest than clearing it in three, so we set the new loan up with extra repayments or an offset to clear that portion fast. Talk to us before you apply anywhere, because a lender's own refinance offer won't always structure it that way." },
+      { q: "Will you judge me for having too much debt?", a: "No. Most of the families we help with consolidation got there through something ordinary: a build that ran over, a few months off work, a business that had a slow year, a card that filled the gap. Our job isn't to grade how you got here. It's to look at the whole picture, work out what a lender will actually approve, and get your repayments to a level that lets you breathe. You'll get a straight answer, not a lecture." },
+      { q: "Can I refinance if I've missed a mortgage repayment?", a: "Often, yes, but it depends on how many, how recent, and whether the account is back on track now. One missed repayment six months ago with a clean record since is manageable with several lenders. Repeated arrears in the last three to six months narrows it to specialist lenders at a higher rate, with a plan to refinance back to a mainstream rate once you've had 12 months of clean history. Either way, tell us before you apply anywhere. A declined application sits on your credit file and makes the next one harder." },
+      { q: "Can you help reduce our family's monthly repayments?", a: "That's the usual goal, and there are three levers: a lower rate on the home loan, rolling high-interest debts into it, and the loan term. Pulling all three can cut a household's total monthly repayments by hundreds or, when there are several personal loans and cards, by thousands. The one we're careful with is the term, because stretching debt out makes it cheaper per month and dearer overall. Our debt consolidation calculator shows both numbers side by side." },
+      { q: "What's the difference between a debt consolidation mortgage broker and my bank?", a: "Your bank can only offer its own products and its own credit policy. If your debts, income or credit history don't fit that one policy, the answer is no and you're none the wiser about where you would have fitted. We compare 40+ lenders, including specialist ones, and we know which are comfortable with consolidation, with a recent missed payment, or with self-employed income. The service is free to you: the lender pays us once the loan settles." },
       ],
       links: [ { label: "Client story: A Family Consolidates Debt", id: "cs-families-consolidate-debt" },
         { label: "Debt Consolidation Calculator", id: "calc-debt-consolidation" },
@@ -1320,6 +1354,10 @@ window.MeshContent = {
       { q: "What is Keystart and is it a good option?", a: "Keystart is WA's government-backed lender for buyers who do not yet meet the banks' requirements. Deposits can start from 2% and there is no Lenders Mortgage Insurance, but the interest rate is usually higher than a mainstream lender's. It suits some buyers as a stepping stone, with a plan to refinance out once they have equity. We compare it against the 5% scheme and a family guarantee so you can see the real cost difference." },
       { q: "Does using a broker cost me anything?", a: "No, our service is free to you. Lenders pay us a commission once your loan settles, and we disclose it upfront." },
       { q: "Can I use a grant and a family guarantee together?", a: "Often, yes. We structure them so they work together rather than against each other, and we check that the property fits inside each scheme's price cap." },
+      { q: "Can I buy a house in WA with a small deposit?", a: "Yes. The 5% Deposit Scheme lets eligible first home buyers buy with a 5% deposit and no lenders mortgage insurance, with a price cap of $850,000 in Perth and no income caps. On a $600,000 home that's a $30,000 deposit, and you'd pay no transfer duty on top. Keystart, Help to Buy and a family guarantee are the other low-deposit paths, each with its own rules. Which one fits depends on your income, the property and how soon you want to buy, so talk to us first and we'll map the options against your numbers." },
+      { q: "Can you help me get ready to buy in 12 months?", a: "That's our favourite kind of conversation, and it's free. We look at your income, deposit progress, any debts and your credit file, work out what you could borrow today and what would move that number, then give you a plan: what to save, what to pay down, what to stop doing (new buy-now-pay-later accounts are a classic), and when to come back for pre-approval. Clients who start a year out usually buy sooner than they expected. Book a First Home Buyer Plan to start." },
+      { q: "Can I get a home loan while on maternity leave?", a: "Yes, with the right lender. Several lenders will assess your return-to-work income if you have a letter from your employer confirming your return date and salary, and some accept paid parental leave as income for the leave period. Others will only count what you're receiving right now. It matters a lot which lender you apply to, so don't apply direct. We know which ones are workable and what they'll ask for." },
+      { q: "What should I look for in a mortgage broker for first home buyers?", a: "Three things. Someone who knows the WA schemes in detail, because the grant, the duty concession and the 5% scheme have different caps and they change. Someone who'll tell you what you can comfortably repay, not just the maximum a lender will approve. And someone who's still there after settlement, when the first rate change or the first renovation question comes up. Our reviews are the best way to check whether we're that for you." },
     ],
     "rba-cash-rate": [
       { q: "What is the RBA cash rate right now?", a: "The cash rate target is 4.85%. The Reserve Bank's Monetary Policy Board left it unchanged on 8 December 2026, after lifting it by 0.25 percentage points from 4.60% on 3 November. The next decision is due on 9 February 2027, and we update this page on the day." },

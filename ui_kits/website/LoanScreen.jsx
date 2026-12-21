@@ -69,6 +69,7 @@ function LoanScreen({ onNav, slug }) {
             <Badge color="solid">{d.eyebrow}</Badge>
             <h1 style={loanS.h1}>{d.title}</h1>
             <p style={loanS.lead}>{d.intro}</p>
+            <window.MeshByline onNav={onNav} reviewed={d.reviewed}/>
             <div style={loanS.heroBtns}>
               <Button size="lg" onClick={()=>onNav("contact")} iconRight={<ArrowRight width={18} height={18}/>}>Reach out for a chat</Button>
             </div>

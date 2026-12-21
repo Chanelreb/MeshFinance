@@ -39,3 +39,18 @@ const ctaS = {
 };
 
 Object.assign(window, { MeshClosingCta: ClosingCta });
+
+/* "Written by Chanel Harris ... Reviewed <date>" line for service pages and the
+   Perth landing page. Details come from MeshContent.authorReview; a page can
+   pass its own `reviewed` date. Mirrors the article byline so people (and
+   search engines) see the same name, qualifications and date everywhere. */
+function MeshByline({ onNav, reviewed, style }) {
+  const a = window.MeshContent.authorReview || {};
+  const go = (e) => { e.preventDefault(); if (onNav) onNav("about-us"); };
+  return (
+    <p style={{ fontSize: 13.5, lineHeight: 1.5, color: "var(--text-subtle)", margin: "8px 0 0", ...(style || {}) }}>
+      Written by <a href={window.meshHref("about-us")} onClick={go} style={{ color: "var(--navy-700)", fontWeight: 700, textDecoration: "none" }}>{a.name}</a>, {a.role}, {a.quals}, {a.experience}. {a.credit}. Reviewed {reviewed || a.reviewed}.
+    </p>
+  );
+}
+Object.assign(window, { MeshByline });

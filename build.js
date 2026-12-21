@@ -320,6 +320,37 @@ function metaFor(route) {
 
 /* Mesh Finance as a local business. Emitted on the pages a searcher lands on
    when looking for the business itself. */
+/* Chanel as the named author and reviewer. Same details as the on-page byline. */
+function personLd() {
+  var a = MeshContent.authorReview || {};
+  return {
+    "@type": "Person", "@id": seo.site + "/about-us#chanel", name: a.name || "Chanel Harris", jobTitle: a.role || "Finance Broker",
+    description: [a.quals, a.experience, a.credit].filter(Boolean).join(". ") + ".",
+    url: seo.site + "/about-us", worksFor: { "@type": "Organization", name: "Mesh Finance", url: seo.site + "/" },
+    sameAs: ["https://www.linkedin.com/in/chanel-rebello-financebroker/"],
+  };
+}
+
+/* Service pages and the Perth landing page: who wrote it, who reviewed it, when. */
+function pageLd(route, url, m) {
+  var loans = MeshContent.loans || {};
+  var a = MeshContent.authorReview || {};
+  var covered = loans[route] || ["first-home-buyers", "mortgage-broker-perth"].indexOf(route) >= 0;
+  if (!covered || m.article) return null;
+  var reviewed = (loans[route] && loans[route].reviewed) || a.reviewed;
+  var name = String(m.title || route).replace(/\s*\|\s*Mesh Finance\s*$/i, "").split(" | ")[0];
+  var out = {
+    "@context": "https://schema.org", "@type": "WebPage", "@id": url, url: url, name: name, description: m.desc,
+    author: personLd(), reviewedBy: personLd(),
+    publisher: { "@type": "Organization", name: "Mesh Finance", logo: { "@type": "ImageObject", url: seo.site + "/assets/mesh-logo.png" } },
+    isPartOf: { "@type": "WebSite", name: "Mesh Finance", url: seo.site + "/" },
+    inLanguage: "en-AU",
+  };
+  var iso = isoDate(reviewed);
+  if (iso) out.dateModified = iso;
+  return out;
+}
+
 function businessLd() {
   return {
     "@context": "https://schema.org",
@@ -337,8 +368,7 @@ function businessLd() {
     areaServed: ["Perth", "Perth Hills", "South Perth", "Western Australia"].map(function (n) { return { "@type": "Place", name: n }; }),
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00" }],
-    founder: { "@type": "Person", name: "Chanel Harris", jobTitle: "Mortgage Broker",
-      sameAs: ["https://www.linkedin.com/in/chanel-rebello-financebroker/"] },
+    founder: personLd(),
     knowsAbout: ["Home loans", "Refinancing", "First home buyer grants and schemes in WA", "Investment property loans", "Debt consolidation", "Car and asset finance"],
     priceRange: "Free to the client",
   };
@@ -401,6 +431,8 @@ function jsonLdFor(route, url, m) {
   if (bc) out.push(bc);
   var art = articleLd(route, url, m);
   if (art) out.unshift(art);
+  var pg = pageLd(route, url, m);
+  if (pg) out.unshift(pg);
   return out;
 }
 
@@ -410,7 +442,7 @@ function articleLd(route, url, m) {
     const data = {
       "@context": "https://schema.org", "@type": "Article",
       headline: a.title, description: m.desc, image: seo.defaultOgImage,
-      author: { "@type": "Person", name: "Chanel Harris" },
+      author: personLd(),
       publisher: { "@type": "Organization", name: "Mesh Finance",
         logo: { "@type": "ImageObject", url: seo.site + "/assets/mesh-logo.png" } },
       mainEntityOfPage: { "@type": "WebPage", "@id": url }, url: url,
