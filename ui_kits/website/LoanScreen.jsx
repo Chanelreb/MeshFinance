@@ -96,6 +96,21 @@ function LoanScreen({ onNav, slug }) {
                     ))}
                   </ul>
                 )}
+                {b.table && (
+                  <div style={loanS.tableWrap}>
+                    <table style={loanS.table}>
+                      {b.table.headers && (
+                        <thead><tr>{b.table.headers.map((hd,k)=><th key={k} style={{...loanS.th, textAlign:k===0?"left":"right"}}>{hd}</th>)}</tr></thead>
+                      )}
+                      <tbody>
+                        {b.table.rows.map((row,r)=>(
+                          <tr key={r}>{row.map((cell,c)=><td key={c} style={{...loanS.td, textAlign:c===0?"left":"right", fontWeight:c===0?700:400, whiteSpace:(c>0 && c<row.length-1)?"nowrap":"normal"}}>{cell}</td>)}</tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {b.note && <p style={loanS.note}>{b.note}</p>}
                 {b.numbered && (
                   <div style={loanS.numGrid}>
                     {b.numbered.map((n,j)=>(
@@ -192,6 +207,11 @@ const loanS = {
   h2: { fontSize:26, margin:"0 0 12px", color:"var(--navy-700)" },
   p: { fontSize:16, lineHeight:1.65, color:"var(--text-body)", margin:0 },
   checks: { listStyle:"none", margin:0, padding:0, display:"grid", gap:12 },
+  tableWrap: { overflowX:"auto", margin:"16px 0 0", border:"1px solid var(--border)", borderRadius:12 },
+  table: { width:"100%", borderCollapse:"collapse", fontSize:14.5, lineHeight:1.45 },
+  th: { padding:"10px 14px", background:"var(--sky-50)", color:"var(--navy-700)", fontWeight:700, borderBottom:"1px solid var(--border)", whiteSpace:"nowrap" },
+  td: { padding:"11px 14px", borderBottom:"1px solid var(--border)", color:"var(--text-body)", verticalAlign:"top" },
+  note: { fontSize:13.5, lineHeight:1.55, color:"var(--text-subtle)", margin:"10px 0 0" },
   checkItem: { display:"flex", gap:12, alignItems:"flex-start", fontSize:15.5, lineHeight:1.5, color:"var(--text-body)" },
   checkIcon: { flex:"none", width:22, height:22, borderRadius:"50%", background:"var(--color-success)",
     color:"#fff", display:"flex", alignItems:"center", justifyContent:"center", marginTop:1 },

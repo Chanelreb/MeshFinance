@@ -47,7 +47,7 @@ window.MeshContent = {
     quals: "BSc (Mathematics and Statistics)",
     experience: "17 years in Perth lending",
     credit: "Credit Representative 506123 under Australian Credit Licence 384704",
-    reviewed: "22 December 2026",
+    reviewed: "29 December 2026",
   },
   /* Who stands behind the service pages. Shown as a byline under each page's
      intro and emitted as author / reviewedBy schema by build.js. Bump the
@@ -59,7 +59,7 @@ window.MeshContent = {
     quals: "BSc (Mathematics and Statistics)",
     experience: "17 years in Perth lending",
     credit: "Credit Representative 506123 under Australian Credit Licence 384704",
-    reviewed: "22 December 2026",
+    reviewed: "29 December 2026",
   },
   about: {
     eyebrow: "About Us",
@@ -588,7 +588,7 @@ window.MeshContent = {
       metaDescription: "Compare home loans across a wide panel of lenders with Mesh Finance, your Perth mortgage broker. First home buyers, upgraders and refinancers welcome. Our service is free.",
       imgAlt: "A family carrying moving boxes into their new empty home",
       hero: { image: "hero-home-loans.jpg", pos: "right 50%", posMobile: "60% 50%" },
-      intro: "Purchasing a home is one of the most significant decisions you'll make, and the right loan matters as much as the right property. As a Perth home loan broker with over a decade in the Australian mortgage industry, Mesh Finance compares home loans across a wide panel of lenders and guides you through the process with expertise, empathy, and the personalised support you deserve.",
+      intro: "Purchasing a home is one of the most significant decisions you'll make, and the right loan matters as much as the right property. As a Perth home loan broker with 17 years in Australian lending, Mesh Finance compares home loans across a wide panel of lenders and guides you through the process with expertise, empathy, and the personalised support you deserve.",
       blocks: [
         { h: "Why Use a Mortgage Broker in Perth?", body: "Every homebuyer has unique goals and financial circumstances, and no single bank suits everyone. As your mortgage broker, we compare home loans from a wide range of lenders on your behalf, so you see options a branch will never show you, without the credit-score damage of applying to lenders one by one. Our non-judgemental approach, tailored solutions and deep knowledge of the Perth property market set us apart." },
         { h: "Loan Features to Consider", list: [
@@ -644,6 +644,22 @@ window.MeshContent = {
         ]},
         { h: "What we look at when we review your loan", body: "A lower advertised rate isn't the whole picture. We compare your current rate, repayments, fees, offset and redraw features, loan structure and the cost of switching against suitable options from our lender panel. Sometimes refinancing clearly makes sense, sometimes your current lender is still competitive, and sometimes we can simply approach them for a better deal. The point is to check rather than assume." },
         { h: "Is refinancing worth the cost?", body: "Refinancing can involve costs such as discharge fees, settlement fees and government charges, and stretching your loan over a longer term can increase the total interest you pay even when the monthly repayment drops. We factor all of that in and show you the real numbers, so a refinance only goes ahead if it genuinely leaves you better off, and we can structure it to keep your loan term on track." },
+        { h: "New customers are getting the rate cuts. Are you?", body: "The Reserve Bank held the cash rate in December 2026, but around 20 lenders cut their variable rates in the same month, and every one of those cuts was for new customers. If your loan is a few years old, the rate you're paying and the rate your own lender advertises today are probably two different numbers. That gap is the first thing we check, and closing it doesn't always mean moving: often one call to your lender's retention team does it. If it doesn't, that's when a refinance earns its keep." },
+        { h: "What a refinance is worth: a worked example", body: "Say you owe $600,000 with 25 years to go, you're paying 6.79%, and the same type of loan is available at 6.29%. The repayment drops from about $4,161 a month to about $3,973, a saving of roughly $188 a month or $2,253 a year. Keep paying the old amount and that saving comes off the principal instead, which is how a refinance shortens your loan rather than just easing the month. Switching costs are usually a few hundred dollars to around a thousand unless you're breaking a fixed rate, so in this example you're ahead within about six months." },
+        { h: "What switching actually costs", body: "We put every one of these in front of you before you decide:", list: [
+          "A discharge fee from your current lender, typically a few hundred dollars.",
+          "Landgate fees to discharge the old mortgage and register the new one.",
+          "The new lender's application, valuation and settlement fees, which are often waived or covered by a cashback for refinancers.",
+          "Break costs if you're on a fixed rate. These can run to thousands, so we get the figure in writing before anything else.",
+          "Lenders mortgage insurance if you'd be borrowing more than 80% of your home's current value, which matters more while Perth prices are softer.",
+        ]},
+        { h: "When we'll tell you to stay put", body: "A review that ends with 'stay where you are' is still a good review. We'll say so when:", list: [
+          "Your rate is already within about 0.2 percentage points of what the market offers for your situation.",
+          "You're fixed and the break cost eats the saving. Diarise the expiry instead and we'll review 90 days out.",
+          "You have less than 20% equity, so switching would mean paying lenders mortgage insurance again.",
+          "Your income has changed, you're on probation, or you've had a lean self-employed year, and a new application wouldn't go through yet.",
+          "You're planning to sell within a year or two. The costs rarely pay back in time.",
+        ]},
       ],
       faqs: [
         { q: "How do I know if I should refinance?", a: "If it's been a couple of years since you last reviewed your home loan, it's worth a look. We compare your current loan against suitable options and only recommend refinancing if the numbers clearly work in your favour." },
@@ -661,7 +677,9 @@ window.MeshContent = {
         { label: "Offset vs Redraw Calculator", id: "calc-offset-vs-redraw" },
         { label: "Borrowing Power Calculator", id: "calc-borrowing-power" },
         { label: "Debt Consolidation", id: "debt-consolidation-loans" },
-        { label: "Try Our Online Calculators", id: "calculator-hub" }, { label: "RBA hold: what to check before February", id: "rba-december-2026-hold-perth-january-checklist" } ],
+        { label: "Try Our Online Calculators", id: "calculator-hub" }, { label: "RBA hold: what to check before February", id: "rba-december-2026-hold-perth-january-checklist" },
+        { label: "Why new customers are getting cheaper home loans", id: "rba-held-new-customers-cheaper-home-loans-perth" } ],
+      closing: "If you'd like us to check your loan against the market, book a free home loan review. We'll tell you plainly whether to switch, to ask your lender, or to stay exactly where you are.",
     },
 
     "construction-home-loans": {
@@ -805,7 +823,7 @@ window.MeshContent = {
           "Debt Consolidation, combine multiple debts into a single, easy-to-manage payment.",
         ]},
         { h: "Personalised Loan Terms from 3 to 7 Years", body: "Choose a repayment schedule that fits your budget and lifestyle, you're never locked into an option that doesn't suit your situation." },
-        { h: "No Early Termination Fees", body: "Make extra payments or clear your balance sooner without penalty, saving on interest and giving you complete control." },
+        { h: "Paying It Out Early", body: "Many personal loans let you make extra repayments or pay out the balance early, but some lenders charge an early payout fee, especially on fixed-rate loans. We check for it before we recommend a loan and tell you exactly what it is, so there are no surprises if you want to clear it sooner." },
       ],
       faqs: [
         { q: "How fast can a personal loan be approved?", a: "Straightforward applications are often approved within a couple of business days, sometimes faster. We prepare your application so it goes to the right lender first time." },
@@ -897,14 +915,33 @@ window.MeshContent = {
       hero: { image: "hero-bad-credit.jpg", pos: "right 50%", posMobile: "55% 50%" },
       intro: "Managing multiple debts is costly and stressful. Mesh Finance helps Perth borrowers combine credit cards, personal loans and other balances into one simplified repayment, often through a debt consolidation home loan, making your finances easier to manage and often cheaper too.",
       blocks: [
-        { h: "Streamlined Debt Consolidation", body: "A single monthly repayment at a potentially lower interest rate can make a world of difference in keeping your finances under control." },
+        { h: "What a debt consolidation home loan does", body: "It pays out your cards, personal loans and car loan at settlement and adds those balances to your home loan, so you're left with one repayment at a home loan rate instead of four or five at card and personal loan rates. The monthly pressure drops, often by a lot. The part most people aren't told is that a home loan runs for 25 or 30 years, and a card balance spread over that long costs more in total than it would have on the card. Done well, consolidation fixes both problems: the repayment and the total. That's the version we set up." },
         { h: "What We Help Consolidate", list: [
           "Multiple credit cards and store cards.",
           "Personal loans and buy-now-pay-later balances.",
           "Car loans and other liabilities.",
           "Tax debt and other arrears, where lenders allow.",
         ]},
-        { h: "No Early Termination Fees", body: "We believe in giving our clients the freedom to pay off their loans when it suits them, without penalty." },
+        { h: "The two numbers we always show you", body: "Here's $30,000 of card and car debt added to a home loan at an illustrative 6.50%. Same debt, same rate, two very different outcomes depending on how long you take to clear it:",
+          table: { headers: ["How it's repaid", "Monthly", "Total interest", "Trade-off"], rows: [
+            ["Over the full 30 years", "About $190", "About $38,263", "Easier now, dearer overall"],
+            ["As a separate 5 year split", "About $587", "About $5,219", "Higher now, far cheaper"],
+          ]},
+          note: "Excludes fees and assumes the rate never changes. Most families land between the two: a split or an extra repayment plan that clears the consolidated portion in five to seven years, with the repayment still comfortable. Our debt consolidation calculator shows both numbers for your own figures." },
+        { h: "When this isn't a good idea", body: "We'll tell you if any of these apply, because consolidating in the wrong situation makes things worse, not better:", list: [
+          "When the spending that built the debt hasn't changed. Clearing the cards and then refilling them leaves you with both debts and less equity.",
+          "When you'd be stretching a small, short debt over 30 years with no plan to pay it down faster.",
+          "When you're on a fixed rate and the break cost wipes out the saving. We get that figure in writing from your lender first.",
+          "When your equity is thin. Adding debt can push the loan above 80% of the home's value, which means lenders mortgage insurance on top.",
+          "When a hardship arrangement with your current lenders would do the job without touching your home loan. Sometimes it would, and we'll say so.",
+        ]},
+        { h: "Paying it off early", body: "Most variable home loans let you make extra repayments or clear the balance early without penalty, and that's how the consolidated portion gets paid down fast. Fixed-rate loans are different: they can carry break costs if you pay out or refinance before the term ends. We tell you which applies to the loan we recommend before you sign anything." },
+        { h: "How it works with us", numbered: [
+          { t: "Talk to us first", b: "Before you apply anywhere. A declined application sits on your credit file, and a lender's own consolidation offer won't always be structured to clear the debt fast. The conversation is free and there's no judgement in it." },
+          { t: "We pull the real numbers", b: "Your debts, rates and repayments, your home's value and what you owe on it, and your credit file. From that we know which of our 40+ lenders will approve it and at what rate." },
+          { t: "You see both numbers", b: "The new monthly repayment and the total cost, side by side, for a couple of different terms. You choose the balance between breathing room now and cost over time." },
+          { t: "One application, structured to clear it", b: "We lodge it, the old debts are paid out at settlement, and the loan is set up with the split or extra repayments that get the consolidated portion gone." },
+        ]},
       ],
       faqs: [
         { q: "Does debt consolidation hurt my credit score?", a: "Done well, it usually helps over time. One managed repayment is easier to keep clean than five separate ones, and going through a broker avoids unnecessary credit enquiries along the way." },
@@ -1281,17 +1318,19 @@ window.MeshContent = {
     title: "RBA Cash Rate: 4.85%. What the Latest Decision Means for Perth Home Loans",
     lead: "One page we update after every Reserve Bank decision: what they decided, what the lenders did with it, what it does to a typical Perth repayment, and what's actually worth doing about it.",
     rate: "4.85", move: "Hold", decisionDate: "8 December 2026",
-    nextMeeting: "Tuesday 9 February 2027", nextShort: "9 Feb", updated: "21 December 2026",
+    nextMeeting: "Tuesday 9 February 2027", nextShort: "9 Feb", updated: "29 December 2026",
     sections: [
       { h: "What the Reserve Bank decided",
         body: [
           "On 8 December 2026 the Reserve Bank's Monetary Policy Board left the cash rate target unchanged at 4.85%. The decision was unanimous, and it's the first hold since August after five rises this year took the rate from 3.60% to 4.85%. The Board's reasoning: inflation is still elevated and broadly based, policy needs to stay restrictive for a time, and it expects inflation to sit above 3% for most of 2027 before getting back into the target band late in the year.",
           "The Board didn't lean either way on the next move. It said it will be guided by the data, and Governor Bullock told the press conference that whether another rise is needed is unclear. The first decision of 2027 is due on Tuesday 9 February 2027. We'll update this page on the afternoon of the decision.",
+        "The minutes of that meeting, released on 22 December, filled in the reasoning. The Board considered whether a change was warranted and decided there was merit in waiting for more information, with both a rise and a cut left open for 2027. Unemployment had risen to 4.9% in October and employment fell for a second month, which is the case for cuts. Inflation is still too high and broadly based, which is the case against them. Financial markets, for what it's worth, were pricing no further rises and close to two cuts over 2027.",
         ],
       },
       { h: "What lenders did with it",
         body: [
-          "Nothing, and that's the point. A hold means your variable rate stays where it landed after the November rise, which the major banks passed on in full from 13 November. As at 14 December 2026, no lender had announced a variable rate change in response to the December decision, and we don't expect one.",
+          "Your variable rate didn't move, and that's the point of a hold. It stays where it landed after the November rise, which the major banks passed on in full from 13 November. But lenders did move in December, just not for you. Canstar's tracking shows around 20 lenders cut their variable rates in the weeks around the decision, among them AMP, ME Bank, Aussie, Teachers Mutual and ING, and every one of those cuts was for new customers only. The sharpest advertised owner-occupier variable rate on Canstar's database is now 6.19%, for borrowers with a 40% deposit, while the big four's lowest advertised variable rates sit between 6.49% and 6.89% and they aren't expected to follow.",
+        ["If you've had your loan a few years, the rate you're paying is almost certainly above what your own lender is offering someone new today. We've written up how that pricing works, how to find your real rate and what to say to your lender in ", { t: "The RBA held. So why are new customers getting cheaper home loans?", to: "rba-held-new-customers-cheaper-home-loans-perth" }, "."],
           "Fixed rates are the ones to watch over the next few weeks. The banks' economists are split between a first cut around mid 2027 and later in the year, and fixed pricing tells you more about where they think rates are heading than anything in the RBA statement. If a lender starts trimming its two and three year fixed rates, that's them betting the peak is in.",
         ],
       },
@@ -1335,6 +1374,7 @@ window.MeshContent = {
     ],
     related: [
       { t: "RBA holds at 4.85%: what to check before February", to: "rba-december-2026-hold-perth-january-checklist" },
+      { t: "Why new customers are getting cheaper home loans", to: "rba-held-new-customers-cheaper-home-loans-perth" },
       { t: "Perth home values fell 7.2% this quarter: what it means for you", to: "perth-home-values-fall-2026" },
       { t: "Negative equity: what it is, what it is not, when it matters", to: "negative-equity-first-home-buyer-perth" },
       { t: "Free home loan review", to: "home-loan-review" },
@@ -1342,7 +1382,7 @@ window.MeshContent = {
       { t: "Loan repayment calculator", to: "calc-loan-repayment" },
     ],
     closing: "Rates are on hold, but that doesn't mean yours is competitive. A free review is one short conversation, and if you're already on a good deal we'll tell you so.",
-    disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Cash rate figures are from the Reserve Bank of Australia; lender rate changes are from lender announcements reported in November and December 2026; bank cash rate forecasts are from the banks' published economics notes as reported on 14 December 2026. Repayment figures are illustrative calculations, not quotes. Consider whether the information is right for you and seek advice before acting.",
+    disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Cash rate figures are from the Reserve Bank of Australia; lender rate changes are from lender announcements and Canstar rate tracking reported in November and December 2026, and advertised rates change often; bank cash rate forecasts are from the banks' published economics notes as reported on 14 December 2026. Repayment figures are illustrative calculations, not quotes. Consider whether the information is right for you and seek advice before acting.",
   },
 
   pageFaqs: {
@@ -1387,6 +1427,7 @@ window.MeshContent = {
     { slug:"buy-first-home-perth-5-percent-deposit", topic:"First home buyers", title: "Buying Your First Home in Perth With a 5% Deposit: How It Works in 2026", date: "13 August 2026", body: "Can you buy a first home in Perth with a 5% deposit? Learn how the Australian Government 5% Deposit Scheme works, who may qualify and how much you need." },
     { slug:"600000-first-home-deposit-perth", topic:"First home buyers", title: "Buying a $600,000 First Home in Perth: How Much Deposit Do You Need?", date: "12 August 2026", body: "Buying a $600,000 first home in Perth? See how much deposit you may need, the 2026 WA stamp duty savings, 5% deposit options and First Home Owner Grant rules." },
     { slug:"bad-credit-home-loans-perth-guide-2026", topic:"Credit and specialist lending", title: "Bad Credit Home Loans in Perth: The 2026 Guide to Defaults, Debt Agreements and Getting Back In", date: "7 December 2026", body: "A default, a debt agreement or a past bankruptcy doesn't end your home loan story. How long marks stay on your file, which lenders look past them, what it costs, and how to get back to a mainstream rate." },
+    { slug:"rba-held-new-customers-cheaper-home-loans-perth", topic:"Rates and the market", title: "The RBA Held. So Why Are New Customers Getting Cheaper Home Loans?", date: "29 December 2026", body: "The cash rate didn't move in December, but around 20 lenders cut variable rates for new customers. How to find the rate you're really paying, what to say to your lender, and when switching beats asking.", featured: true },
     { slug: "rba-december-2026-hold-perth-january-checklist", topic: "Rates and the market", title: "RBA Holds at 4.85%: What Perth Borrowers Should Check Before February", date: "22 December 2026",
       body: "The hold buys you six weeks before the 9 February decision. Three things to check in January: the rate you're actually paying, a fixed term ending in 2027, and your buffer. Plus why first home buyers should treat January as a planning month." },
     { slug:"what-an-investment-property-really-costs-perth", topic:"Property investment", title: "What an Investment Property Really Costs in Perth (Including the 2027 Tax Change)", date: "17 December 2026", body: "First investment property? The weekly cost is usually more than rent minus repayment. Here's every cost on a typical Perth house, the cash you need to settle, WA land tax, and what the new negative gearing rules mean for you." },
@@ -1751,6 +1792,58 @@ window.MeshContent = {
       closing: "If your credit history is the thing standing between you and a home loan, book a free, no-judgement chat. We'll read your file with you, tell you honestly where you stand, and map the quickest route back to a mainstream rate.",
       ctaCalc: { route: "bad-credit-home-loans", label: "Bad credit home loans" },
       disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Credit reporting timeframes are from the Privacy Act and the Office of the Australian Information Commissioner. Lender policies, rates and fees vary and change without notice; the ranges quoted are indicative only. Nothing here is a promise of approval. Consider whether the information is right for you and seek advice before acting.",
+    },
+    "rba-held-new-customers-cheaper-home-loans-perth": {
+      title: "The RBA Held. So Why Are New Customers Getting Cheaper Home Loans?",
+      date: "29 December 2026",
+      intro: "The Reserve Bank left the cash rate at 4.85% on 8 December, and the minutes released on 22 December didn't lean either way for 2027. So your variable rate hasn't moved. Yet around 20 lenders cut their variable rates in December, for new customers only. If you've had your loan a few years, there's a fair chance you're paying for a discount that someone walking in the door today gets without asking. Here's how that works, how to find out where you stand, and what to do about it before the February decision.",
+      blocks: [
+        { h: "What's actually happened", body: [
+          "Canstar's rate tracking shows around 20 lenders trimmed their new-customer variable rates in the weeks around the December decision. AMP, ME Bank, Aussie and Teachers Mutual moved before the meeting, and ING followed it with a cut that took its lowest variable rate to 6.49%. Most of the cutters are smaller banks and non-bank lenders chasing people who are prepared to switch. The sharpest advertised owner-occupier variable rate on Canstar's database is 6.19%, from Pacific Mortgage Group, for borrowers with a 40% deposit.",
+          "The big four haven't followed and aren't expected to. Their lowest advertised variable rates for owner-occupiers sit between 6.49% and 6.89%, and that's for new business. If you're an existing customer, nothing has changed on your statement, and nothing will unless you make it.",
+        ]},
+        { h: "Why lenders do this", body: [
+          "A home loan book has a front and a back. The front book is new customers, and lenders compete hard for them because a refinancer is a customer taken from someone else. The back book is everyone who already has a loan, and lenders know most of those people won't look at their rate from one year to the next. So the discounts go to the front and the back book pays the standard pricing. People call it the loyalty tax. Regulators have looked at it more than once and found the same thing each time: the longer you've had your loan, the bigger the gap tends to be.",
+          "It's not personal, and it's not illegal. It just means the best rate your lender offers is the one it offers to people who aren't you yet. The good news is that the same logic works in reverse. Lenders spend money to win customers, so they'll usually spend a little to keep one who's about to leave.",
+        ]},
+        { h: "What the gap is worth", body: "Here's what closing the gap is worth on a loan with 25 years to go, starting from 6.79%:",
+          table: { headers: ["Loan balance", "0.25 point gap", "0.50 point gap", "0.75 point gap", "Five years at 0.50"], align: ["left", "right", "right", "right", "right"], rows: [
+            ["$500,000", "$79 a month", "$156 a month", "$233 a month", "$9,389"],
+            ["$600,000", "$94 a month", "$188 a month", "$280 a month", "$11,266"],
+          ]} },
+        { body: "A half point is a common gap for a loan that's four or five years old. On $600,000 that's a weekend away every month, or, if you keep paying the old amount, about a year off the loan. Compare that with the Reserve Bank's next cut, whenever it comes: a 0.25% cut passed on in full is worth less than the smallest column above, and you'd be waiting until at least the middle of 2027 for it." },
+        { h: "How to find out what you're actually paying", numbered: [
+          { t: "Open the app or your latest statement", b: "You want the current interest rate on each loan account, not the rate on your original paperwork. If you have a split loan, write down both." },
+          { t: "Find your lender's new-customer rate for the same loan", b: "Same loan type (owner-occupier or investor, principal and interest or interest only) and roughly the same loan-to-value ratio. It's on their website, usually under the heading of whatever their basic variable product is called this year." },
+          { t: "Note the comparison rate too", b: "It folds in most fees. If a cheap-looking rate comes with a package fee you don't need, the comparison rate will show it." },
+          { t: "Subtract", b: "If the gap is under 0.2, you're in reasonable shape. If it's 0.3 or more, keep reading." },
+        ]},
+        { h: "The call", body: [
+          "Ring your lender and ask for the retention or customer loyalty team. Then say something close to this: \"I've been a customer for six years, I'm paying 6.79%, and you're offering new customers 6.29% for the same loan. I'm comparing options with a broker. What can you do?\" That's it. You don't need to argue. The person on the other end has a discretion range and a script, and the words 'comparing' and 'broker' move you up it.",
+          "A good answer is a new rate in writing within a few days, applied to your existing loan with no new application. A bad answer is 'that rate is for new customers only', or a token 0.05. Either of those is your answer about whether switching is worth a serious look.",
+        ]},
+        { h: "When switching beats asking", body: [
+          "If your lender won't move, or moves less than the market, a refinance usually pays for itself quickly. The costs are: a discharge fee from your current lender, usually a few hundred dollars; Landgate fees to discharge the old mortgage and register the new one; and the new lender's application and settlement fees, which are often waived or covered by a refinance cashback. On a half-point saving on $600,000 you're ahead within about six months.",
+          ["Two things change that maths. A fixed rate can carry break costs that run into thousands, so get the figure in writing before anything else. And if you'd be borrowing more than 80% of your home's current value, a new lender will charge lenders mortgage insurance, which matters more while Perth prices are softer. Our ", { t: "refinance page", to: "refinance-home-loans" }, " goes through the full list, including when we'll tell you to stay put."],
+        ]},
+        { h: "When to leave it alone", list: [
+          "You're already within about 0.2 of the market. Take the retention offer if there is one and move on.",
+          "You're fixed with a big break cost. Diarise the expiry date and review 90 days before it.",
+          "Your equity is under 20%. Switching means lenders mortgage insurance again, which can cost more than the saving.",
+          "Your income has changed, you're on probation, or you've had a lean self-employed year. A new application wouldn't go through yet, and a decline sits on your credit file. Fix the rate with your current lender for now and revisit when the paperwork is stronger.",
+          "You're selling within a year or two. The costs rarely pay back in time.",
+        ]},
+        { h: "Before the February decision", body: "The next Reserve Bank meeting is 9 February 2027. Whatever it decides, this list is worth doing in January:", numbered: [
+          { t: "Talk to us first", b: "A free home loan review compares your loan against 40+ lenders and tells you plainly whether to switch, to ask your lender, or to stay put. If staying is the right answer, that's what we'll say." },
+          { t: "Find your real rate and the new-customer rate", b: "Ten minutes in the app and on your lender's website. Write both down." },
+          { t: "Make the call", b: "Use the script above. Get any offer in writing." },
+          { t: "If you're fixed, get the break cost", b: "In writing, from your lender. It changes with the market, so the number is only good for a week or so." },
+          { t: "Move your savings into the offset", b: "Every dollar sitting in a separate account is costing you the loan rate. It's the one saving that needs no one's permission." },
+        ]},
+      ],
+      closing: "Lenders have shown you this month what they're prepared to offer a new customer. The only question is whether you're going to be one, or ask to be treated like one. Either way, you need your real rate first. If you'd like us to do the comparison, book a free home loan review and we'll have the numbers ready in one conversation.",
+      ctaCalc: { route: "home-loan-review", label: "Book a free home loan review" },
+      disclaimer: "Information is general in nature and does not take into account your objectives, financial situation or needs. Advertised rates and lender counts are from Canstar rate tracking as reported between 4 and 10 December 2026 and change often. Repayment figures are illustrative, calculated on principal and interest loans with 25 years remaining, and exclude fees. Switching costs vary by lender and loan; break costs on fixed loans can be significant. Mesh Finance is a credit representative (506123) of Australian Credit Licence 384704.",
     },
     "rba-december-2026-hold-perth-january-checklist": {
       title: "RBA Holds at 4.85%: What Perth Borrowers Should Check Before February",

@@ -19,6 +19,7 @@ const NOT_FOUND_HTML = path.join(ROUTES_DIR, "404.html");
    (a common safeguard so a staging file cannot block production), which left
    production answering 404 for it. */
 const ROBOTS_TXT = path.join(WEB, "robots.txt");
+const LLMS_TXT = path.join(WEB, "llms.txt");
 const FAVICON = path.join(ROOT, "assets", "favicon.png");
 const routesAvailable = fs.existsSync(ROUTES_DIR);
 
@@ -145,6 +146,7 @@ const server = http.createServer((req, res) => {
 
   /* Well-known root files. */
   if (urlPath === "/robots.txt") return send(res, 200, ROBOTS_TXT);
+  if (urlPath === "/llms.txt") return send(res, 200, LLMS_TXT);
   if (urlPath === "/favicon.ico") return send(res, 200, FAVICON);
 
   /* Real files with an extension. */

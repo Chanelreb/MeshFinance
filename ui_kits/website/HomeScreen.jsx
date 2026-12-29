@@ -32,7 +32,7 @@ function HomeScreen({ onNav }) {
     { icon:<Key/>, title:"First Home Buyers", desc:"Grants, schemes and stamp-duty concessions, explained simply.", id:"first-home-buyers" },
     { icon:<Shield/>, title:"Bad Credit Loans", desc:"A compassionate, non-judgmental approach when life got complicated.", id:"bad-credit-home-loans" },
     { icon:<Coins/>, title:"Debt Consolidation", desc:"Merge multiple debts into one manageable repayment.", id:"debt-consolidation-loans" },
-    { icon:<Car/>, title:"Car & Caravan Loans", desc:"Quick, easy and affordable finance to get you moving.", id:"car-loans" },
+    { icon:<Refi/>, title:"Refinancing", desc:"Check your rate against the market. If staying put is the better move, we'll say so.", id:"refinance-home-loans" },
   ];
 
   return (
