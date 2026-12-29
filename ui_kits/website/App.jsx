@@ -128,6 +128,7 @@ function App() {
     "contact": window.MeshContactScreen,
     "about-us": window.MeshAboutScreen,
     "mortgage-broker-perth": window.MeshAreasScreen,
+    "mortgage-broker-perth-hills": window.MeshHillsScreen,
     "rba-cash-rate": window.MeshRbaCashRateScreen,
     "privacy-policy": window.MeshPrivacyPolicyScreen,
     "terms-conditions": window.MeshTermsConditionsScreen,

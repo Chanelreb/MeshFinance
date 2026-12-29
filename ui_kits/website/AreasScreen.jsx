@@ -36,7 +36,7 @@ const AREAS = {
         "Hills properties often come with larger blocks, older homes and the odd quirk a lender needs explained properly. Knowing the area helps us pick lenders who are comfortable with it.",
       ],
       suburbs: ["Kalamunda", "Maida Vale", "High Wycombe", "Forrestfield", "Gooseberry Hill", "Lesmurdie", "Mundaring", "Darlington", "Glen Forrest"],
-      links: [{ label: "Forrestfield property market 2026", id: "forrestfield-property-market-2026" }, { label: "First home buyers", id: "first-home-buyers" }],
+      links: [{ label: "Mortgage broker Perth Hills", id: "mortgage-broker-perth-hills" }, { label: "Forrestfield property market 2026", id: "forrestfield-property-market-2026" }, { label: "First home buyers", id: "first-home-buyers" }],
     },
     {
       h: "South Perth and the inner south",
@@ -91,6 +91,98 @@ const AREAS = {
   closing: "Wherever you are in Perth, the first conversation is free and there's no obligation. Tell us where you're at and we'll tell you what's possible.",
 };
 
+
+/* Mortgage Broker Perth Hills (/mortgage-broker-perth-hills): the first local
+   page under the Perth landing page, for the Hills searches the competitor
+   reports keep flagging (Aussie Kalamunda, Citrus, Ashfield and others target
+   these suburbs by name). Same component, different sections: suburbs instead
+   of regions, "meeting up here" instead of the office map, a lending notes
+   block and a local market block. Chanel's own story goes in broker.body. */
+const HILLS = {
+  route: "mortgage-broker-perth-hills",
+  crumbs: [{ label: "Mortgage Broker Perth", id: "mortgage-broker-perth" }, { label: "Perth Hills" }],
+  eyebrow: "Mortgage broker Perth Hills",
+  title: "Your Perth Hills mortgage broker, born and raised up here",
+  lead: "Chanel grew up in the Hills and still lives here with her family, so Kalamunda, Forrestfield, Mundaring and the suburbs in between aren't a service area to us, they're home. We compare 40+ lenders, we know which ones are comfortable with bigger blocks, older homes and bushfire-zone builds, and we explain the numbers plainly. Appointments are local, by video, or at our South Perth office.",
+  proof: [
+    { v: "17 years", l: "as a Perth broker" },
+    { v: "Hills local", l: "born, raised, still here" },
+    { v: "40+", l: "lenders compared" },
+    { v: "5.0", l: "on Google" },
+  ],
+  services: {
+    h: "What Hills clients come to us for",
+    lead: "The same things as anyone in Perth, with a few local twists. If yours isn't here, call anyway.",
+    items: [
+      { icon: "Home", t: "Buying in the Hills", b: "Established homes on big blocks, from Forrestfield up to Mundaring. We match the property to lenders whose valuers know the area.", id: "home-loans" },
+      { icon: "Key", t: "First home buyers", b: "Forrestfield, High Wycombe and Maida Vale are where a lot of first homes in the Hills start. The WA duty exemption and 5% Deposit Scheme, worked for local prices.", id: "first-home-buyers" },
+      { icon: "Refi", t: "Refinancing", b: "If you've been with the same bank since you built, you're probably paying for it. A free review against 40+ lenders, and we'll say if staying put is right.", id: "refinance-home-loans" },
+      { icon: "Building", t: "Building, extending, renovating", b: "Land and build in the new estates, or an extension, shed or granny flat on the block you already own. Construction loans and equity releases, explained.", id: "construction-home-loans" },
+      { icon: "Coins", t: "Debt consolidation", b: "Cards, car loans and buy-now-pay-later rolled into the mortgage, with both numbers shown: the new repayment and the total cost.", id: "debt-consolidation-loans" },
+      { icon: "Shield", t: "After a bank said no", b: "Defaults, a thin file, self-employed income or a messy year. Specialist lenders look at the whole story, and we plan the way back to a mainstream rate.", id: "bad-credit-home-loans" },
+    ],
+  },
+  suburbs: {
+    h: "Suburbs we work in every week",
+    lead: "From the foothills to the top of the scarp and out to Chidlow. If your suburb isn't listed, we still cover it.",
+    list: ["Kalamunda", "Gooseberry Hill", "Lesmurdie", "Walliston", "Bickley", "Carmel", "Pickering Brook", "Maida Vale", "High Wycombe", "Forrestfield", "Wattle Grove", "Mundaring", "Darlington", "Glen Forrest", "Mahogany Creek", "Parkerville", "Stoneville", "Mount Helena", "Chidlow", "Sawyers Valley", "Roleystone", "Kelmscott"],
+  },
+  lending: {
+    h: "Lending in the Hills: what's different",
+    lead: "Most Hills loans are ordinary home loans. A few local features change which lender you should apply to, and that's where knowing the area earns its keep.",
+    items: [
+      { t: "Block size", b: "Most lenders treat blocks up to about two hectares as standard residential lending. Above that, some lower the maximum loan-to-value ratio or move you onto a rural policy with different rules. On a five-acre block in Bickley or Pickering Brook, which lender you apply to matters more than the advertised rate." },
+      { t: "Bushfire-prone areas", b: "Much of the Hills is mapped as bushfire prone. That doesn't stop a loan, but a new build or an extension carries a Bushfire Attack Level rating that pushes the construction cost up, and the loan budget needs to allow for it. Lenders will also want building insurance in place from settlement, so get a quote early." },
+      { t: "Septic, tank water and no gas", b: "Normal from Mundaring to Parkerville and no problem for most lenders. The valuer notes it, and a few lenders ask a question or two. We know which ones don't." },
+      { t: "Older homes and fewer comparable sales", b: "A 1970s brick home with a pool, a shed and a sloping quarter-acre is harder to value than a villa in Como, because there are fewer similar sales nearby. When the valuation matters, we use lenders with local valuers or order an upfront valuation before you commit." },
+      { t: "The new estates", b: "Forrestfield, High Wycombe and Wattle Grove are where most Hills first homes are being built. Land and build contracts, progress payments and the First Home Owner Grant for new builds all have timing rules, and we've done plenty of them." },
+    ],
+  },
+  meet: {
+    h: "Meeting up here",
+    body: [
+      "We don't have a Hills shopfront. Chanel lives locally, so Hills appointments are by arrangement: at a café in Kalamunda, at your kitchen table, or by video in the evening once the kids are down. If you'd rather come to us, our office is at Suite 206, Level 2, 96 Mill Point Road, South Perth, twenty five minutes down Welshpool Road.",
+    ],
+    ticks: ["Local appointments by arrangement, evenings included", "Phone and video for everything in between", "Documents signed online, no printing"],
+  },
+  market: {
+    h: "The Hills market right now",
+    body: [
+      "The foothills had a strong run. Forrestfield's median house value reached $738,824 in September 2026, up 11.7% in a year, with homes selling in a median of 11 days and renting for around $675 a week. Since then Perth as a whole has cooled: Cotality's index fell 7.2% in the three months to November, and the Hills haven't been immune.",
+      "For owners that means your equity is probably still well up on where it was three years ago, but a valuation today will be lower than one from winter. For buyers it means more choice and a little more room to negotiate than there has been for years. Either way, the numbers are worth checking before you decide anything.",
+    ],
+    links: [{ label: "Forrestfield property market 2026", id: "forrestfield-property-market-2026" }, { label: "Perth home values fell 7.2%: what it means", id: "perth-home-values-fall-2026" }, { label: "Home equity calculator", id: "equity-calculator" }],
+  },
+  broker: {
+    h: "Who you'll be talking to",
+    name: "Chanel Harris",
+    role: "Founder and Finance Broker",
+    photo: "../../assets/1.png", photoPos: "center 18%", photoZoom: "150%",
+    body: "Chanel was born and raised in the Perth Hills and still lives here with her husband, their two kids and two dogs. She's been a Perth asset finance and mortgage broker for 17 years, with a mathematics and statistics degree behind the numbers. Most of her Hills clients come by word of mouth, from school gates, sports clubs and the neighbours, which is the kind of referral you only get by doing the job properly. Jason and Kerwin keep the paperwork moving so nothing stalls.",
+    link: { label: "Meet the whole team", id: "about-us" },
+  },
+  reviews: {
+    h: "What clients say",
+    lead: "Live from our Google profile. Every review is from a real client, and we read all of them.",
+  },
+  how: {
+    h: "How appointments work",
+    steps: [
+      { t: "Choose how we meet", b: "Locally in the Hills by arrangement, by video, or at South Perth. Evenings and some weekends are available." },
+      { t: "We compare the market", b: "Your situation and your property against 40+ banks and specialist lenders, with the numbers explained so you can decide." },
+      { t: "We handle the rest", b: "Application, valuation, lender follow-up and settlement, with you kept in the loop the whole way." },
+    ],
+  },
+  stories: {
+    h: "Client stories",
+    lead: "Three situations we see a lot of in the Hills, and how they played out.",
+    ids: ["cs-upgrade-their-home", "cs-first-home-buyers-get-ready", "cs-refinance-with-confidence"],
+  },
+  faqKey: "mortgage-broker-perth-hills",
+  closingTitle: "Hills local, Perth-wide lender panel",
+  closing: "The first conversation is free, local and without obligation. Tell us where you're at and we'll tell you what's possible.",
+};
+
 /* Chanel's headshot, with the same framing as the About page. Falls back to
    initials if the image fails. */
 function BrokerPhoto({ b }) {
@@ -117,12 +209,12 @@ function GoogleReviewsEmbed() {
   return <div ref={ref} role="region" aria-label="Google reviews for Mesh Finance"/>;
 }
 
-function AreasScreen({ onNav }) {
+function AreasScreen({ onNav, page }) {
   const DS = window.MeshFinanceDesignSystem_5c98d0;
   const { Badge, Button, Card, Breadcrumb, Accordion } = DS;
   const { MapPin, Check, Phone, ArrowRight, Clock } = window.MeshIcons;
   const isMobile = window.useIsMobile();
-  const d = AREAS;
+  const d = page || AREAS;
   const studies = window.MeshContent.caseStudies || {};
   const go = (id) => (e) => { e.preventDefault(); onNav(id); };
 
@@ -133,7 +225,7 @@ function AreasScreen({ onNav }) {
           <div style={arS.headCopy}>
             <Breadcrumb items={[
               {label:"Home", href:window.meshHref("home"), onClick:go("home")},
-              {label:"Mortgage Broker Perth"},
+              ...(d.crumbs || [{ label: "Mortgage Broker Perth" }]).map((c) => c.id ? {label:c.label, href:window.meshHref(c.id), onClick:go(c.id)} : {label:c.label}),
             ]}/>
             <Badge color="solid">{d.eyebrow}</Badge>
             <h1 style={arS.h1}>{d.title}</h1>
@@ -173,8 +265,36 @@ function AreasScreen({ onNav }) {
             })}
           </div>
 
-          <h2 style={{...arS.h2, marginTop:44}}>Where we work</h2>
-          {d.regions.map((r, i) => (
+          {d.suburbs && (
+            <div>
+              <h2 style={{...arS.h2, marginTop:44}}>{d.suburbs.h}</h2>
+              <p style={arS.p}>{d.suburbs.lead}</p>
+              <div style={arS.chips} role="group" aria-label="Suburbs we serve in the Perth Hills">
+                {d.suburbs.list.map((sName, j) => <span key={j} style={arS.chip}>{sName}</span>)}
+              </div>
+            </div>
+          )}
+
+          {d.lending && (
+            <div>
+              <h2 style={{...arS.h2, marginTop:44}}>{d.lending.h}</h2>
+              <p style={arS.p}>{d.lending.lead}</p>
+              <div style={arS.wayGrid}>
+                {d.lending.items.map((it, i) => (
+                  <div key={i} style={{...arS.wayCard, background:"#fff", border:"1px solid var(--border-subtle)"}}>
+                    <span style={arS.wayBadge}><Check width={14} height={14}/></span>
+                    <div>
+                      <div style={arS.wayT}>{it.t}</div>
+                      <div style={arS.wayB}>{it.b}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {d.regions && <h2 style={{...arS.h2, marginTop:44}}>Where we work</h2>}
+          {(d.regions || []).map((r, i) => (
             <Card key={i} elevation="shadow" style={arS.regionCard}>
               <div style={arS.regionHead}>
                 <span style={arS.regionIcon}><MapPin width={20} height={20}/></span>
@@ -192,8 +312,37 @@ function AreasScreen({ onNav }) {
             </Card>
           ))}
 
-          <h2 style={{...arS.h2, marginTop:44}}>{d.office.h}</h2>
-          <div style={{...arS.officeGrid, ...(isMobile ? arS.officeGridMobile : {})}}>
+          {d.meet && (
+            <div>
+              <h2 style={{...arS.h2, marginTop:44}}>{d.meet.h}</h2>
+              {d.meet.body.map((p, j) => <p key={j} style={arS.p}>{p}</p>)}
+              <ul style={arS.tickList}>
+                {d.meet.ticks.map((t, i) => (
+                  <li key={i} style={arS.tickItem}><span style={arS.tick}><Check width={12} height={12}/></span>{t}</li>
+                ))}
+              </ul>
+              <div style={arS.linkRow}>
+                <a href="tel:+61416291241" style={arS.linkBtn}>Call 0416 291 241 →</a>
+                <a href="mailto:hello@meshfinance.com.au" style={arS.linkBtn}>hello@meshfinance.com.au →</a>
+                <a href={window.meshHref("contact")} onClick={go("contact")} style={arS.linkBtn}>Book a time →</a>
+              </div>
+            </div>
+          )}
+
+          {d.market && (
+            <div>
+              <h2 style={{...arS.h2, marginTop:44}}>{d.market.h}</h2>
+              {d.market.body.map((p, j) => <p key={j} style={arS.p}>{p}</p>)}
+              <div style={arS.linkRow}>
+                {d.market.links.map((l, j) => (
+                  <a key={j} href={window.meshHref(l.id)} onClick={go(l.id)} style={arS.linkBtn}>{l.label} →</a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {d.office && <h2 style={{...arS.h2, marginTop:44}}>{d.office.h}</h2>}
+          {d.office && <div style={{...arS.officeGrid, ...(isMobile ? arS.officeGridMobile : {})}}>
             <iframe
               title="Mesh Finance office location, South Perth"
               style={arS.map}
@@ -217,7 +366,7 @@ function AreasScreen({ onNav }) {
                 <a href="mailto:hello@meshfinance.com.au" style={arS.linkBtn}>hello@meshfinance.com.au →</a>
               </div>
             </div>
-          </div>
+          </div>}
 
           <h2 style={{...arS.h2, marginTop:44}}>{d.broker.h}</h2>
           <Card elevation="shadow" style={{...arS.brokerCard, ...(isMobile ? arS.brokerCardMobile : {})}}>
@@ -261,9 +410,9 @@ function AreasScreen({ onNav }) {
           </div>
 
           <h2 style={{...arS.h2, marginTop:44}}>Frequently asked questions</h2>
-          <Accordion defaultOpen={[0]} items={(window.MeshContent.pageFaqs["mortgage-broker-perth"] || []).map(f=>({question:f.q, answer:f.a}))}/>
+          <Accordion defaultOpen={[0]} items={(window.MeshContent.pageFaqs[d.faqKey || "mortgage-broker-perth"] || []).map(f=>({question:f.q, answer:f.a}))}/>
 
-          <window.MeshClosingCta style={{marginTop:44}} title="Wherever you are in Perth, let's talk"
+          <window.MeshClosingCta style={{marginTop:44}} title={d.closingTitle || "Wherever you are in Perth, let's talk"}
             actions={<Button size="lg" onClick={()=>onNav("contact")}>Book a free chat</Button>}>{d.closing}</window.MeshClosingCta>
         </div>
       </section>
@@ -345,4 +494,5 @@ const arS = {
   storyB: { fontSize:14, lineHeight:1.55, color:"var(--text-body)", flex:1 },
 };
 
-Object.assign(window, { MeshAreasScreen: AreasScreen });
+function HillsScreen({ onNav }) { return <AreasScreen onNav={onNav} page={HILLS}/>; }
+Object.assign(window, { MeshAreasScreen: AreasScreen, MeshHillsScreen: HillsScreen });

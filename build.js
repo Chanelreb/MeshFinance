@@ -335,7 +335,7 @@ function personLd() {
 function pageLd(route, url, m) {
   var loans = MeshContent.loans || {};
   var a = MeshContent.authorReview || {};
-  var covered = loans[route] || ["first-home-buyers", "mortgage-broker-perth"].indexOf(route) >= 0;
+  var covered = loans[route] || ["first-home-buyers", "mortgage-broker-perth", "mortgage-broker-perth-hills"].indexOf(route) >= 0;
   if (!covered || m.article) return null;
   var reviewed = (loans[route] && loans[route].reviewed) || a.reviewed;
   var name = String(m.title || route).replace(/\s*\|\s*Mesh Finance\s*$/i, "").split(" | ")[0];
@@ -404,6 +404,7 @@ function breadcrumbLd(route, m) {
     if (sec.id === route) return;
     (sec.children || []).forEach(function (c) { if (c.id === route) parent = { name: sec.label, item: seo.site + "/" + sec.id }; });
   });
+  if (route === "mortgage-broker-perth-hills") parent = { name: "Mortgage Broker Perth", item: seo.site + "/mortgage-broker-perth" };
   if (!parent) {
     if (m.article) parent = { name: hubs["helpful-articles"], item: seo.site + "/helpful-articles" };
     else if (/^calc-/.test(route) || route === "stamp-duty-calculator" || route === "equity-calculator") parent = { name: hubs["calculator-hub"], item: seo.site + "/calculator-hub" };
@@ -424,7 +425,7 @@ function breadcrumbLd(route, m) {
 
 function jsonLdFor(route, url, m) {
   var out = [];
-  if (["home", "mortgage-broker-perth", "contact", "about-us"].indexOf(route) >= 0) out.push(businessLd());
+  if (["home", "mortgage-broker-perth", "mortgage-broker-perth-hills", "contact", "about-us"].indexOf(route) >= 0) out.push(businessLd());
   var faq = faqLd(route);
   if (faq) out.push(faq);
   var bc = breadcrumbLd(route, m);
